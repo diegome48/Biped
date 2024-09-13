@@ -25,7 +25,6 @@ constexpr auto param_save_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universit
 constexpr auto tracking_goal_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\tools for OC\\pixar initial guess\\pixar_com.json";
 // onstexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\pixar.json";
 constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\triangle_nodes.json";
-// constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\triangle_chain.json";
 const static std::map<std::string, std::string> var_save_dirs
 {
 	{ "X", x_save_dir },
@@ -41,10 +40,10 @@ namespace par
 	using Slice = casadi::Slice;
 
 	// SIMULATION PARAMETERS
-	constexpr bool read_time = true;
+	constexpr bool read_time = false;
 	const static std::vector<double> t = read_time ? 
 		io::time(tracking_goal_dir) : 
-		alg::linspace(0.0, 1.0, 100);
+		alg::linspace(0.0, 1.0, 256);
 	const static int N = static_cast<int>(t.size());
 	const static double ti = t.front();
 	const static double tf = t.back();
