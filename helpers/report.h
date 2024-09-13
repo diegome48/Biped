@@ -45,6 +45,9 @@ namespace io
 	private:
 		force_compendium data;
 
+		// Builds a json object containing all forces and moments available
+		json build_json() const;
+
 	public:
 		// Loads and processes the data in vars. vars must contain "X", "U",
 		// "L" and/or "R" entries, depending in the flags passed to the
@@ -52,9 +55,6 @@ namespace io
 		Report& load_data(const DMDict& vars);
 
 		std::map<std::string, double> get_params() const;
-
-		// Builds a json object containing all forces and moments available
-		json build_json() const;
 
 		// Saves all loaded data into file_destination and frees their space
 		void dump(const std::string& file_destination);
