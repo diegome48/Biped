@@ -107,7 +107,7 @@ namespace body
 		static const double c = grf::cv / grf::k;
 		
 		// Force applied at the node
-		MX fy = - k * y * (1 + c * norm_2(vv));
+		MX fy = - k * y * (1 - c * vv);
 		MX fh = smin(grf::mu * fy, grf::ch * vh_norm, strict) * (-vh_dir);
 
 		// Torque at the center of mass
