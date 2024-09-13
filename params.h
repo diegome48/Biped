@@ -41,10 +41,10 @@ namespace par
 	using Slice = casadi::Slice;
 
 	// SIMULATION PARAMETERS
-	constexpr bool read_time = true;
+	constexpr bool read_time = false;
 	const static std::vector<double> t = read_time ? 
 		io::time(tracking_goal_dir) : 
-		alg::linspace(0.0, 1.0, 100);
+		alg::linspace(0.0, 1.0, 256);
 	const static int N = static_cast<int>(t.size());
 	const static double ti = t.front();
 	const static double tf = t.back();
