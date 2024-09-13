@@ -30,13 +30,6 @@ namespace integrate
 	// along time for the provided state.
 	DM constraint_mod(const DM& X);
 
-	// Reads a numerical matrix stored in filename.
-	// Matrix in the textfile must have the same format as in DM::to_file():
-	// space between columns, newlines between rows
-	// Input:
-	//	- filename: string with the absolute path of the matrix file
-	DM read_matrix(const std::string& filename);
-
 	// Approximates the velocity block of the state matrix X using the positional
 	// block (Q)
 	DM compute_V(const DM& q);

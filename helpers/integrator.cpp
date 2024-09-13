@@ -157,27 +157,6 @@ namespace integrate
 		return cons;
 	}
 
-	DM read_matrix(const std::string& filename)
-	{
-		std::vector<std::vector<double>> mat;
-		std::ifstream file(filename);
-		std::string current_line;
-
-		while (std::getline(file, current_line))
-		{
-			std::vector<double> current_row;
-			std::stringstream line_stream(current_line);
-
-			double element;
-			while (line_stream >> element)
-				current_row.push_back(element);
-
-			mat.push_back(current_row);
-		}
-
-		return DM(mat);
-	}
-
 	DM compute_V(const DM& Q)
 	{
 		DM V(par::v_dim, par::N);
