@@ -178,18 +178,6 @@ namespace integrate
 		return DM(mat);
 	}
 
-	DMDict load_last_state()
-	{
-		DM X = read_matrix(x_save_dir);
-		DM U = read_matrix(u_save_dir);
-		DM L = read_matrix(l_save_dir);
-	
-		return DMDict({
-			{"X", X},
-			{"U", U},
-			{"L", L}
-			});
-	}
 	DM compute_V(const DM& Q)
 	{
 		DM V(par::v_dim, par::N);

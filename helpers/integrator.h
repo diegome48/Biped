@@ -37,10 +37,6 @@ namespace integrate
 	//	- filename: string with the absolute path of the matrix file
 	DM read_matrix(const std::string& filename);
 
-	// Reads the state's submatrices from {x,u,l,con}_save_dir and returns them as
-	// a dictionary. 
-	DMDict load_last_state();
-
 	// Approximates the velocity block of the state matrix X using the positional
 	// block (Q)
 	DM compute_V(const DM& q);
