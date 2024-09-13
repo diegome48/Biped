@@ -37,14 +37,6 @@ namespace integrate
 	//	- filename: string with the absolute path of the matrix file
 	DM read_matrix(const std::string& filename);
 
-	// Saves a state into files representing its corresponding matrices. Files
-	// are located at the {x,u,l,con}_save_dir global variables.
-	// Input:
-	//	- state: state of the optimization problem, a matrix of dim(x) + dim(u)
-	//		+ dim(l) rows and par::N rows where the system's state X, the
-	//		controls U and the reaction forces L have been vertically appended
-	void save_state(const DMDict& state);
-
 	// Reads the state's submatrices from {x,u,l,con}_save_dir and returns them as
 	// a dictionary. 
 	DMDict load_last_state();

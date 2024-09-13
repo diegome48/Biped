@@ -157,31 +157,6 @@ namespace integrate
 		return cons;
 	}
 
-	void save_state(const DMDict& state)
-	{
-		state.at("X").to_file(x_save_dir, "txt");
-		state.at("U").to_file(u_save_dir, "txt");
-		if (par::l_dim > 0)
-		{
-			state.at("L").to_file(l_save_dir, "txt");
-			constraint_mod(state.at("X"))
-				.to_file(con_save_dir, "txt");
-		}
-	}
-
-	void compute_feasible_state(bool overwrite, const DM& U)
-	{
-		if (!overwrite)
-		{
-			std::ifstream infile(x_save_dir);
-			bool file_exists = infile.good();
-			infile.close();
-			if (file_exists)
-				return;
-		}
-		save_state(integrate_all(U));
-	}
-
 	DM read_matrix(const std::string& filename)
 	{
 		std::vector<std::vector<double>> mat;
