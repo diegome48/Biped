@@ -25,7 +25,6 @@ constexpr auto param_save_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universit
 constexpr auto tracking_goal_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\tools for OC\\pixar initial guess\\pixar_com.json";
 // onstexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\pixar.json";
 constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\triangle_nodes.json";
-// constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\triangle_chain.json";
 const static std::map<std::string, std::string> var_save_dirs
 {
 	{ "X", x_save_dir },
