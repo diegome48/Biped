@@ -88,8 +88,16 @@ namespace body
 		// Computes (smooth) numerical model of grf
 		MX grf(const MX& x, bool strict = false) const;
 
+		// Computes vertical component of the grfs, Diego 2024 model
+		MX grf_v_diego_2024(const MX& x, bool strict = false) const;
+
 		// Computes an optionally smooth Hunt and Crossley 1975 model for grf
-		MX grf_hunt_crossley(const MX& x, bool strict = false) const;
+		MX grf_v_hunt_crossley(const MX& x, bool strict = false) const;
+	
+		// Computes the horizontal component of the GRFs, given the vertical force
+		// The model is a horizontal damper limited by a Coulomb friction
+		// Returns a 2D vector containing x and z coordinates
+		MX grf_h(const MX& x, const MX& fy, bool strict = false) const;
 	};
 
 	std::ostream& operator<<(std::ostream& out, const Node& n);
