@@ -144,8 +144,7 @@ namespace integrate
 		return state;
 	}
 
-	// Computes the modulus of every constraint along time
-	DM get_constraints(const DM& X)
+	DM constraint_mod(const DM& X)
 	{
 		DM cons = DM(par::l_dim, par::N);
 
@@ -158,77 +157,19 @@ namespace integrate
 		return cons;
 	}
 
-	void save_state(const DMDict& state)
-	{
-		state.at("X").to_file(x_save_dir, "txt");
-		state.at("U").to_file(u_save_dir, "txt");
-		if (par::l_dim > 0)
-		{
-			state.at("L").to_file(l_save_dir, "txt");
-			get_constraints(state.at("X"))
-				.to_file(con_save_dir, "txt");
-		}
-	}
-
-	void compute_feasible_state(bool overwrite, const DM& U)
-	{
-		if (!overwrite)
-		{
-			std::ifstream infile(x_save_dir);
-			bool file_exists = infile.good();
-			infile.close();
-			if (file_exists)
-				return;
-		}
-		save_state(integrate_all(U));
-	}
-
-	DM read_matrix(const std::string& filename)
-	{
-		std::vector<std::vector<double>> mat;
-		std::ifstream file(filename);
-		std::string current_line;
-
-		while (std::getline(file, current_line))
-		{
-			std::vector<double> current_row;
-			std::stringstream line_stream(current_line);
-
-			double element;
-			while (line_stream >> element)
-				current_row.push_back(element);
-
-			mat.push_back(current_row);
-		}
-
-		return DM(mat);
-	}
-
-	DMDict load_last_state()
-	{
-		DM X = read_matrix(x_save_dir);
-		DM U = read_matrix(u_save_dir);
-		DM L = read_matrix(l_save_dir);
-	
-		return DMDict({
-			{"X", X},
-			{"U", U},
-			{"L", L}
-			});
-	}
 	DM compute_V(const DM& Q)
 	{
 		DM V(par::v_dim, par::N);
 		// First and last timesteps cannot be computed with previous/next point
 		DM qdot = (Q(Slice(), 1) - Q(Slice(), 0)) / par::h;
-		V(Slice(), 0) = evalf(alg::qdot_to_w(Q(Slice(), 0), qdot));
+		V(Slice(), 0) = alg::qdot_to_w(Q(Slice(), 0), qdot);
 		qdot = (Q(Slice(), par::N-1) - Q(Slice(), par::N-2)) / par::h;
-		V(Slice(), par::N-1) = evalf(alg::qdot_to_w(Q(Slice(), par::N-1), qdot));
+		V(Slice(), par::N-1) = alg::qdot_to_w(Q(Slice(), par::N-1), qdot);
 
 		for (int t = 0; t < par::N-1; ++t)
 		{
 			qdot = (Q(Slice(), t + 1) - Q(Slice(), t - 1)) / (2 * par::h);
-			V(Slice(), t) = evalf(alg::qdot_to_w(Q(Slice(), t), qdot));
+			V(Slice(), t) = alg::qdot_to_w(Q(Slice(), t), qdot);
 		}
 
 		return V;

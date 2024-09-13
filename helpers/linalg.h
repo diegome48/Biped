@@ -74,6 +74,8 @@ namespace alg
 		return mtimes(tangent_matrix(q).T(), qdot);
 	}
 
+	inline DM qdot_to_w(const DM& q, const DM& qdot) { return evalf(qdot_to_w(q, qdot));	}
+
 	// Computes the tangent matrix, i.e. the linear map from v to qdot
 	// Input:
 	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]

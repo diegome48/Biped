@@ -14,6 +14,7 @@ namespace io
 	using body::body_input;
 	using body::sdict;
 	using body::jdict;
+	using body::nodelocs;
 	using matrix_dict = std::map<std::string, std::vector<std::vector<double>>>;
 	
 	// Reads a json file from a filename
@@ -35,6 +36,7 @@ namespace io
 		fs.close();
 	}
 
+	// Saves a map into json file
 	template <class T>
 	inline void save_map(const std::map<std::string, T>& m,
 		const std::string& filename)
@@ -42,6 +44,8 @@ namespace io
 		save_map(json(m), filename);
 	}
 
+	// Reads a json file containing string-matrix entries
+	// Matrices must be specified in lists of lists.
 	inline matrix_dict read_matrix_dict(const json& j)
 	{
 		matrix_dict md;
@@ -77,6 +81,7 @@ namespace io
 		return read_vector_dict(read_json(filename));
 	}
 
+	// Parses segments from the complete system-specifying json file j
 	inline sdict parse_segments(const json& j)
 	{
 		sdict parsed_segs;
@@ -112,20 +117,26 @@ namespace io
 		return parsed_segs;
 	}
 
-	inline body::Joint::joint_type parse_joint_type(const std::string& j)
+	// Parses the joint type from spring into enum (body::Joint::joint_type)
+	inline body::Joint::joint_type parse_joint_type(const std::string& type_s)
 	{
-		if (j == "spherical")
+		if (type_s == "spherical")
 			return body::Joint::spherical;
-		if (j == "universal")
+		if (type_s == "universal")
 			return body::Joint::universal;
-		if (j == "revolute")
+		if (type_s == "revolute")
 			return body::Joint::revolute;
-		if (j == "normal")
+		if (type_s == "normal")
 			return body::Joint::normal;
 		
-		std::cerr << "Joint type " << j << " not recognized" << std::endl;
+		std::cerr << "Joint type " << type_s << " not recognized" << std::endl;
 	}
 
+	// Parses joints
+	// Input:
+	//	- joints (json): entry in the system specification file defining the
+	//		joints in the system
+	//	- segments (dict of Segments): The complete parsed segments of the system
 	inline jdict parse_joints(const json& joints, const sdict segments)
 	{
 		jdict parsed_joints;
@@ -156,7 +167,9 @@ namespace io
 		return parsed_joints;
 	}
 
-	inline body::nodelocs parse_nodelocs(const json& j)
+	// Parses node locations from a json to nodelocs format (a vector of string,
+	// string pairs).
+	inline nodelocs parse_nodelocs(const json& j)
 	{
 		body::nodelocs nl;
 		for (auto& loc_pair : j)
@@ -165,7 +178,7 @@ namespace io
 		return nl;
 	}
 
-	// Parses a Body from a json file
+	// Parses joints from the complete system-specifying json file j
 	inline body::body_input read_body(const std::string& filename)
 	{
 		
@@ -182,6 +195,9 @@ namespace io
 		};
 	}
 
+	// Extracts a time vector stored in a json file (trajectory file).
+	// The entry must have a string key "t" and be expressed as a list of 
+	// numerics
 	inline std::vector<double> time(const std::string& trajectory_file)
 	{
 		return read_json(trajectory_file)["t"];
