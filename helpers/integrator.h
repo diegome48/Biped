@@ -45,15 +45,6 @@ namespace integrate
 	//		controls U and the reaction forces L have been vertically appended
 	void save_state(const DMDict& state);
 
-	// Computes a feasible state by simulating the evolution of the system with
-	// the specified controls.
-	// Saves the computed state a the global constants {x,u,l,con}_save_dir
-	// Inputs:
-	//	- overwrite: if true, computes and writes the feasible state. If false,
-	//		only computes the state if there are no files at x_save_dir
-	//	- U: numerical values for the control matrix
-	void compute_feasible_state(bool overwrite = false, const DM& U = par::U_guess);
-
 	// Reads the state's submatrices from {x,u,l,con}_save_dir and returns them as
 	// a dictionary. 
 	DMDict load_last_state();
