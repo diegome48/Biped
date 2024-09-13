@@ -144,8 +144,7 @@ namespace integrate
 		return state;
 	}
 
-	// Computes the modulus of every constraint along time
-	DM get_constraints(const DM& X)
+	DM constraint_mod(const DM& X)
 	{
 		DM cons = DM(par::l_dim, par::N);
 
@@ -165,7 +164,7 @@ namespace integrate
 		if (par::l_dim > 0)
 		{
 			state.at("L").to_file(l_save_dir, "txt");
-			get_constraints(state.at("X"))
+			constraint_mod(state.at("X"))
 				.to_file(con_save_dir, "txt");
 		}
 	}

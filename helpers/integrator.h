@@ -26,9 +26,9 @@ namespace integrate
 	//		DM matrix representing the integrated state variables X
 	DMDict integrate_all(const DM& U = par::U_guess);
 
-	// Computes the modulus of the constraint violation along time for the
-	// provided state.
-	DM get_constraints(const DM& X);
+	// Computes the modulus of the constraint violation (among all constraints)
+	// along time for the provided state.
+	DM constraint_mod(const DM& X);
 
 	// Reads a numerical matrix stored in filename.
 	// Matrix in the textfile must have the same format as in DM::to_file():
