@@ -1,0 +1,64 @@
+#include "cost_functions.h"
+
+#include "params.h"
+
+namespace nlp
+{
+	MX controls_squared(const MXDict& vars)
+	{
+		const static double norm = pow(par::control_norm / par::N, 2);
+		MX cost = norm * sumsqr(vars.at("U"));
+
+		return cost;
+	}
+
+	MX com_heights_squared(const MXDict& vars)
+	{
+		const static double norm = 1 / par::N;
+		MX cost{ 0 };
+		for (int t = 0; t < par::N; ++t)
+		{
+			MX xt = vars.at("X")(Slice(), t);
+			cost += sumsqr(par::system.com(xt)(1));
+		}
+
+		return norm * cost;
+	}
+
+	MX tracking_error(const MX& X, const io::matrix_dict& markers)
+	{
+		MX error = 0;
+		for (const auto& k_v : markers)
+		{
+			DM marker_positions = DM(k_v.second);
+			for (int i = 0; i < par::N; ++i)
+			{
+				DM r_marker = marker_positions(Slice(), i);
+				MX r_state = k_v.first == "com" ? 
+					par::system.com(X(Slice(), i)) :
+					par::system.get_node(k_v.first).r(X(Slice(), i));
+				error += sumsqr(r_state - r_marker);
+			}
+		}
+
+		return error;
+	}
+
+	MX height_error(const MX& X, const vdict& marker_heights)
+	{
+		MX error = 0;
+		for (const auto& k_v : marker_heights)
+		{
+			std::vector<double> marker_height{ k_v.second };
+			for (int i = 0; i < par::N; ++i)
+			{
+				MX state_height = k_v.first == "com" ?
+					par::system.com(X(Slice(), i))(1) :
+					par::system.get_node(k_v.first).r(X(Slice(), i))(1);
+				error += sumsqr(marker_height[i] - state_height);
+			}
+		}
+
+		return error;
+	}
+}

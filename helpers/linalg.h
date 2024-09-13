@@ -1,0 +1,134 @@
+#ifndef LINALG_HELPER_H
+#define LINALG_HELPER_H
+// Helper functions related to the handling of matrices
+#include <vector>
+#include <cassert>
+#include <casadi/casadi.hpp>
+
+namespace alg
+{
+	using namespace casadi;
+
+	// Computes the rotation matrix A from the Euler parameters p (MX version)
+	inline const MX rotation_matrix(const MX& p)
+	{
+		const auto& e0 = p(0);
+		const auto& e = p(Slice(1, 4));
+
+		return (2 * pow(e0, 2) - 1) * MX::eye(3) +
+			    2 * (mtimes(e, e.T()) + e0 * skew(e));
+	}
+
+	// Computes the L matrix from the euler parameters p
+	// See Nikravesh pg. 167 for the definition of L
+	inline MX L(const MX& p)
+	{
+		MX e0 = p(0);
+		MX e = p(Slice(1, 4));
+
+		return horzcat(
+			-e,
+			-skew(e) + e0 * MX::eye(3)
+		);
+	}
+
+
+	// Computes the tangent matrix, i.e. the linear map from v to qdot
+	// Input:
+	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]
+	inline MX tangent_matrix(const MX& q)
+	{
+		constexpr int pos_dim = 7;
+		constexpr int vel_dim = 6;
+		int seg_count = q.size1() / pos_dim;
+
+		MX T = MX(pos_dim * seg_count, vel_dim * seg_count);
+
+		for (int i = 0; i < seg_count; ++i)
+		{
+			// Moving to the relevant block
+			int row = pos_dim * i;
+			int col = vel_dim * i;
+
+			// Assigning the relevant values to T:
+			// No change in rotational coordinates, so block is I
+			T(Slice(row, row + 3), Slice(col, col + 3)) = MX::eye(3);
+
+			// Writing down the Li matrix divided by two for the linear transformation
+			// between omega and the derivative of the Euler parameters.
+			MX p = q(Slice(row + 3, row + 7));
+			T(Slice(row + 3, row + 7), Slice(col + 3, col + 6)) = 
+				L(p).T() / 2.0;
+		}
+
+		return T;
+	}
+
+	inline DM tangent_matrix(const DM& q)
+	{
+		return evalf(tangent_matrix(MX(q)));
+	}
+
+	inline MX qdot_to_w(const MX& q, const MX& qdot)
+	{
+		return mtimes(tangent_matrix(q).T(), qdot);
+	}
+
+	// Computes the tangent matrix, i.e. the linear map from v to qdot
+	// Input:
+	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]
+
+	inline DM guess_normal(const DM& n)
+	{
+		static const DM n_guess_a{ 1, 0, 0 };
+		static const DM n_guess_b{ 0, 1, 0 };
+
+		double dot_a = dot(n_guess_a, n).get_nonzeros()[0];
+		double dot_b = dot(n_guess_b, n).get_nonzeros()[0];
+
+		return (dot_a < dot_b) ? n_guess_a : n_guess_b;
+	}
+
+	// Computes an 3D ortonormal basis based on the 3D vector n1.
+	// First vector of the basis is parallel to n1
+	inline std::vector<DM> gram_schmidt(const DM& n1)
+	{
+		DM n1_unit = n1 / norm_2(n1);
+
+		DM n_guess = guess_normal(n1);
+		DM n2 = n_guess - dot(n_guess, n1);
+		DM n2_unit = n2 / norm_2(n2);
+
+		DM n3_unit = cross(n1, n2);
+		return { n1_unit, n2_unit, n3_unit };
+	}
+
+	inline MX normalize_quaternions(const MX& q)
+	{
+		assert(q.size2() == 1 && "non-column-vector passed to normalize_quaternions");
+		if (q.size1() == 4) return q / norm_2(q);
+		MX q_hat{ q };
+		for (int i = 0; i < q.size1() / 7; ++i)
+		{
+			Slice pi_ids = Slice(7 * i + 3, 7 * i + 7);
+			q_hat(pi_ids) = normalize_quaternions(q(pi_ids));
+		}
+		return q_hat;
+	}
+
+	inline DM normalize_quaternions(const DM& q)
+	{
+		return evalf(normalize_quaternions(MX(q)));
+	}
+
+	inline std::vector<double> linspace(double ti, double tf, int N)
+	{
+		std::vector<double> v;
+		double h = (tf - ti) / N;
+		for (int i = 0; i < N; ++i)
+			v.push_back(i * h + ti);
+		return v;
+	}
+
+}
+#endif // !LINALG_HELPER_H

@@ -1,0 +1,14 @@
+#ifndef DEBUG_MACROS
+#define DEBUG_MACROS
+
+// Evil macros, just for debugging
+
+// Displays variable name together with its value
+#define DUMP(a) \
+    do { std::cout << #a ":\n" << (a) << "\n\n"; } while(false)
+
+// Tries to run comand, display error if it fails
+#define TRY(a)\
+	do { try{a;} catch (const std::exception& ex){std::cout << ex.what() << std::endl;}} while(false)
+
+#endif // !DEBUG_MACROS

@@ -1,0 +1,99 @@
+#ifndef NODE_H
+#define NODE_H
+
+#include <casadi/casadi.hpp>
+#include <map>
+#include <vector>
+#include <functional>
+
+namespace body
+{
+	using namespace casadi;
+	namespace grf
+	{
+		constexpr double k = 1e5;
+		constexpr double cv = 1e6;
+		constexpr double ch = 1e6;
+		constexpr double mu = 1.0;
+		constexpr double zero = 1e-10;
+		constexpr double k_min = 1e-7;
+		constexpr double tan_steep = 1500;
+	}
+
+	// Class representing a point in a (rigid) segment
+	// Holds the local, constant location in the segment's ref. system,
+	// and can compute the node's coordinates in the global reference system
+	// if given the segment's global coordinates.
+	class Node
+	{
+	public:
+		const std::string name = "";
+
+		const int seg_count = -1;
+		const DM s = {};
+
+		const Slice r_i = Slice();
+		const Slice p_i = Slice();
+		const Slice rdot_i = Slice();
+		const Slice w_i = Slice();
+
+		Node() {};
+		Node(std::string name,
+			int seg_i,
+			int seg_count,
+			DM s) :
+			name(name),
+			seg_count(seg_count),
+			s(s),
+			r_i(Slice(7 * seg_i, 7 * seg_i + 3)),
+			p_i(Slice(7 * seg_i + 3, 7 * seg_i + 7)),
+			rdot_i(Slice(7 * seg_count + 6 * seg_i, 7 * seg_count + 6 * seg_i + 3)),
+			w_i(Slice(7 * seg_count + 6 * seg_i + 3, 7 * seg_count + 6 * seg_i + 6)) {}
+
+		// Coordinates of rdot INSIDE the v vector (not x)
+		Slice rdot_i_v() const;
+
+		// Coordinates of w INSIDE the v vector (not x)
+		Slice w_i_v() const;
+
+		// Coordinates of the node's v_i vector INSIDE the v vector
+		Slice v_i_v() const;
+
+		// Computes translational coordinates in global ref.
+		MX r(const MX& x) const
+		{
+			MX r_cm = x(this->r_i);
+			return r_cm + mtimes(this->A(x), this->s);
+		}
+
+		// Extracts quaternions
+		MX p(const MX& x) const { return x(this->p_i); }
+
+		// Computes translational velocity of the node (not the com)
+		MX rdot(const MX& x) const
+		{
+			MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
+			return x(this->rdot_i) + v_rot;
+		}
+
+		// Extracts rotational velocities (of the center of mass)
+		MX w_com(const MX& x) const { return x(this->w_i); }
+
+		// Computes rotational matrix
+		MX A(const MX& x) const;
+
+		// Computes rotational matrix relative to other Node's reference
+		MX Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
+
+		// Computes (smooth) numerical model of grf
+		MX grf(const MX& x, bool strict = false) const;
+
+		// Computes an optionally smooth Hunt and Crossley 1975 model for grf
+		MX grf_hunt_crossley(const MX& x, bool strict = false) const;
+	};
+
+	std::ostream& operator<<(std::ostream& out, const Node& n);
+	using nodeview = std::vector<std::reference_wrapper<const Node>>;
+
+}
+#endif // !NODE_H

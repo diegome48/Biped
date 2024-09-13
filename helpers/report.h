@@ -1,0 +1,65 @@
+#ifndef REPORT_H
+#define REPORT_H
+
+#include <map>
+#include <vector>
+#include <string>
+#include <memory>
+#include <utility>
+
+#include <casadi/casadi.hpp>
+#include <nlohmann/json.hpp>
+
+#include "params.h"
+#include "helpers/io.h"
+#include "body/node.h"
+
+namespace io
+{
+	using namespace casadi;
+	using json = nlohmann::json;
+
+	// Struct to hold vectors with a fixed origin
+	struct Vector
+	{
+		DM axis;
+		DM origin = {0.0, 0.0, 0.0};
+
+		json to_json() const
+		{
+			json j;
+			j["axis"] = this->axis.get_elements();
+			j["origin"] = this->origin.get_elements();
+			return j;
+		}
+	};
+	
+	std::ostream& operator<<(std::ostream& out, const Vector& v);
+
+	using v_series_dict = std::map<std::string, std::vector<Vector>>;
+	using force_compendium = std::map<std::string, v_series_dict>;
+
+	// Class to process variables into meaningful variables and save them
+	class Report
+	{
+	private:
+		force_compendium data;
+
+	public:
+		// Loads and processes the data in vars. vars must contain "X", "U",
+		// "L" and/or "R" entries, depending in the flags passed to the
+		// constructor.
+		Report& load_data(const DMDict& vars);
+
+		std::map<std::string, double> get_params() const;
+
+		// Builds a json object containing all forces and moments available
+		json build_json() const;
+
+		// Saves all loaded data into file_destination and frees their space
+		void dump(const std::string& file_destination);
+	};
+}
+
+#endif // !REPORT_H
+

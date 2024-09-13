@@ -1,0 +1,206 @@
+#ifndef BODY_H
+#define BODY_H
+
+#include <map>
+#include <vector>
+#include <utility>
+
+#include <casadi/casadi.hpp>
+
+#include "joint.h"
+#include "segment.h"
+#include "node.h"
+
+namespace body
+{
+	using namespace casadi;
+	using vdict = std::map<std::string, std::vector<double>>;
+	using jdict = std::map<std::string, Joint>;
+	using sdict = std::map<std::string, Segment>;
+	using nodelocs = std::vector<std::pair<std::string, std::string>>;
+	
+	struct body_input
+	{
+		sdict segments;
+		jdict joints;
+		nodelocs grf_nodes;
+		nodelocs periodic_nodes;
+		nodelocs residual_nodes;
+		bool split_grf;
+	};
+
+	// Class Body represents a set of rigid bodies and the joints and forces that
+	// act on and between them.
+	// Body follows a singleton pattern so that there is at most one instance of
+	// Body at any point, which is accessed by the static function "access".
+	// The system that Body represents is specified in a json file, whose
+	// location is passed to the "access" function.
+	class Body
+	{
+	private:
+		sdict segments;
+		jdict joints;
+		DM gravity_force;
+
+		// Function that maps a vector of controls (u) to the corresponding 
+		// generalized forces, g
+		MX g_u(const MX& x, const MX& u) const;
+
+
+
+		// Extracts all residuals from all residual nodes. Output is a column
+		// vector where all the residual nodes 6-vector residuals have been
+		// vertically concatenated.
+		MX residuals(const MX& x) const;
+
+		// Builds a functor that will compute applied forces
+		// The flag "strict" disables the smoothing over discontinuities.
+		friend Function build_app_forces(const Body& body, bool strict);
+
+		// Only (private) constructor and destructor, not intended to be
+		// acessed directly
+		Body(const body_input& in, bool strict_grf);
+		~Body() = default;
+
+	public:
+		int u_dim;
+		int seg_count;
+		int constraint_count;
+		int res_dim;
+		const bool split_grf;
+
+		const nodeview grf_nodes;
+		const nodeview periodic_nodes;
+		const nodeview residual_nodes;
+
+		// Returns a view to all nodes in all segments
+		nodeview get_all_nodes() const;
+
+		// Computes the total mass of the Body
+		double get_mass() const;
+
+		// Computes the generalized mass matrix of the system
+		// As defined in Nikravesh 11.38
+		DM get_mass_matrix() const;
+
+		// Computes the inverse of the mass matrix (see get_mass_matrix)
+		DM get_inv_mass_matrix() const;
+
+		// Extracts and concatenates the inital states of all segments into a
+		// column vector, initial system state x0
+		const DM get_initial_state() const;
+
+		const sdict& get_all_segments() const { return this->segments; }
+		const jdict& get_joints() const { return this->joints; }
+
+		// Finds a reference of a node by name input.
+		// Format must be "<segment_name>_<node_name>"
+		const Node& get_node(const std::string& seg_node) const;
+		
+		// Does the body contain the provided node?
+		// Format must be "<segment_name>_<node_name>"
+		bool contains_node(const std::string& seg_node) const;
+
+		// Function that computes the TOTAL ground reaction force, this is the
+		// sum of grf over all the grf-marked nodes.
+		// The flag "strict" disables the smoothing over discontinuities.
+		MX grf(const MX& x, bool strict) const;
+		DM grf(const DM& x, bool strict) const { return evalf(this->grf(MX(x), strict)); };
+
+		// Computes the center of mass of the body
+		MX com(const MX& x) const;
+		DM com(const DM& x) const { return evalf(this->com(MX(x))); };
+
+		// Computes the velocity of the center of mass of the body
+		MX com_v(const MX& x) const;
+		DM com_v(const DM& x) const { return evalf(this->com_v(MX(x))); };
+		
+		// Returns the center of mass of the right/left foot
+		MX rfoot(const MX& x) const;
+		DM rfoot(const DM& x) const { return evalf(this->rfoot(MX(x))); };
+		MX lfoot(const MX& x) const;
+		DM lfoot(const DM& x) const { return evalf(this->lfoot(MX(x))); };
+
+		// Computes the minimum height across all Node s in the Body instance
+		double minimum_height(const DM& X) const;
+		
+		// Vertically displaces the input so that the maximum force exerted
+		// by the spring component of the grfs is max_grf
+		void adjust_grf(DM& X, double max_grf) const;
+
+		// Functor that computes applied forces.
+		// Inputs:
+		//	- Dictionary with only field
+		//		"u": control vector
+		//		"r": residual vector (only if residuals are specified)
+		// Outputs:
+		//	- Dictionary with single field
+		//		"g": applied forces (no constraint forces)
+		Function app_forces;
+
+		// Functor that computes the vector of all constraints
+		// Inputs:
+		//	- Dictionary with fields
+		//		"q": vector with positional coordinates
+		//		"v": vector with velocity coordinates
+		// Outputs:
+		//	- Dictionary with single field
+		//		"Phi":	constraint vector
+		Function Phi;
+
+		// Computes the B matrix of all constraints as in Nikravesh 11.49
+		// Inputs:
+		//	- Dictionary with fields
+		//		"q": vector with positional coordinates
+		//		"v": vector with velocity coordinates
+		// Outputs:
+		//	- Dictionary with single field
+		//		"B": applied forces (no constraint forces)
+		Function B;
+
+		// Computes the gamma vector of all the constraints as in Nikravesh 11.49
+		// Inputs:
+		//	- Dictionary with fields
+		//		"q": vector with positional coordinates
+		//		"v": vector with velocity coordinates
+		// Outputs:
+		//	- Dictionary with single field
+		//		"gamma": cross velocity terms in constraint 2nd time derivative
+		Function gamma;
+
+		// Computes the accelerations in the system
+		// Inputs:
+		//	- Dictionary with fields
+		//		"g":	vector of applied generalized forces
+		//		"b":	vector containing inertia terms as in Nikravesh 11.49
+		//		"l":	vector of reaction forces 11.49
+		//		"B":	constraint jacobian as in Nikravesh 11.49
+		// Outputs:
+		//	- Dictionary with single field
+		//		"vdot":	 accelerations (time derivative of the v vector)
+		Function acceleration_functor;
+
+		// Checks if the initial state x0 specified in body_load_dir is feasible
+		// Compares the euclidean norm of the constraint vector (Phi) to a provided
+		// tolerance tol
+		// If x0 is not feasable and print_on_fail is true, prints the norm of the
+		// constraints and the Phi vector.
+		bool initial_state_feasibility(double tol, 
+			bool print_on_fail = true) const;
+
+		// Evaluates joint-costraint violations bigger than tol at x and
+		// reports them
+		void report_joint_violation(DM& x, double tol) const;
+		
+		// Singleton pattern-related
+		Body(Body& other) = delete; // no copying
+		Body(Body&& other) = delete; // no copying
+		void operator=(const Body&) = delete; // no assigning
+
+		// Body´s singleton access function. On the first call it will construct
+		// the unique instance and return a reference to it
+		const static Body& access(const std::string& filename, bool strict_grf);
+	};
+}
+
+#endif // !BODY_H
