@@ -11,8 +11,8 @@ namespace body
 	using namespace casadi;
 	namespace grf
 	{
-		constexpr double k = 1e5;
-		constexpr double cv = 1e6;
+		constexpr double k = 1e4;
+		constexpr double cv = 1e5;
 		constexpr double ch = 1e4;
 		constexpr double mu = 1.0;
 		constexpr double zero = 1e-10;
