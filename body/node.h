@@ -13,7 +13,7 @@ namespace body
 	{
 		constexpr double k = 1e5;
 		constexpr double cv = 1e6;
-		constexpr double ch = 1e6;
+		constexpr double ch = 1e4;
 		constexpr double mu = 1.0;
 		constexpr double zero = 1e-10;
 		constexpr double k_min = 1e-7;
