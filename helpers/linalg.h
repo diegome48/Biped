@@ -76,6 +76,16 @@ namespace alg
 
 	inline DM qdot_to_w(const DM& q, const DM& qdot) { return evalf(qdot_to_w(q, qdot));	}
 
+	// Computes the rotation velocities w from the time derivative of the
+	// quaternions, qdot. The quaternions q are also needed to compute the 
+	// tangent matrix.
+	inline MX w_to_qdot(const MX& q, const MX& w)
+	{
+		return mtimes(tangent_matrix(q), w);
+	}
+
+	inline DM w_to_qdot(const DM& q, const DM& qdot) { return evalf(w_to_qdot(q, qdot)); }
+
 	// Computes the tangent matrix, i.e. the linear map from v to qdot
 	// Input:
 	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]
