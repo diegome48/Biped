@@ -5,7 +5,5 @@
 
 int main()
 {
-	using namespace casadi;
-	DMDict state = integrate::integrate_all();
-	io::Report().load_data(state).dump(report_save_dir);
+
 }
