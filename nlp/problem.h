@@ -120,8 +120,8 @@ namespace nlp
 	class HeightTracker : public Problem
 	{
 	public:
-		HeightTracker(const vdict& X_markers);
-		HeightTracker(const std::string& X_track_file);
+		HeightTracker(const vdict& marker_height);
+		HeightTracker(const std::string& track_file);
 	};
 	
 

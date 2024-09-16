@@ -50,11 +50,11 @@ namespace nlp
 		ComTracker(io::read_matrix_dict(X_track_file))
 	{}
 
-	HeightTracker::HeightTracker(const vdict& X_markers)
+	HeightTracker::HeightTracker(const vdict& marker_height)
 	{
 		this->problem_name = "Height tracker";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::height_error(vars.at("X"), X_markers);
+		MX cost = nlp::height_error(vars.at("X"), marker_height);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
@@ -79,8 +79,8 @@ namespace nlp
 		this->set_initial_guess(par::linear_guess);
 	}
 
-	HeightTracker::HeightTracker(const std::string& X_track_file) :
-		HeightTracker(io::read_vector_dict(X_track_file))
+	HeightTracker::HeightTracker(const std::string& track_file) :
+		HeightTracker(io::read_vector_dict(track_file))
 	{}
 
 	ForwardDynamics::ForwardDynamics()
