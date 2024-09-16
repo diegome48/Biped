@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/trajectories.json
+/triangle_chain.json
+/triangle_nodes.json
