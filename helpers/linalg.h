@@ -101,7 +101,7 @@ namespace alg
 		DM n2 = n_guess - n1 * dot(n_guess, n1);
 		DM n2_unit = n2 / norm_2(n2);
 
-		DM n3_unit = cross(n1, n2);
+		DM n3_unit = cross(n1_unit, n2_unit);
 		return { n1_unit, n2_unit, n3_unit };
 	}
 
