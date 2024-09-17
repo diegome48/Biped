@@ -19,21 +19,40 @@ The format for the different elements of the system can be found in the followin
 ### Segments
 Each segment must be specified implemneting the following structure:
 `segment_name`: {
-      "mass": `mass`,
-      "Jii": `inertia_vector`,
-      "x0": {
+    "mass": `mass`,
+    "Jii": `inertia_vector`,
+    "x0": {
         "r": `initial_translational_coordinates`,
         "p": `initial_quaternions`,
         "rdot": `initial_translational_velocities`,
         "w": `initial_rotational_velocities`
-      },
-      "nodes": {
+    },
+    "nodes": {
         `node_name_1`: `node_position_1`,
         `node_name_2`: `node_position_2`,
         ...
         `node_name_N`: `node_position_N`
-      }
     }
+}
+
+
+As an example, a segment describing a thigh could be:
+"rthigh": {
+    "mass": 7.3944,
+    "Jii": [ 1.224355e-01, 1.837601e-02, 1.224355e-01 ],
+    "x0": {
+        "r": [ 0.0, 0.73245, 0.16712 ],
+        "p": [ 1.0, 0.0, 0.0, 0.0 ],
+        "rdot": [ 0.0, 0.0, 0.0 ],
+        "w": [ 0.0, 0.0, 0.0 ]
+    },
+    "nodes": {
+        "rknee": [ 0, -0.21435, 0 ],
+        "rhip": [ 0, 0.21435, 0 ],
+        "inferior": [ 0, -0.15, 0 ],
+        "superior": [ 0, 0.15, 0 ]
+    }
+}
 
 
 ### Joints
