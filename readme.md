@@ -17,7 +17,25 @@ The values of the base-level entries are a lists containing definitions for all 
 The format for the different elements of the system can be found in the following subsections.
 
 ### Segments
-TODO
+Each segment must be specified implemneting the following structure:
+`segment_name`: {
+      "mass": `mass`,
+      "Jii": `inertia_vector`,
+      "x0": {
+        "r": `initial_translational_coordinates`,
+        "p": `initial_quaternions`,
+        "rdot": `initial_translational_velocities`,
+        "w": `initial_rotational_velocities`
+      },
+      "nodes": {
+        `node_name_1`: `node_position_1`,
+        `node_name_2`: `node_position_2`,
+        ...
+        `node_name_N`: `node_position_N`
+      }
+    }
+
+
 ### Joints
 TODO
 ### Nodes and node lists
