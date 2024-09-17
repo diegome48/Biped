@@ -14,7 +14,7 @@ At its base level, `body.json` must contain the following entries
 
 The values of the base-level entries are a lists containing definitions for all the elements of the associated key in the system. This means that the key "segments" has an associated value of a list of segment definitions.
 
-The format for the different elements of the system can be found in the following subsections.
+The format for the different elements of the system can be found in the following subsections. We will often mention that an element is an "N-vector", by which we mean that the element is a json list containing N numerical elements.
 
 ### Segments
 Each segment must be specified implemneting the following structure:
