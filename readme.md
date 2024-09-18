@@ -72,5 +72,28 @@ As an example, a segment describing a thigh could be:
 
 ### Joints
 Joints constrain the degrees of freedom of the system by forbidding specific relative motions between segments. Currently, only spherical, universal and revolute joints are implemented. Any of these joints force two points from different segments to occupy the same space. This is specified by defining nodes in the joined segments.
+
+The format of a joint definition is the following:
+```
+"knee": {
+    "j_type": "revolute",
+    "seg_i": "shank",
+    "seg_j": "thigh",
+    "vecs": {
+        "ni": [ 0, 0, 1 ]
+    }
+}
+```
+
+```
+"knee": {
+    "j_type": "revolute",
+    "seg_i": "shank",
+    "seg_j": "thigh",
+    "vecs": {
+        "ni": [ 0, 0, 1 ]
+    }
+}
+```
 ### Nodes and node lists
 TODO
