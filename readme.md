@@ -93,6 +93,13 @@ The format of a joint definition is the following:
     }
 }
 ```
+where the elements between less/more than (<>) must be provided by the user, and expect the following data:
+ - `joint_name` (string): The name of the joint.
+ - `joint_type` (string): The type of the joint, must be either "spherical", "revolute" or "universal". Other values will produce errors when reading the json file.
+ - `parent_segment` (string): The name of the parent segment, as defined in the semgents section.
+ - `child_segment` (string): The name of the child segment, as defined in the semgents section.
+ - `ni` (3-vec): If defining a revolute joint, the rotation axis of the joint expressed in the local coordinates of the parent segment. If defining a universal joint, a vector moving rigidly with the parent segment, such that `ni` and `nj` are perpendicular. If defining a spherical joint, this is ignored.
+ - `nj` (3-vec): If defining a universal joint, a vector moving rigidly with the child segment, such that `ni` and `nj` are perpendicular. If defining a spherical or revolute joint, this is ignored.
 
 ```
 "rankle": {
