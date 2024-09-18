@@ -173,7 +173,7 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
     <ClInclude Include="helpers\linalg.h" />
     <ClInclude Include="nlp\problem.h" />
     <ClInclude Include="body\node.h" />
-    <ClInclude Include="params.h" />
+    <ClInclude Include="body\params.h" />
     <ClInclude Include="body\segment.h" />
   </ItemGroup>
   <ItemGroup>
