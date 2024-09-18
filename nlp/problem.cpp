@@ -265,7 +265,7 @@ namespace nlp
 
 		for (int t = 0; t < par::N; ++t)
 			for (const body::Node& n : system.grf_nodes)
-				grf(Slice(), t) += evalf(n.grf(X(Slice(), t), par::strict_grf)(Slice(0, 3)));
+				grf(Slice(), t) += evalf(n.grf(X(Slice(), t))(Slice(0, 3)));
 
 		return grf;
 	}

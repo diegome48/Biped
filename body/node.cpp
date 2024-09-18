@@ -1,5 +1,5 @@
 #include "node.h"
-#include "body/params.h"
+#include "settings.h"
 #include "helpers/linalg.h"
 
 namespace body
@@ -14,18 +14,18 @@ namespace body
 
 	// Implementation of smooth minimum function using p norm
 	// p-norm tends to max as p tends to infinity
-	MX smin(const MX& a, const MX& b, bool strict=false)
+	MX smin(const MX& a, const MX& b)
 	{
-		if (strict)
+		if (par::strict_grf)
 			return fmin(a, b);
 		return 0.5 * (a + b - sqrt(pow(a - b, 2) + grf::k_min));
 	}
 
 	// Smooth switch, returns approx 1 when x>>0, 0 otherwise
 	// strict flag makes it into a step function
-	MX sswitch(const MX& x, bool strict = false)
+	MX sswitch(const MX& x)
 	{
-		if (strict)
+		if (par::strict_grf)
 			return x > 0;
 		return (1 + tanh(grf::tan_steep * x)) / 2;
 	}
@@ -64,12 +64,12 @@ namespace body
 		return alg::rotation_matrix(this->p(x)); 
 	}
 	
-	MX Node::grf(const MX& x, bool strict) const
+	MX Node::grf(const MX& x) const
 	{
 		// TODO choice of GRF model currently hardcoded, should
 		// be read from a config file instead.
-		MX fy = grf_v_hunt_crossley(x, strict);
-		MX fh = grf_h(x, fy, strict);
+		MX fy = grf_v_hunt_crossley(x);
+		MX fh = grf_h(x, fy);
 		// Force and torque at the center of mass
 		MX f = vertcat(fh(0), fy, fh(1));
 		MX n = cross(this->s, f);
@@ -77,21 +77,21 @@ namespace body
 		return vertcat(f, n);
 	}
 
-	MX Node::grf_v_diego_2024(const MX& x, bool strict) const
+	MX Node::grf_v_diego_2024(const MX& x) const
 	{
 		// Declaring variables with smooth dependent definition
 		MX y = this->r(x)(1);
 		MX v = this->rdot(x)(1);
 		// Define switches: ON when y/vy negative
 		// Currently unweighted
-		MX sy = 1 - sswitch(y, strict);
-		MX sv = 1 - sswitch(v, strict);
+		MX sy = 1 - sswitch(y);
+		MX sv = 1 - sswitch(v);
 		// Force applied at the node
 		MX fy = sy * (-grf::k * y - sv * grf::cv * v);
 		return fy;
 	}
 
-	MX Node::grf_v_hunt_crossley(const MX& x, bool strict) const
+	MX Node::grf_v_hunt_crossley(const MX& x) const
 	{
 		// Declaring variables with smooth dependent definition
 		MX y = this->r(x)(1);
@@ -106,11 +106,11 @@ namespace body
 		return fy;
 	}
 
-	MX Node::grf_h(const MX& x, const MX& fy, bool strict) const
+	MX Node::grf_h(const MX& x, const MX& fy) const
 	{
 		MX vh = this->rdot(x)(Slice(0, 3, 2));
 		MX vh_norm = norm_2(vh);
-		MX fh = smin(grf::mu * fy, grf::ch * vh_norm, strict) * (-vh/vh_norm);
+		MX fh = smin(grf::mu * fy, grf::ch * vh_norm) * (-vh/vh_norm);
 		return fh;
 	}
 }

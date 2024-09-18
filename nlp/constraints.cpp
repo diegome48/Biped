@@ -224,7 +224,7 @@ namespace nlp
 		for (int t = 0; t < par::N; ++t)
 		{
 			MX xt = all_vars.at("X")(Slice(), t);
-			MX vertical_grf = par::system.grf(xt, par::strict_grf)(1);
+			MX vertical_grf = par::system.grf(xt)(1);
 			cons.push_back(vertical_grf < par::max_grf);
 		}
 		return cons;

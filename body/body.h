@@ -54,12 +54,11 @@ namespace body
 		MX residuals(const MX& x) const;
 
 		// Builds a functor that will compute applied forces
-		// The flag "strict" disables the smoothing over discontinuities.
-		friend Function build_app_forces(const Body& body, bool strict);
+		friend Function build_app_forces(const Body& body);
 
 		// Only (private) constructor and destructor, not intended to be
 		// acessed directly
-		Body(const body_input& in, bool strict_grf);
+		Body(const body_input& in);
 		~Body() = default;
 
 	public:
@@ -103,9 +102,8 @@ namespace body
 
 		// Function that computes the TOTAL ground reaction force, this is the
 		// sum of grf over all the grf-marked nodes.
-		// The flag "strict" disables the smoothing over discontinuities.
-		MX grf(const MX& x, bool strict) const;
-		DM grf(const DM& x, bool strict) const { return evalf(this->grf(MX(x), strict)); };
+		MX grf(const MX& x) const;
+		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); };
 
 		// Computes the center of mass of the body
 		MX com(const MX& x) const;
@@ -199,7 +197,7 @@ namespace body
 
 		// Body´s singleton access function. On the first call it will construct
 		// the unique instance and return a reference to it
-		const static Body& access(const std::string& filename, bool strict_grf);
+		const static Body& access(const std::string& filename);
 	};
 }
 

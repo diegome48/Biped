@@ -19,7 +19,7 @@ namespace io
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt, par::strict_grf)(Slice(0, 3)));
+				DM axis = evalf(n.get().grf(xt)(Slice(0, 3)));
 				DM origin = evalf(n.get().r(xt));
 				forces[n.get().name].push_back(Vector{ axis, origin });
 			}
@@ -71,7 +71,7 @@ namespace io
 			{
 				// Computing every node's grm contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt, par::strict_grf)(Slice(3, 6)));
+				DM axis = evalf(n.get().grf(xt)(Slice(3, 6)));
 				DM origin { 0.0, 0.0, 0.0 };
 				if (startswith(n.get().name, 'r'))
 					origin = par::system.rfoot(xt);

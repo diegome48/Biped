@@ -97,11 +97,11 @@ namespace body
 		return g;
 	}
 
-	MX Body::grf(const MX& x, bool strict) const
+	MX Body::grf(const MX& x) const
 	{
 		MX g = MX(6 * this->seg_count, 1);
 		for (const Node& n : this->grf_nodes)
-			g(n.v_i_v()) += n.grf(x, strict);
+			g(n.v_i_v()) += n.grf(x);
 		return g;
 	}
 
@@ -130,14 +130,14 @@ namespace body
 		return ns;
 	}
 
-	Function build_app_forces(const Body& body, bool strict)
+	Function build_app_forces(const Body& body)
 	{
 		MX x = MX::sym("x", body.seg_count * 13, 1);
 		MX u = MX::sym("u", body.u_dim, 1);
 		MX r = MX::sym("r", body.res_dim, 1);
 		MX g = body.g_u(x, u) +
 			body.gravity_force +
-			body.grf(x, strict) +
+			body.grf(x) +
 			body.residuals(r);
 		
 		return Function("g",
@@ -169,7 +169,7 @@ namespace body
 			{ "vdot" });
 	}
 
-	Body::Body(const body_input& in, bool strict_grf):
+	Body::Body(const body_input& in):
 		segments(in.segments),
 		joints(in.joints),
 		periodic_nodes(node_selection(this->segments, in.periodic_nodes)),
@@ -192,7 +192,7 @@ namespace body
 		this->gravity_force = mtimes(this->get_mass_matrix(), 
 			repmat(DM({ 0, -9.81, 0, 0, 0, 0 }), this->seg_count, 1));
 
-		this->app_forces = build_app_forces(*this, strict_grf);
+		this->app_forces = build_app_forces(*this);
 		this->acceleration_functor = build_acceleration(*this);
 	}
 
@@ -391,9 +391,9 @@ namespace body
 	}
 
 	// Singleton-type access
-	const Body& Body::access(const std::string& filename, bool strict_grf)
+	const Body& Body::access(const std::string& filename)
 	{
-		const static Body instance{io::read_body(filename), strict_grf};
+		const static Body instance{io::read_body(filename)};
 		return instance;
 	}
 }

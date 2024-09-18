@@ -26,7 +26,6 @@ namespace par
 	using DMDict = casadi::DMDict;
 
 	constexpr bool read_time = false;
-	constexpr bool strict_grf = true;	// Strict (non-smooth) grf?
 	constexpr double distance = 1.0;
 
 
@@ -74,6 +73,10 @@ namespace par
 	};
 	constexpr fd_integration_method fd_integration = RK4;
 	constexpr int integration_substeps = 5;
+
+	// Are ground reaction forces computed strictly to their physical models?
+	// If false smoothing terms are used to avoid discontinuities.
+	constexpr bool strict_grf = true;
 }
 
 
