@@ -1,4 +1,5 @@
 #include "body.h"
+#include "settings.h"
 #include "helpers/io.h"
 #include "helpers/linalg.h"
 
@@ -338,7 +339,7 @@ namespace body
 	{
 		const static Slice y_ids = Slice(1, 7*this->seg_count, 7);
 		int N = X.size2();
-		double penetration_goal = - max_grf / grf::k;
+		double penetration_goal = - max_grf / par::grf::k;
 		
 		double min_height = INFINITY;
 		for (const auto& node : this->grf_nodes)

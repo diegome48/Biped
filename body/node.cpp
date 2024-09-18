@@ -18,7 +18,7 @@ namespace body
 	{
 		if (par::strict_grf)
 			return fmin(a, b);
-		return 0.5 * (a + b - sqrt(pow(a - b, 2) + grf::k_min));
+		return 0.5 * (a + b - sqrt(pow(a - b, 2) + par::grf::k_min));
 	}
 
 	// Smooth switch, returns approx 1 when x>>0, 0 otherwise
@@ -27,7 +27,7 @@ namespace body
 	{
 		if (par::strict_grf)
 			return x > 0;
-		return (1 + tanh(grf::tan_steep * x)) / 2;
+		return (1 + tanh(par::grf::tan_steep * x)) / 2;
 	}
 
 	// Coordinates of rdot INSIDE the v vector (not x)
@@ -87,7 +87,7 @@ namespace body
 		MX sy = 1 - sswitch(y);
 		MX sv = 1 - sswitch(v);
 		// Force applied at the node
-		MX fy = sy * (-grf::k * y - sv * grf::cv * v);
+		MX fy = sy * (-par::grf::k * y - sv * par::grf::cv * v);
 		return fy;
 	}
 
@@ -97,10 +97,10 @@ namespace body
 		MX y = this->r(x)(1);
 		MX v = this->rdot(x)(1);
 		// We kill k when there is no contact
-		MX k = (1 - sswitch(y)) * grf::k;
+		MX k = (1 - sswitch(y)) * par::grf::k;
 		// Velocity is multiplied by k as well in the Hunt-Crossley model, so
 		// we need to compensate
-		constexpr double c = grf::cv / grf::k;
+		constexpr double c = par::grf::cv / par::grf::k;
 		// Force applied at the node
 		MX fy = -k * y * (1 - c * v);
 		return fy;
@@ -110,7 +110,7 @@ namespace body
 	{
 		MX vh = this->rdot(x)(Slice(0, 3, 2));
 		MX vh_norm = norm_2(vh);
-		MX fh = smin(grf::mu * fy, grf::ch * vh_norm) * (-vh/vh_norm);
+		MX fh = smin(par::grf::mu * fy, par::grf::ch * vh_norm) * (-vh/vh_norm);
 		return fh;
 	}
 }

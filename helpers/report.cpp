@@ -263,12 +263,12 @@ namespace io
 			{"N", par::N},
 			{"integration_substeps", par::integration_substeps},
 			{"max_control", par::max_control},
-			{"grf_k", body::grf::k},
-			{"grf_cv", body::grf::cv},
-			{"grf_ch", body::grf::ch},
-			{"grf_mu", body::grf::mu},
-			{"grf_zero", body::grf::zero},
-			{"grf_tan_steep", body::grf::tan_steep},
+			{"grf_k", par::grf::k},
+			{"grf_cv", par::grf::cv},
+			{"grf_ch", par::grf::ch},
+			{"grf_mu", par::grf::mu},
+			{"grf_zero", par::grf::zero},
+			{"grf_tan_steep", par::grf::tan_steep},
 		};
 	}
 

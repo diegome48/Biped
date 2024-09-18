@@ -31,7 +31,7 @@ namespace nlp
 		// TODO remove after being done with pixar
 		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
 		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * body::grf::k);
+		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
 		for (const auto& n : par::system.grf_nodes)
 		{
 			for (int t = 0; t < par::N; ++t)
@@ -64,7 +64,7 @@ namespace nlp
 		// TODO remove after being done with pixar
 		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
 		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * body::grf::k);
+		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
 		for (const auto& n : par::system.grf_nodes)
 		{
 			for (int t = 0; t < par::N; ++t)

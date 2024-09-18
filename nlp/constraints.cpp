@@ -118,11 +118,11 @@ namespace nlp
 	{
 		for (int t = 0; t < par::N-1; ++t)
 		{
-			double pen = R(1, t).scalar() / body::grf::k;
+			double pen = R(1, t).scalar() / par::grf::k;
 			for (int i = 0; i < par::system.seg_count; ++i)
 				X(7*i + 1, t) -= pen;
 		}
-		double pen = R(1, par::N - 2).scalar() / body::grf::k;
+		double pen = R(1, par::N - 2).scalar() / par::grf::k;
 		for (int i = 0; i < par::system.seg_count; ++i)
 			X(7 * i + 1, par::N-1) -= pen;
 	}
