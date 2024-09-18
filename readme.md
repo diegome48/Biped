@@ -18,38 +18,40 @@ The format for the different elements of the system can be found in the followin
 
 ### Segments
 Each segment must be specified implemneting the following structure:
-`segment_name`: {
-    "mass": `mass`,
-    "Jii": `inertia_vector`,
+```
+<segment_name>: {
+    "mass": <mass>,
+    "Jii": <inertia_vector>,
     "x0": {
-        "r": `initial_translational_coordinates`,
-        "p": `initial_quaternions`,
-        "rdot": `initial_translational_velocities`,
-        "w": `initial_rotational_velocities`
+        "r": <initial_translational_coordinates>,
+        "p": <initial_quaternions>,
+        "rdot": <initial_translational_velocities>,
+        "w": <initial_rotational_velocities>
     },
     "nodes": {
-        `node_name_1`: `node_position_1`,
-        `node_name_2`: `node_position_2`,
+        <node_name_1>: <node_position_1>,
+        <node_name_2>: <node_position_2>,
         ...
-        `node_name_N`: `node_position_N`
+        <node_name_N>: <node_position_N>,
     }
 }
-
-where the elements in `monospace` must be provided by the user, and expect the following data:
- - `segment_name` (string): name of the segment, must be unique.
- - `mass` (numeric): mass of the segment
- - `inertia_vector` (3-vector): Vector containing the diagonal elements of the rotational inertia matrix for this segment. The inertia matrix should be specified along its principal axes (so the diagonal elements are the only nonzero)
- - `initial_translational_coordinates` (3-vector): The translational (cartesian) coordinates of the segment at time 0.
- - `initial_quaternions` (4-vector): The quaternions defining the orientation of the segment at time 0.
- - `initial_translational_derivatives` (3-vector): The time-derivative of the translational coordinates of the segment at time 0.
- - `initial_rotational_velocities` (3-vector): Rotation velocity vector of the segment at time 0.
- - `node_name_X` (string): The name of the node. There cannot be repeated node names in a segment, but two nodes can have the same name if they are located in different segments (see the subsection about node input).
- - `node_position_X` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment.
+```
+where the elements between less/more than (<>) must be provided by the user, and expect the following data:
+ - `<segment_name>` (string): name of the segment, must be unique.
+ - `<mass>` (numeric): mass of the segment
+ - `<inertia_vector>` (3-vector): Vector containing the diagonal elements of the rotational inertia matrix for this segment. The inertia matrix should be specified along its principal axes (so the diagonal elements are the only nonzero)
+ - `<initial_translational_coordinates>` (3-vector): The translational (cartesian) coordinates of the segment at time 0.
+ - `<initial_quaternions>` (4-vector): The quaternions defining the orientation of the segment at time 0.
+ - `<initial_translational_derivatives>` (3-vector): The time-derivative of the translational coordinates of the segment at time 0.
+ - `<initial_rotational_velocities>` (3-vector): Rotation velocity vector of the segment at time 0.
+ - `<node_name_X>` (string): The name of the node. There cannot be repeated node names in a segment, but two nodes can have the same name if they are located in different segments (see the subsection about node input).
+ - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment.
 
 
 The information related to the initial state `x0` is used directly for problems that require it -- mainly Forward Dynamics -- and used to form an initial guess otherwise.
 
 As an example, a segment describing a thigh could be:
+```
 "rthigh": {
     "mass": 7.3944,
     "Jii": [ 1.224355e-01, 1.837601e-02, 1.224355e-01 ],
@@ -66,7 +68,7 @@ As an example, a segment describing a thigh could be:
         "superior": [ 0, 0.15, 0 ]
     }
 }
-
+```
 
 ### Joints
 TODO
