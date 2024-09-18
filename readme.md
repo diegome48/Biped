@@ -94,7 +94,7 @@ The format of a joint definition is the following:
 }
 ```
 where the elements between less/more than (<>) must be provided by the user, and expect the following data:
- - `joint_name` (string): The name of the joint.
+ - `joint_name` (string): The name of the joint, must be unique. This also needs to be the name of the pair of nodes that the joint connects, which must be defined in the parent and child segments (see example below).
  - `joint_type` (string): The type of the joint, must be either "spherical", "revolute" or "universal". Other values will produce errors when reading the json file.
  - `parent_segment` (string): The name of the parent segment, as defined in the semgents section.
  - `child_segment` (string): The name of the child segment, as defined in the semgents section.
