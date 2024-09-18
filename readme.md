@@ -75,12 +75,13 @@ Joints constrain the degrees of freedom of the system by forbidding specific rel
 
 The format of a joint definition is the following:
 ```
-"knee": {
-    "j_type": "revolute",
-    "seg_i": "shank",
-    "seg_j": "thigh",
+<joint_name>: {
+    "j_type": <joint_type>,
+    "seg_i": <parent_segment>,
+    "seg_j": <child_segment>,
     "vecs": {
-        "ni": [ 0, 0, 1 ]
+        "ni": <ni>,
+        "nj": <nj>
     }
 }
 ```
