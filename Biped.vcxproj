@@ -177,7 +177,10 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
     <ClInclude Include="body\segment.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include=".gitattributes" />
+    <None Include=".gitignore" />
     <None Include="body.json" />
+    <None Include="readme.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
