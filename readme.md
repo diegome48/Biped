@@ -64,8 +64,6 @@ As an example, a segment describing a thigh could be:
     "nodes": {
         "rknee": [ 0, -0.21435, 0 ],
         "rhip": [ 0, 0.21435, 0 ],
-        "inferior": [ 0, -0.15, 0 ],
-        "superior": [ 0, 0.15, 0 ]
     }
 }
 ```
