@@ -95,12 +95,13 @@ The format of a joint definition is the following:
 ```
 
 ```
-"knee": {
-    "j_type": "revolute",
-    "seg_i": "shank",
-    "seg_j": "thigh",
+"rankle": {
+    "j_type": "universal",
+    "seg_i": "rfoot",
+    "seg_j": "rshank",
     "vecs": {
-        "ni": [ 0, 0, 1 ]
+        "ni": [ 0, 0, 1 ],
+        "nj": [ 1, 0, 0 ]
     }
 }
 ```
