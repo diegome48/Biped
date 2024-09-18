@@ -102,10 +102,10 @@ where the elements between less/more than (<>) must be provided by the user, and
  - `nj` (3-vec): If defining a universal joint, a vector moving rigidly with the child segment, such that `ni` and `nj` are perpendicular. If defining a spherical or revolute joint, this is ignored.
 
 ```
-"rankle": {
+"ankle": {
     "j_type": "universal",
-    "seg_i": "rfoot",
-    "seg_j": "rshank",
+    "seg_i": "foot",
+    "seg_j": "shank",
     "vecs": {
         "ni": [ 0, 0, 1 ],
         "nj": [ 1, 0, 0 ]
