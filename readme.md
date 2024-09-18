@@ -101,6 +101,8 @@ where the elements between less/more than (<>) must be provided by the user, and
  - `ni` (3-vec): If defining a revolute joint, the rotation axis of the joint expressed in the local coordinates of the parent segment. If defining a universal joint, a vector moving rigidly with the parent segment, such that `ni` and `nj` are perpendicular. If defining a spherical joint, this is ignored.
  - `nj` (3-vec): If defining a universal joint, a vector moving rigidly with the child segment, such that `ni` and `nj` are perpendicular. If defining a spherical or revolute joint, this is ignored.
 
+The following example could be used to represent an ankle, a universal joint between the shank and the foot.
+
 ```
 "ankle": {
     "j_type": "universal",
@@ -112,5 +114,30 @@ where the elements between less/more than (<>) must be provided by the user, and
     }
 }
 ```
+
+Note that this joint specification assumes the existance of the segments "foot" and "shank", each of them contaning a node called "ankle":
+```
+"segments": {
+    ...
+    "foot": {
+        ...
+        "nodes": {
+            ...
+            "ankle": ...,
+            ...
+        }
+    },
+    "shank": {
+        ...
+        "nodes": {
+            ...
+            "ankle": ...,
+            ...
+        }
+    },
+    ...
+}
+```
+
 ### Nodes and node lists
 TODO
