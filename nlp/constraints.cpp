@@ -1,5 +1,5 @@
 #include "constraints.h"
-#include "params.h"
+#include "body/params.h"
 #include "dynamics.h"
 
 namespace nlp

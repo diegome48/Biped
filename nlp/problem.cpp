@@ -2,7 +2,7 @@
 #include "helpers/integrator.h"
 #include "helpers/linalg.h"
 #include "body/body.h"
-#include "params.h"
+#include "body/params.h"
 #include "dynamics.h"
 #include "constraints.h"
 #include "cost_functions.h"

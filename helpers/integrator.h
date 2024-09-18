@@ -11,7 +11,7 @@
 #include <string>
 #include <casadi/casadi.hpp>
 
-#include "params.h"
+#include "body/params.h"
 
 namespace integrate
 {

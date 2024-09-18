@@ -1,6 +1,6 @@
 #include "cost_functions.h"
 
-#include "params.h"
+#include "body/params.h"
 
 namespace nlp
 {

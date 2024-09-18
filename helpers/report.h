@@ -10,7 +10,7 @@
 #include <casadi/casadi.hpp>
 #include <nlohmann/json.hpp>
 
-#include "params.h"
+#include "body/params.h"
 #include "helpers/io.h"
 #include "body/node.h"
 

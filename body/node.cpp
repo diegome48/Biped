@@ -1,5 +1,5 @@
 #include "node.h"
-#include "params.h"
+#include "body/params.h"
 #include "helpers/linalg.h"
 
 namespace body
