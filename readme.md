@@ -71,6 +71,6 @@ As an example, a segment describing a thigh could be:
 ```
 
 ### Joints
-TODO
+Joints constrain the degrees of freedom of the system by forbidding specific relative motions between segments. Currently, only spherical, universal and revolute joints are implemented. Any of these joints force two points from different segments to occupy the same space. This is specified by defining nodes in the joined segments.
 ### Nodes and node lists
 TODO
