@@ -57,7 +57,7 @@ namespace io
 		std::map<std::string, double> get_params() const;
 
 		// Saves all loaded data into file_destination and frees their space
-		void dump(const std::string& file_destination);
+		void dump(const std::string& file_destination = par::dirs.at("report"));
 	};
 }
 

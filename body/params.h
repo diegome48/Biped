@@ -19,7 +19,7 @@ namespace par
 
 	// SIMULATION PARAMETERS
 	const static std::vector<double> t = read_time ? 
-		io::time(tracking_goal_dir) : 
+		io::time(dirs.at("tracking")) :
 		alg::linspace(0.0, 1.0, 256);
 	
 	const static int N = static_cast<int>(t.size());
@@ -28,7 +28,7 @@ namespace par
 	const static double h = (tf - ti) / N;
 
 	// PHYSICAL SYSTEM
-	const static body::Body& system = body::Body::access(body_load_dir, strict_grf);
+	const static body::Body& system = body::Body::access(dirs.at("body"), strict_grf);
 	const static int q_dim = 7 * system.seg_count;
 	const static int v_dim = 6 * system.seg_count;
 	const static int x_dim = q_dim + v_dim;
@@ -85,6 +85,7 @@ namespace par
 			{"R", R_guess}
 		};
 	}
+	const static DMDict linear_guess{ compute_linear_guess(x0) };
 
 	// Cost function's normalization constant
 	const static double control_norm = 1 / (max_control / 2.0);

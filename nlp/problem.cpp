@@ -100,7 +100,7 @@ namespace nlp
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::initial_state(this->vars, x0));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		this->set_initial_guess(par::compute_linear_guess(x0));
+		this->set_initial_guess(par::linear_guess);
 	}
 
 	InverseDynamics::InverseDynamics(const DM& X)
@@ -187,8 +187,8 @@ namespace nlp
 	{
 		DMDict solution = this->extract_vars();
 		for (std::string& var : this->var_names())
-			solution[var].to_file(var_save_dirs.at(var));
-		this->report.load_data(solution).dump(report_save_dir);
+			solution[var].to_file(par::dirs.at(var));
+		this->report.load_data(solution).dump(par::dirs.at("report"));
 	}
 
 	void Problem::setup_solver()
@@ -280,19 +280,19 @@ namespace nlp
 		// DM dyn_error = horzcat(dynamic_constraints(num_vars, false));
 		MX dyn_error = vertcat(dynamic_constraints(num_vars, false));
 
-		evalf(num_vars.at("X")).to_file(x_save_dir, "txt");
-		evalf(num_vars.at("U")).to_file(u_save_dir, "txt");
-		evalf(dyn_error).to_file(dyn_error_save_dir, "txt");
+		evalf(num_vars.at("X")).to_file(par::dirs.at("X"), "txt");
+		evalf(num_vars.at("U")).to_file(par::dirs.at("U"), "txt");
+		evalf(dyn_error).to_file(par::dirs.at("dyn_error"), "txt");
 		if (par::l_dim > 0)
 		{
-			evalf(num_vars.at("L")).to_file(l_save_dir, "txt");
+			evalf(num_vars.at("L")).to_file(par::dirs.at("L"), "txt");
 			DM C = this->get_constraint_history();
-			C.to_file(con_save_dir, "txt");
+			C.to_file(par::dirs.at("con"), "txt");
 		}
 		if (system.grf_nodes.size() != 0)
-			compute_grf(evalf(num_vars.at("X"))).to_file(grf_save_dir, "txt");
+			compute_grf(evalf(num_vars.at("X"))).to_file(par::dirs.at("grf"), "txt");
 
-		io::save_map(this->report.get_params(), param_save_dir);
+		io::save_map(this->report.get_params(), par::dirs.at("params"));
 	}
 	void Problem::report_constraint_derivatives(std::ostream& out)
 	{
