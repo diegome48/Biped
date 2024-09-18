@@ -23,8 +23,7 @@ constexpr auto dyn_error_save_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Unive
 constexpr auto grf_save_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\grf.txt";
 constexpr auto param_save_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\params.json";
 constexpr auto tracking_goal_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\tools for OC\\pixar initial guess\\pixar_com.json";
-// onstexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\pixar.json";
-constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\triangle_nodes.json";
+constexpr auto body_load_dir = "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\body.json";
 const static std::map<std::string, std::string> var_save_dirs
 {
 	{ "X", x_save_dir },

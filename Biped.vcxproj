@@ -178,7 +178,7 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
   </ItemGroup>
   <ItemGroup>
     <None Include="biped.json" />
-    <None Include="pixar.json" />
+    <None Include="body.json" />
     <None Include="trajectories.json" />
     <None Include="triangle_chain.json" />
     <None Include="triangle_nodes.json" />
