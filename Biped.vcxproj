@@ -161,6 +161,7 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="body\body.h" />
+    <ClInclude Include="settings.h" />
     <ClInclude Include="helpers\debug_macros.h" />
     <ClInclude Include="helpers\report.h" />
     <ClInclude Include="nlp\callbacks.h" />
