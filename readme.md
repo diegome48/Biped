@@ -52,7 +52,7 @@ The information related to the initial state `x0` is used directly for problems 
 
 As an example, a segment describing a thigh could be:
 ```
-"rthigh": {
+"thigh": {
     "mass": 7.3944,
     "Jii": [ 1.224355e-01, 1.837601e-02, 1.224355e-01 ],
     "x0": {
@@ -62,8 +62,8 @@ As an example, a segment describing a thigh could be:
         "w": [ 0.0, 0.0, 0.0 ]
     },
     "nodes": {
-        "rknee": [ 0, -0.21435, 0 ],
-        "rhip": [ 0, 0.21435, 0 ],
+        "knee": [ 0, -0.21435, 0 ],
+        "hip": [ 0, 0.21435, 0 ],
     }
 }
 ```
