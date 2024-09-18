@@ -71,7 +71,9 @@ As an example, a segment describing a thigh could be:
 ```
 
 ### Joints
-Joints constrain the degrees of freedom of the system by forbidding specific relative motions between segments. Currently, only spherical, universal and revolute joints are implemented. Any of these joints force two points from different segments to occupy the same space. This is specified by defining nodes in the joined segments.
+Joints constrain the degrees of freedom of the system by forbidding specific relative motions between a parent and a child segments. The internal joint formulation varies slightly depending on which segment is parent and which child. However, since this software builds the dynamic equations using Newton-Euler formulation, the distinction is not as important as if they were being built in a Lagrangian formulation, where chain directionality has great importance. 
+
+Currently, only spherical, universal and revolute joints are implemented. Any of these joints force two points from different segments to occupy the same space. This is specified by defining nodes in the joined segments.
 
 The format of a joint definition is the following:
 ```
