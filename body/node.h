@@ -6,19 +6,11 @@
 #include <vector>
 #include <functional>
 
+#include "settings.h"
+
 namespace body
 {
 	using namespace casadi;
-	namespace grf
-	{
-		constexpr double k = 1e4;
-		constexpr double cv = 1e5;
-		constexpr double ch = 1e4;
-		constexpr double mu = 1.0;
-		constexpr double zero = 1e-10;
-		constexpr double k_min = 1e-7;
-		constexpr double tan_steep = 1500;
-	}
 
 	// Class representing a point in a (rigid) segment
 	// Holds the local, constant location in the segment's ref. system,

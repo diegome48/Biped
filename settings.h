@@ -77,7 +77,18 @@ namespace par
 	// Are ground reaction forces computed strictly to their physical models?
 	// If false smoothing terms are used to avoid discontinuities.
 	constexpr bool strict_grf = true;
-}
+
+	namespace grf
+	{
+		constexpr double k = 1e4;
+		constexpr double cv = 1e5;
+		constexpr double ch = 1e4;
+		constexpr double mu = 1.0;
+		constexpr double zero = 1e-10;
+		constexpr double k_min = 1e-7;
+		constexpr double tan_steep = 1500;
+	} // Namespace grf
+} // Namespace par
 
 
 #endif // !SETTINGS_H
