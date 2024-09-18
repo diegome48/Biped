@@ -75,6 +75,12 @@ Joints constrain the degrees of freedom of the system by forbidding specific rel
 
 Currently, only spherical, universal and revolute joints are implemented. Any of these joints force two points from different segments to occupy the same space. This is specified by defining nodes in the joined segments.
 
+Spherical joints do not constrain relative rotations, so no extra information is needed to specify them.
+
+Revolute joints need to specify the (single) axis of rotation of the joint, which rotates rigidly with the parent segment. This is done by providing a 3-vector representing the rotation axis in the local coordinates of the parent segment.
+
+Universal joints are specified providing two vectors, one in each of the involved segments. The first rotates rigidly with the parent segment and the second does so with the child. The rotational dynamics of the universal joint are enforced by ensuring that these two vectors are always perpendicular.
+
 The format of a joint definition is the following:
 ```
 <joint_name>: {
