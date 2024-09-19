@@ -164,8 +164,8 @@ namespace io
 			{
 				DM xt = vars.at("X")(Slice(), t);
 				DM axis_local = vars.at("R")(res_i, t);
-				DM axis = evalf(mtimes(n.get().A(xt), axis_local));
-				DM origin = evalf(n.get().r(xt));
+				DM axis = mtimes(n.get().A(xt), axis_local);
+				DM origin = n.get().r(xt);
 				moments[n.get().name].push_back(Vector{ axis, origin });
 			}
 			++node_i;
