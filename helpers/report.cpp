@@ -71,7 +71,7 @@ namespace io
 			{
 				// Computing every node's grm contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt)(Slice(3, 6)));
+				DM axis = n.get().grf(xt)(Slice(3, 6));
 				DM origin { 0.0, 0.0, 0.0 };
 				if (startswith(n.get().name, 'r'))
 					origin = par::system.rfoot(xt);
