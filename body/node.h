@@ -79,6 +79,7 @@ namespace body
 
 		// Computes (smooth) numerical model of grf
 		MX grf(const MX& x) const;
+		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); }
 
 		// Computes vertical component of the grfs, Diego 2024 model
 		MX grf_v_diego_2024(const MX& x) const;
