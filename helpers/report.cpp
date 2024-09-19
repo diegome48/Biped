@@ -297,6 +297,7 @@ namespace io
 		io::save_map(this->build_json(), file_destination);
 		this->data = {};
 	}
+
 	std::ostream& operator<<(std::ostream& out, const Vector& v)
 	{
 		out << "Vector{ axis: " << v.axis << ", origin: " << v.origin;
