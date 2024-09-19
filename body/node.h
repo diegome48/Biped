@@ -74,6 +74,7 @@ namespace body
 
 		// Computes rotational matrix
 		MX A(const MX& x) const;
+		DM A(const DM& x) const { return evalf(this->A(MX(x))); }
 
 		// Computes rotational matrix relative to other Node's reference
 		MX Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
