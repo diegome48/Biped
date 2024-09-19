@@ -57,6 +57,7 @@ namespace body
 			MX r_cm = x(this->r_i);
 			return r_cm + mtimes(this->A(x), this->s);
 		}
+		DM r(const DM& x) const { return evalf(this->r(MX(x))); }
 
 		// Extracts quaternions
 		MX p(const MX& x) const { return x(this->p_i); }
