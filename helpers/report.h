@@ -36,22 +36,24 @@ namespace io
 	
 	std::ostream& operator<<(std::ostream& out, const Vector& v);
 
+	// Dictionary containing multiple series of Vector objects
 	using v_series_dict = std::map<std::string, std::vector<Vector>>;
-	using force_compendium = std::map<std::string, v_series_dict>;
+
+	// Dictionary containing multiple Vector-series dictionaries
+	using compendium = std::map<std::string, v_series_dict>;
 
 	// Class to process variables into meaningful variables and save them
 	class Report
 	{
 	private:
-		force_compendium data;
+		compendium data;
 
 		// Builds a json object containing all forces and moments available
 		json build_json() const;
 
 	public:
-		// Loads and processes the data in vars. vars must contain "X", "U",
-		// "L" and/or "R" entries, depending in the flags passed to the
-		// constructor.
+		// Loads and processes the data in vars. vars must contain at least
+		// the state matrix X.
 		Report& load_data(const DMDict& vars);
 
 		std::map<std::string, double> get_params() const;
