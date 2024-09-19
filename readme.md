@@ -5,12 +5,12 @@ An Optimal Control (OC) setup based on CasADi. It can control an arbitrary syste
 The system of rigid bodies must be specified in `body.json`. The system is specified in terms of **segments**, **joints** and **nodes**. Segments specify the properties of the rigid bodies, such as mass or inertia. Nodes are points moving rigdly with respect to one of the segments. Joints restrict the relative movement between segments.
 
 At its base level, `body.json` must contain the following entries
- - "segments": Segments (rigid bodies) of the system.
- - "joints": Joints connecting the segments of the system.
- - "grf_nodes": Nodes that are allowed to interact with the ground
- - "periodic_nodes": Nodes that are required to be in the same state at the beginning and end of the simulation, if this applies.
- - "residuals": Nodes at which residual forces are applied. If residuals are allowed in the OC problem, a 6 degree of freedom generalized force is applied at the node.
- - "split_grf": Boolean. If true, the ground reaction forces are split between left and right sides of the body; otherwise all ground reaction forces are summed into a single vector. TODO describe how they are split left from right
+ - `"segments"`: Segments (rigid bodies) of the system.
+ - `"joints"`: Joints connecting the segments of the system.
+ - `"grf_nodes"`: Nodes that are allowed to interact with the ground
+ - `"periodic_nodes"`: Nodes that are required to be in the same state at the beginning and end of the simulation, if this applies.
+ - `"residuals"`: Nodes at which residual forces are applied. If residuals are allowed in the OC problem, a 6 degree of freedom generalized force is applied at the node.
+ - `"split_grf"`: Boolean. If true, the ground reaction forces are split between left and right sides of the body; otherwise all ground reaction forces are summed into a single vector. TODO describe how they are split left from right
 
 The values of the base-level entries are a lists containing definitions for all the elements of the associated key in the system. This means that the key "segments" has an associated value of a list of segment definitions.
 
@@ -45,7 +45,7 @@ where the elements between less/more than (<>) must be provided by the user, and
  - `<initial_translational_derivatives>` (3-vector): The time-derivative of the translational coordinates of the segment at time 0.
  - `<initial_rotational_velocities>` (3-vector): Rotation velocity vector of the segment at time 0.
  - `<node_name_X>` (string): The name of the node. There cannot be repeated node names in a segment, but two nodes can have the same name if they are located in different segments (see the subsection about node input).
- - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment.
+ - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment (see subsection about node input).
 
 
 The information related to the initial state `x0` is used directly for problems that require it -- mainly Forward Dynamics -- and used to form an initial guess otherwise.
@@ -137,5 +137,33 @@ Note that this joint specification assumes the existance of the segments "foot" 
 }
 ```
 
-### Nodes and node lists
-TODO
+### Nodes
+Nodes are defined inside the segment they are attached to. To define a node, you need to create an entry in the `"nodes"` dictionary, located inside every segment entry. Each node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
+
+The name of the node `<node_name>` must be unique inside each segment: other segments are allowed to contain nodes with the same `<node_name>`, but two entries with the same name inside the same segment will cause an error. The `<node_name>` "com" is not allowed, since it is the name of the node representing the center of mass of the segment, added by default by the program.
+
+The position of the node with respect to the segment, `<node_position>`, represent the displacement from the node to the segment's center of mass and must be expressed in the local coordinates of the segment. There aren't any uniqueness requirements on `<node_position>`, but it is unlikely that you will need two different nodes placed on the same spot of the same segment. Note that segments represent rigid bodies in this software. Therefore, the location of a node with respect to its segment, when expressed in local coordinates (i.e., `<node_position>`) is constant at all times.
+
+#### Nodes specifying joints
+To specify a joint, one has to provide the center of rotation in both of the segments involved. These locations are specified as regular nodes inside the segments. However, both nodes must have the same name, and this name must be the name of the joint.
+
+An example is provided at the end of the joint subsection. There, a joint called `"ankle"` is defined, constraining the segments `"foot"` and "shank". In order for the input to be correct, an `"ankle"` node must be defined in the `"nodes"` of both `"foot"` and `"ankle"`.
+
+#### Node lists outside of segments
+Lists of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. The nodes in these lists are specified by referring to nodes defined inside segments. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
+```
+<node_list>: [
+    ...
+    [<segment_name>, <node_name>]
+    ...
+]
+```
+where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or `"residuals"`, and any number of unique segment-node combinations is allowed. Note that this expects that for every entry, there exists a segment named `<segment_name>` with an associated node named `<node_name>` -- with the exception of the node name `"com"`, which is added by default to every existing segment (the segment still has to exist). An example of a list of ground-reaction-force nodes could be the following:
+
+```
+"grf_nodes": [
+    ["foot", "heel"],
+    ["foot", "toes"]
+]
+```
+which would mean that the nodes `"heel"` and `"toes"`, defined in the segment `"foot"`, would be influenced by the ground forces.
