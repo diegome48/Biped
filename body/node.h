@@ -68,6 +68,7 @@ namespace body
 			MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
 			return x(this->rdot_i) + v_rot;
 		}
+		DM rdot(const DM& x) const { return evalf(this->rdot(MX(x))); }
 
 		// Extracts rotational velocities (of the center of mass)
 		MX w_com(const MX& x) const { return x(this->w_i); }
