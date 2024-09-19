@@ -124,7 +124,7 @@ namespace io
 					{"u", vars.at("U")(u_range, t)}
 				};
 				DMDict out = j.second.control(in);
-				Vector v{out.at("m"), evalf(n.r(in.at("x")))};
+				Vector v{out.at("m"), n.r(in.at("x"))};
 				moments[j.first].push_back(v);
 			}
 			u_i += j.second.dof;
