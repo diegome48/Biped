@@ -138,8 +138,13 @@ Note that this joint specification assumes the existance of the segments "foot" 
 ```
 
 ### Nodes
-Nodes are defined inside the segment they are attached to. To define a node, you need to create an entry in the "nodes" dictionary, located inside every segment entry. Each node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
+Nodes are defined inside the segment they are attached to. To define a node, you need to create an entry in the `"nodes"` dictionary, located inside every segment entry. Each node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
 
 The name of the node `<node_name>` must be unique inside each segment: other segments are allowed to contain nodes with the same `<node_name>`, but two entries with the same name inside the same segment will cause an error. The `<node_name>` "com" is not allowed, since it is the name of the node representing the center of mass of the segment, added by default by the program.
 
 The position of the node with respect to the segment, `<node_position>`, represent the displacement from the node to the segment's center of mass and must be expressed in the local coordinates of the segment. There aren't any uniqueness requirements on `<node_position>`, but it is unlikely that you will need two different nodes placed on the same spot of the same segment. Note that segments represent rigid bodies in this software. Therefore, the location of a node with respect to its segment, when expressed in local coordinates (i.e., `<node_position>`) is constant at all times.
+
+#### Nodes specifying joints
+To specify a joint, one has to provide the center of rotation in both of the segments involved. These locations are specified as regular nodes inside the segments. However, both nodes must have the same name, and this name must be the name of the joint.
+
+An example is provided at the end of the joint subsection. There, a joint called `"ankle"` is defined, constraining the segments `"foot"` and "shank". In order for the input to be correct, an `"ankle"` node must be defined in the `"nodes"` of both `"foot"` and `"ankle"`.
