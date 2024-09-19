@@ -19,8 +19,8 @@ namespace io
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt)(Slice(0, 3)));
-				DM origin = evalf(n.get().r(xt));
+				DM axis = n.get().grf(xt)(Slice(0, 3));
+				DM origin = n.get().r(xt);
 				forces[n.get().name].push_back(Vector{ axis, origin });
 			}
 		}
