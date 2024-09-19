@@ -45,7 +45,7 @@ where the elements between less/more than (<>) must be provided by the user, and
  - `<initial_translational_derivatives>` (3-vector): The time-derivative of the translational coordinates of the segment at time 0.
  - `<initial_rotational_velocities>` (3-vector): Rotation velocity vector of the segment at time 0.
  - `<node_name_X>` (string): The name of the node. There cannot be repeated node names in a segment, but two nodes can have the same name if they are located in different segments (see the subsection about node input).
- - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment.
+ - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment (see subsection about node input).
 
 
 The information related to the initial state `x0` is used directly for problems that require it -- mainly Forward Dynamics -- and used to form an initial guess otherwise.
@@ -137,5 +137,9 @@ Note that this joint specification assumes the existance of the segments "foot" 
 }
 ```
 
-### Nodes and node lists
-TODO
+### Nodes
+Nodes are defined inside the segment they are attached to. To define a node, you need to create an entry in the "nodes" dictionary, located inside every segment entry. Each node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
+
+The name of the node `<node_name>` must be unique inside each segment: other segments are allowed to contain nodes with the same `<node_name>`, but two entries with the same name inside the same segment will cause an error. The `<node_name>` "com" is not allowed, since it is the name of the node representing the center of mass of the segment, added by default by the program.
+
+The position of the node with respect to the segment, `<node_position>`, represent the displacement from the node to the segment's center of mass and must be expressed in the local coordinates of the segment. There aren't any uniqueness requirements on `<node_position>`, but it is unlikely that you will need two different nodes placed on the same spot of the same segment. Note that segments represent rigid bodies in this software. Therefore, the location of a node with respect to its segment, when expressed in local coordinates (i.e., `<node_position>`) is constant at all times.
