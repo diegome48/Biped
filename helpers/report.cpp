@@ -144,7 +144,7 @@ namespace io
 			for (int t = 0; t < par::N-1; ++t)
 			{
 				DM axis = vars.at("R")(res_i, t);
-				DM origin = evalf(n.get().r(vars.at("X")(Slice(), t)));
+				DM origin = n.get().r(vars.at("X")(Slice(), t));
 				forces[n.get().name].push_back(Vector{ axis, origin });
 			}
 			++node_i;
