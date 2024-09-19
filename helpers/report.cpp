@@ -210,8 +210,8 @@ namespace io
 				velocities[node_name] = {};
 				for (int t = 0; t < par::N; ++t)
 				{
-					DM origin = evalf(n.r(X(Slice(), t)));
-					DM v = evalf(n.rdot(X(Slice(), t)));
+					DM origin = n.r(X(Slice(), t));
+					DM v = n.rdot(X(Slice(), t));
 					velocities[node_name].push_back(Vector{ v, origin });
 				}
 			}
