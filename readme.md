@@ -148,3 +148,22 @@ The position of the node with respect to the segment, `<node_position>`, represe
 To specify a joint, one has to provide the center of rotation in both of the segments involved. These locations are specified as regular nodes inside the segments. However, both nodes must have the same name, and this name must be the name of the joint.
 
 An example is provided at the end of the joint subsection. There, a joint called `"ankle"` is defined, constraining the segments `"foot"` and "shank". In order for the input to be correct, an `"ankle"` node must be defined in the `"nodes"` of both `"foot"` and `"ankle"`.
+
+#### Node lists outside of segments
+Lists of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. The nodes in these lists are specified by referring to nodes defined inside segments. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
+```
+<node_list>: [
+    ...
+    [<segment_name>, <node_name>]
+    ...
+]
+```
+where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or `"residuals"`, and any number of unique segment-node combinations is allowed. Note that this expects that for every entry, there exists a segment named `<segment_name>` with an associated node named `<node_name>` -- with the exception of the node name `"com"`, which is added by default to every existing segment (the segment still has to exist). An example of a list of ground-reaction-force nodes could be the following:
+
+```
+"grf_nodes": [
+    ["foot", "heel"],
+    ["foot", "toes"]
+]
+```
+which would mean that the nodes `"heel"` and `"toes"`, defined in the segment `"foot"`, would be influenced by the ground forces.
