@@ -184,7 +184,7 @@ namespace io
 				positions[node_name] = {};
 				for (int t = 0; t < par::N; ++t)
 				{
-					DM r = evalf(n.r(X(Slice(), t)));
+					DM r = n.r(X(Slice(), t));
 					positions[node_name].push_back(Vector{ r });
 				}
 			}
