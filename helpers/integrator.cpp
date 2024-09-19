@@ -2,7 +2,7 @@
 
 #include <fstream>
 #include "body/body.h"
-#include "params.h"
+#include "body/params.h"
 #include "helpers/linalg.h"
 #include "nlp/dynamics.h"
 

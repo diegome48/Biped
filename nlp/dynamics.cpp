@@ -1,6 +1,6 @@
 #include "dynamics.h"
 #include "body/body.h"
-#include "params.h"
+#include "body/params.h"
 #include "helpers/linalg.h"
 
 namespace dyn
@@ -38,12 +38,6 @@ namespace dyn
 		MX l = MX::sym("l", par::l_dim);
 		MX r = MX::sym("r", par::r_dim);
 
-		// Extraction of q and v for direct use
-		MX q = x(Slice(0, par::q_dim));
-		if (par::force_unit_quaternion)
-			q = alg::normalize_quaternions(q);
-		MX v = x(Slice(par::q_dim, par::x_dim));
-
 		// Computation of B
 		MX B = system.B({ {"x", x} }).at("B");
 		// Computation of applied forces
@@ -51,6 +45,7 @@ namespace dyn
 		MX app_forces = system.app_forces(in).at("g");
 
 		// Computation of the b term
+		MX v = x(Slice(par::q_dim, par::x_dim));
 		MX b = b_functor({ {"v", v} }).at("b");
 
 		// Computation of the raw accelerations
@@ -64,6 +59,9 @@ namespace dyn
 		MX vdot = system.acceleration_functor(acc_input).at("vdot");
 
 		// Transformation from v to qdot
+		MX q = par::force_unit_quaternion ?
+			x(Slice(0, par::q_dim)) :
+			alg::normalize_quaternions(x(Slice(0, par::q_dim)));
 		MX qdot = mtimes(alg::tangent_matrix(q), v);
 		MX xdot = vertcat(qdot, vdot);
 

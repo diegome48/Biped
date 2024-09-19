@@ -3,8 +3,8 @@
 
 #include <casadi/casadi.hpp>
 
-#include <params.h>
-#include <body/node.h>
+#include "body/params.h"
+#include "body/node.h"
 
 namespace nlp
 {

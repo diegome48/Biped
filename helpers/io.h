@@ -60,17 +60,16 @@ namespace io
 		return read_matrix_dict(read_json(filename));
 	}
 
+
+	// Reads a map of <string, vector<double>> entries from json format
 	inline body::vdict read_vector_dict(const json& j)
 	{
 		body::vdict vd;
 		for (const auto& entry : j.items())
 		{
-			std::string k = entry.key();
-			if (k == "t")
-				continue;
-			vd[k] = {};
+			vd[entry.key()] = {};
 			for (const auto& scalar : entry.value())
-				vd[k].push_back(scalar);
+				vd[entry.key()].push_back(scalar);
 		}
 			
 		return vd;

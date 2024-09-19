@@ -9,7 +9,7 @@ namespace alg
 {
 	using namespace casadi;
 
-	// Computes the rotation matrix A from the Euler parameters p (MX version)
+	// Computes the rotation matrix A from the Euler parameters/quaternions p
 	inline const MX rotation_matrix(const MX& p)
 	{
 		const auto& e0 = p(0);
@@ -19,8 +19,8 @@ namespace alg
 			    2 * (mtimes(e, e.T()) + e0 * skew(e));
 	}
 
-	// Computes the L matrix from the euler parameters p
-	// See Nikravesh pg. 167 for the definition of L
+	// Computes the L matrix from the euler parameters/quaternions p
+	// Definition of L as in Nikravesh pg. 167
 	inline MX L(const MX& p)
 	{
 		MX e0 = p(0);
@@ -32,30 +32,28 @@ namespace alg
 		);
 	}
 
-
 	// Computes the tangent matrix, i.e. the linear map from v to qdot
-	// Input:
-	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]
+	// Built by stacking the linear maps (rdot, w) --> (rdot, pdot) for every
+	// segment in the system
 	inline MX tangent_matrix(const MX& q)
 	{
 		constexpr int pos_dim = 7;
 		constexpr int vel_dim = 6;
 		int seg_count = q.size1() / pos_dim;
 
-		MX T = MX(pos_dim * seg_count, vel_dim * seg_count);
+		MX T = MX(q.size1(), vel_dim * seg_count);
 
 		for (int i = 0; i < seg_count; ++i)
 		{
-			// Moving to the relevant block
+			// Moving to the beginning of the relevant block
 			int row = pos_dim * i;
 			int col = vel_dim * i;
 
 			// Assigning the relevant values to T:
-			// No change in rotational coordinates, so block is I
+			// rdot --> rdot map (identity)
 			T(Slice(row, row + 3), Slice(col, col + 3)) = MX::eye(3);
 
-			// Writing down the Li matrix divided by two for the linear transformation
-			// between omega and the derivative of the Euler parameters.
+			// w --> pdot map (see Nikravesh 175)
 			MX p = q(Slice(row + 3, row + 7));
 			T(Slice(row + 3, row + 7), Slice(col + 3, col + 6)) = 
 				L(p).T() / 2.0;
@@ -74,12 +72,19 @@ namespace alg
 		return mtimes(tangent_matrix(q).T(), qdot);
 	}
 
-	inline DM qdot_to_w(const DM& q, const DM& qdot) { return evalf(qdot_to_w(q, qdot));	}
+	inline DM qdot_to_w(const DM& q, const DM& qdot) { return evalf(qdot_to_w(MX(q), MX(qdot))); }
 
-	// Computes the tangent matrix, i.e. the linear map from v to qdot
-	// Input:
-	//	- q: positional vector, [q1; ... ; qb] = [r1; p1; ... ; rb; pb]
+	// Computes the rotation velocities w from the time derivative of the
+	// quaternions, qdot. The quaternions q are also needed to compute the 
+	// tangent matrix.
+	inline MX w_to_qdot(const MX& q, const MX& w)
+	{
+		return mtimes(tangent_matrix(q), w);
+	}
 
+	inline DM w_to_qdot(const DM& q, const DM& qdot) { return evalf(w_to_qdot(q, qdot)); }
+
+	// Computes a vector that is NOT PARALLEL to the argument vector
 	inline DM guess_normal(const DM& n)
 	{
 		static const DM n_guess_a{ 1, 0, 0 };
@@ -92,23 +97,28 @@ namespace alg
 	}
 
 	// Computes an 3D ortonormal basis based on the 3D vector n1.
-	// First vector of the basis is parallel to n1
+	// First vector of the basis is parallel to n1, right hand rule applies
 	inline std::vector<DM> gram_schmidt(const DM& n1)
 	{
 		DM n1_unit = n1 / norm_2(n1);
 
 		DM n_guess = guess_normal(n1);
-		DM n2 = n_guess - dot(n_guess, n1);
+		DM n2 = n_guess - n1 * dot(n_guess, n1);
 		DM n2_unit = n2 / norm_2(n2);
 
-		DM n3_unit = cross(n1, n2);
+		DM n3_unit = cross(n1_unit, n2_unit);
 		return { n1_unit, n2_unit, n3_unit };
 	}
 
+	// If q is a quaternion (4-vector), returns the vector normalized by
+	// its Euclidean norm.
+	// If q is a position vector, returns a version of the quaternion vector 
+	// with its quaternions normalized by their Euclidian norm
 	inline MX normalize_quaternions(const MX& q)
 	{
 		assert(q.size2() == 1 && "non-column-vector passed to normalize_quaternions");
 		if (q.size1() == 4) return q / norm_2(q);
+		assert(q.size1() % 7 == 0 && "q must be either a quaternion or a position vector");
 		MX q_hat{ q };
 		for (int i = 0; i < q.size1() / 7; ++i)
 		{
@@ -123,6 +133,8 @@ namespace alg
 		return evalf(normalize_quaternions(MX(q)));
 	}
 
+	// Computes N points linearly spaced between ti and tf.
+	// ti is included, tf not
 	inline std::vector<double> linspace(double ti, double tf, int N)
 	{
 		std::vector<double> v;

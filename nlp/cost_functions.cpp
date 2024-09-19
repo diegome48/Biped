@@ -1,6 +1,6 @@
 #include "cost_functions.h"
 
-#include "params.h"
+#include "body/params.h"
 
 namespace nlp
 {
@@ -44,11 +44,18 @@ namespace nlp
 		return error;
 	}
 
-	MX height_error(const MX& X, const vdict& marker_heights)
+	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
 	{
 		MX error = 0;
 		for (const auto& k_v : marker_heights)
 		{
+			// Unrecognized vectors as nodes are ignored (e.g. time vector)
+			if (!par::system.contains_node(k_v.first))
+			{
+				if (warn_unrecognized)
+					std::cerr << "Unrecognized node at height_error: " + k_v.first << std::endl;
+				continue;
+			}
 			std::vector<double> marker_height{ k_v.second };
 			for (int i = 0; i < par::N; ++i)
 			{

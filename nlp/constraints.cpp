@@ -1,5 +1,5 @@
 #include "constraints.h"
-#include "params.h"
+#include "body/params.h"
 #include "dynamics.h"
 
 namespace nlp
@@ -118,11 +118,11 @@ namespace nlp
 	{
 		for (int t = 0; t < par::N-1; ++t)
 		{
-			double pen = R(1, t).scalar() / body::grf::k;
+			double pen = R(1, t).scalar() / par::grf::k;
 			for (int i = 0; i < par::system.seg_count; ++i)
 				X(7*i + 1, t) -= pen;
 		}
-		double pen = R(1, par::N - 2).scalar() / body::grf::k;
+		double pen = R(1, par::N - 2).scalar() / par::grf::k;
 		for (int i = 0; i < par::system.seg_count; ++i)
 			X(7 * i + 1, par::N-1) -= pen;
 	}
@@ -224,7 +224,7 @@ namespace nlp
 		for (int t = 0; t < par::N; ++t)
 		{
 			MX xt = all_vars.at("X")(Slice(), t);
-			MX vertical_grf = par::system.grf(xt, par::strict_grf)(1);
+			MX vertical_grf = par::system.grf(xt)(1);
 			cons.push_back(vertical_grf < par::max_grf);
 		}
 		return cons;

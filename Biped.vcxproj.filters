@@ -81,6 +81,6 @@
     <None Include="trajectories.json" />
     <None Include="triangle_chain.json" />
     <None Include="triangle_nodes.json" />
-    <None Include="pixar.json" />
+    <None Include="body.json" />
   </ItemGroup>
 </Project>

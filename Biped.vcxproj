@@ -161,6 +161,7 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="body\body.h" />
+    <ClInclude Include="settings.h" />
     <ClInclude Include="helpers\debug_macros.h" />
     <ClInclude Include="helpers\report.h" />
     <ClInclude Include="nlp\callbacks.h" />
@@ -173,15 +174,14 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
     <ClInclude Include="helpers\linalg.h" />
     <ClInclude Include="nlp\problem.h" />
     <ClInclude Include="body\node.h" />
-    <ClInclude Include="params.h" />
+    <ClInclude Include="body\params.h" />
     <ClInclude Include="body\segment.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="biped.json" />
-    <None Include="pixar.json" />
-    <None Include="trajectories.json" />
-    <None Include="triangle_chain.json" />
-    <None Include="triangle_nodes.json" />
+    <None Include=".gitattributes" />
+    <None Include=".gitignore" />
+    <None Include="body.json" />
+    <None Include="readme.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

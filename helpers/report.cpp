@@ -19,8 +19,8 @@ namespace io
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt, par::strict_grf)(Slice(0, 3)));
-				DM origin = evalf(n.get().r(xt));
+				DM axis = n.get().grf(xt)(Slice(0, 3));
+				DM origin = n.get().r(xt);
 				forces[n.get().name].push_back(Vector{ axis, origin });
 			}
 		}
@@ -71,7 +71,7 @@ namespace io
 			{
 				// Computing every node's grm contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = evalf(n.get().grf(xt, par::strict_grf)(Slice(3, 6)));
+				DM axis = n.get().grf(xt)(Slice(3, 6));
 				DM origin { 0.0, 0.0, 0.0 };
 				if (startswith(n.get().name, 'r'))
 					origin = par::system.rfoot(xt);
@@ -124,7 +124,7 @@ namespace io
 					{"u", vars.at("U")(u_range, t)}
 				};
 				DMDict out = j.second.control(in);
-				Vector v{out.at("m"), evalf(n.r(in.at("x")))};
+				Vector v{out.at("m"), n.r(in.at("x"))};
 				moments[j.first].push_back(v);
 			}
 			u_i += j.second.dof;
@@ -144,7 +144,7 @@ namespace io
 			for (int t = 0; t < par::N-1; ++t)
 			{
 				DM axis = vars.at("R")(res_i, t);
-				DM origin = evalf(n.get().r(vars.at("X")(Slice(), t)));
+				DM origin = n.get().r(vars.at("X")(Slice(), t));
 				forces[n.get().name].push_back(Vector{ axis, origin });
 			}
 			++node_i;
@@ -164,8 +164,8 @@ namespace io
 			{
 				DM xt = vars.at("X")(Slice(), t);
 				DM axis_local = vars.at("R")(res_i, t);
-				DM axis = evalf(mtimes(n.get().A(xt), axis_local));
-				DM origin = evalf(n.get().r(xt));
+				DM axis = mtimes(n.get().A(xt), axis_local);
+				DM origin = n.get().r(xt);
 				moments[n.get().name].push_back(Vector{ axis, origin });
 			}
 			++node_i;
@@ -184,7 +184,7 @@ namespace io
 				positions[node_name] = {};
 				for (int t = 0; t < par::N; ++t)
 				{
-					DM r = evalf(n.r(X(Slice(), t)));
+					DM r = n.r(X(Slice(), t));
 					positions[node_name].push_back(Vector{ r });
 				}
 			}
@@ -210,8 +210,8 @@ namespace io
 				velocities[node_name] = {};
 				for (int t = 0; t < par::N; ++t)
 				{
-					DM origin = evalf(n.r(X(Slice(), t)));
-					DM v = evalf(n.rdot(X(Slice(), t)));
+					DM origin = n.r(X(Slice(), t));
+					DM v = n.rdot(X(Slice(), t));
 					velocities[node_name].push_back(Vector{ v, origin });
 				}
 			}
@@ -263,12 +263,12 @@ namespace io
 			{"N", par::N},
 			{"integration_substeps", par::integration_substeps},
 			{"max_control", par::max_control},
-			{"grf_k", body::grf::k},
-			{"grf_cv", body::grf::cv},
-			{"grf_ch", body::grf::ch},
-			{"grf_mu", body::grf::mu},
-			{"grf_zero", body::grf::zero},
-			{"grf_tan_steep", body::grf::tan_steep},
+			{"grf_k", par::grf::k},
+			{"grf_cv", par::grf::cv},
+			{"grf_ch", par::grf::ch},
+			{"grf_mu", par::grf::mu},
+			{"grf_zero", par::grf::zero},
+			{"grf_tan_steep", par::grf::tan_steep},
 		};
 	}
 
@@ -297,6 +297,7 @@ namespace io
 		io::save_map(this->build_json(), file_destination);
 		this->data = {};
 	}
+
 	std::ostream& operator<<(std::ostream& out, const Vector& v)
 	{
 		out << "Vector{ axis: " << v.axis << ", origin: " << v.origin;

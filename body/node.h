@@ -6,19 +6,11 @@
 #include <vector>
 #include <functional>
 
+#include "settings.h"
+
 namespace body
 {
 	using namespace casadi;
-	namespace grf
-	{
-		constexpr double k = 1e5;
-		constexpr double cv = 1e6;
-		constexpr double ch = 1e6;
-		constexpr double mu = 1.0;
-		constexpr double zero = 1e-10;
-		constexpr double k_min = 1e-7;
-		constexpr double tan_steep = 1500;
-	}
 
 	// Class representing a point in a (rigid) segment
 	// Holds the local, constant location in the segment's ref. system,
@@ -65,6 +57,7 @@ namespace body
 			MX r_cm = x(this->r_i);
 			return r_cm + mtimes(this->A(x), this->s);
 		}
+		DM r(const DM& x) const { return evalf(this->r(MX(x))); }
 
 		// Extracts quaternions
 		MX p(const MX& x) const { return x(this->p_i); }
@@ -75,21 +68,32 @@ namespace body
 			MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
 			return x(this->rdot_i) + v_rot;
 		}
+		DM rdot(const DM& x) const { return evalf(this->rdot(MX(x))); }
 
 		// Extracts rotational velocities (of the center of mass)
 		MX w_com(const MX& x) const { return x(this->w_i); }
 
 		// Computes rotational matrix
 		MX A(const MX& x) const;
+		DM A(const DM& x) const { return evalf(this->A(MX(x))); }
 
 		// Computes rotational matrix relative to other Node's reference
 		MX Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
 
 		// Computes (smooth) numerical model of grf
-		MX grf(const MX& x, bool strict = false) const;
+		MX grf(const MX& x) const;
+		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); }
+
+		// Computes vertical component of the grfs, Diego 2024 model
+		MX grf_v_diego_2024(const MX& x) const;
 
 		// Computes an optionally smooth Hunt and Crossley 1975 model for grf
-		MX grf_hunt_crossley(const MX& x, bool strict = false) const;
+		MX grf_v_hunt_crossley(const MX& x) const;
+	
+		// Computes the horizontal component of the GRFs, given the vertical force
+		// The model is a horizontal damper limited by a Coulomb friction
+		// Returns a 2D vector containing x and z coordinates
+		MX grf_h(const MX& x, const MX& fy) const;
 	};
 
 	std::ostream& operator<<(std::ostream& out, const Node& n);

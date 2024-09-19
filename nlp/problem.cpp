@@ -2,7 +2,7 @@
 #include "helpers/integrator.h"
 #include "helpers/linalg.h"
 #include "body/body.h"
-#include "params.h"
+#include "body/params.h"
 #include "dynamics.h"
 #include "constraints.h"
 #include "cost_functions.h"
@@ -31,7 +31,7 @@ namespace nlp
 		// TODO remove after being done with pixar
 		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
 		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * body::grf::k);
+		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
 		for (const auto& n : par::system.grf_nodes)
 		{
 			for (int t = 0; t < par::N; ++t)
@@ -50,11 +50,11 @@ namespace nlp
 		ComTracker(io::read_matrix_dict(X_track_file))
 	{}
 
-	HeightTracker::HeightTracker(const vdict& X_markers)
+	HeightTracker::HeightTracker(const vdict& marker_height)
 	{
 		this->problem_name = "Height tracker";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::height_error(vars.at("X"), X_markers);
+		MX cost = nlp::height_error(vars.at("X"), marker_height);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
@@ -64,7 +64,7 @@ namespace nlp
 		// TODO remove after being done with pixar
 		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
 		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * body::grf::k);
+		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
 		for (const auto& n : par::system.grf_nodes)
 		{
 			for (int t = 0; t < par::N; ++t)
@@ -79,8 +79,8 @@ namespace nlp
 		this->set_initial_guess(par::linear_guess);
 	}
 
-	HeightTracker::HeightTracker(const std::string& X_track_file) :
-		HeightTracker(io::read_vector_dict(X_track_file))
+	HeightTracker::HeightTracker(const std::string& track_file) :
+		HeightTracker(io::read_vector_dict(track_file))
 	{}
 
 	ForwardDynamics::ForwardDynamics()
@@ -100,7 +100,7 @@ namespace nlp
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::initial_state(this->vars, x0));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		this->set_initial_guess(par::compute_linear_guess(x0));
+		this->set_initial_guess(par::linear_guess);
 	}
 
 	InverseDynamics::InverseDynamics(const DM& X)
@@ -187,8 +187,8 @@ namespace nlp
 	{
 		DMDict solution = this->extract_vars();
 		for (std::string& var : this->var_names())
-			solution[var].to_file(var_save_dirs.at(var));
-		this->report.load_data(solution).dump(report_save_dir);
+			solution[var].to_file(par::dirs.at(var));
+		this->report.load_data(solution).dump(par::dirs.at("report"));
 	}
 
 	void Problem::setup_solver()
@@ -265,7 +265,7 @@ namespace nlp
 
 		for (int t = 0; t < par::N; ++t)
 			for (const body::Node& n : system.grf_nodes)
-				grf(Slice(), t) += evalf(n.grf(X(Slice(), t), par::strict_grf)(Slice(0, 3)));
+				grf(Slice(), t) += evalf(n.grf(X(Slice(), t))(Slice(0, 3)));
 
 		return grf;
 	}
@@ -280,19 +280,19 @@ namespace nlp
 		// DM dyn_error = horzcat(dynamic_constraints(num_vars, false));
 		MX dyn_error = vertcat(dynamic_constraints(num_vars, false));
 
-		evalf(num_vars.at("X")).to_file(x_save_dir, "txt");
-		evalf(num_vars.at("U")).to_file(u_save_dir, "txt");
-		evalf(dyn_error).to_file(dyn_error_save_dir, "txt");
+		evalf(num_vars.at("X")).to_file(par::dirs.at("X"), "txt");
+		evalf(num_vars.at("U")).to_file(par::dirs.at("U"), "txt");
+		evalf(dyn_error).to_file(par::dirs.at("dyn_error"), "txt");
 		if (par::l_dim > 0)
 		{
-			evalf(num_vars.at("L")).to_file(l_save_dir, "txt");
+			evalf(num_vars.at("L")).to_file(par::dirs.at("L"), "txt");
 			DM C = this->get_constraint_history();
-			C.to_file(con_save_dir, "txt");
+			C.to_file(par::dirs.at("con"), "txt");
 		}
 		if (system.grf_nodes.size() != 0)
-			compute_grf(evalf(num_vars.at("X"))).to_file(grf_save_dir, "txt");
+			compute_grf(evalf(num_vars.at("X"))).to_file(par::dirs.at("grf"), "txt");
 
-		io::save_map(this->report.get_params(), param_save_dir);
+		io::save_map(this->report.get_params(), par::dirs.at("params"));
 	}
 	void Problem::report_constraint_derivatives(std::ostream& out)
 	{
