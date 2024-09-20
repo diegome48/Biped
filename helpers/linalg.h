@@ -78,7 +78,24 @@ namespace alg
 		return 0.5 * mtimes(L(p), w);
 	}
 
+	inline MX qdot_to_v(const MX& q, const MX& qdot)
+	{
+		int seg_count = q.size1() / pos_dim;
+		MX v = MX(vel_dim * seg_count);
 
+		for (int i = 0; i < seg_count; ++i)
+		{
+			// Moving to the beginning of the relevant block
+			int q_i = pos_dim * i;
+			int v_i = vel_dim * i;
+			Slice p_i{ q_i + 3, q_i + 7 };
+				// Copy rdots, transform w --> pdot
+			v(Slice(v_i, v_i + 3)) = qdot(Slice(q_i, q_i + 3));
+			v(Slice(v_i + 3, v_i + 7)) = pdot_to_w(q(p_i), qdot(p_i));
+		}
+
+		return v;
+	}
 
 	inline DM qdot_to_v(const DM& q, const DM& qdot) { return evalf(qdot_to_v(MX(q), MX(qdot))); }
 
