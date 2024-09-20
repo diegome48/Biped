@@ -9,6 +9,9 @@ namespace alg
 {
 	using namespace casadi;
 
+	constexpr int pos_dim = 7;
+	constexpr int vel_dim = 6;
+
 	// Computes the rotation matrix A from the Euler parameters/quaternions p
 	inline const MX rotation_matrix(const MX& p)
 	{
@@ -37,8 +40,6 @@ namespace alg
 	// segment in the system
 	inline MX tangent_matrix(const MX& q)
 	{
-		constexpr int pos_dim = 7;
-		constexpr int vel_dim = 6;
 		int seg_count = q.size1() / pos_dim;
 
 		MX T = MX(q.size1(), vel_dim * seg_count);
