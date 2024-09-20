@@ -42,7 +42,7 @@ namespace alg
 
 	inline MX w_to_pdot(const MX& p, const MX& w)
 	{
-		return 0.5 * mtimes(L(p), w);
+		return 0.5 * mtimes(L(p).T(), w);
 	}
 
 	// Computes the velocity vector from the time derivative of the positions
