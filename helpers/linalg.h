@@ -82,7 +82,7 @@ namespace alg
 		return mtimes(tangent_matrix(q), v);
 	}
 
-	inline DM v_to_qdot(const DM& q, const DM& v) { return evalf(v_to_qdot(q, v)); }
+	inline DM v_to_qdot(const DM& q, const DM& v) { return evalf(v_to_qdot(MX(q), MX(v))); }
 
 	// Computes a vector that is NOT PARALLEL to the argument vector
 	inline DM guess_normal(const DM& n)
