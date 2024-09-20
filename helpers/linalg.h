@@ -49,7 +49,7 @@ namespace alg
 	inline MX qdot_to_v(const MX& q, const MX& qdot)
 	{
 		int seg_count = q.size1() / pos_dim;
-		MX v{ vel_dim * seg_count };
+		MX v{ vel_dim * seg_count, 1 };
 
 		for (int i = 0; i < seg_count; ++i)
 		{
