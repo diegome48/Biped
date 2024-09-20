@@ -35,11 +35,6 @@ namespace alg
 		);
 	}
 
-	inline DM tangent_matrix(const DM& q)
-	{
-		return evalf(tangent_matrix(MX(q)));
-	}
-
 	inline MX pdot_to_w(const MX& p, const MX& pdot)
 	{
 		return 2.0 * mtimes(L(p), pdot);
