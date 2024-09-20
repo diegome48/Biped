@@ -68,10 +68,17 @@ namespace alg
 		return evalf(tangent_matrix(MX(q)));
 	}
 
-	inline MX qdot_to_v(const MX& q, const MX& qdot)
+	inline MX pdot_to_w(const MX& p, const MX& pdot)
 	{
-		return mtimes(tangent_matrix(q).T(), qdot);
+		return 2.0 * mtimes(L(p), pdot);
 	}
+
+	inline MX w_to_pdot(const MX& p, const MX& w)
+	{
+		return 0.5 * mtimes(L(p), w);
+	}
+
+
 
 	inline DM qdot_to_v(const DM& q, const DM& qdot) { return evalf(qdot_to_v(MX(q), MX(qdot))); }
 
