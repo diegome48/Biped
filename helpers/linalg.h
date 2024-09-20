@@ -78,6 +78,7 @@ namespace alg
 		return 0.5 * mtimes(L(p), w);
 	}
 
+	// Computes the velocity vector from the time derivative of the positions
 	inline MX qdot_to_v(const MX& q, const MX& qdot)
 	{
 		int seg_count = q.size1() / pos_dim;
@@ -99,9 +100,7 @@ namespace alg
 
 	inline DM qdot_to_v(const DM& q, const DM& qdot) { return evalf(qdot_to_v(MX(q), MX(qdot))); }
 
-	// Computes the rotation velocities w from the time derivative of the
-	// quaternions, qdot. The quaternions q are also needed to compute the 
-	// tangent matrix.
+	// Computes the time derivative of the positions from the velocity vector
 	inline MX v_to_qdot(const MX& q, const MX& v)
 	{
 		int seg_count = q.size1() / pos_dim;
