@@ -70,11 +70,6 @@ namespace nlp
 	// Constraint: the maximum vertical grf has to be less than par::max_grf
 	std::vector<MX> limit_grf(const MXDict& all_vars);
 
-	// A vector of inequality constraints restraining ground penetration
-	// Forces the vertical component of all nodes to be positive
-	std::vector<MX> no_ground_penetration_constraints(const MXDict& all_vars,
-		bool return_conditionals = true);
-
 	// Computes all bound-type constraints
 	// Bounds are specified in settings.h
 	std::vector<MX> general_bounds(const MXDict& all_vars);

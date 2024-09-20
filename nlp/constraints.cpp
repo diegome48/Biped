@@ -77,8 +77,6 @@ namespace nlp
 		 	pow(par::x_dim, -2);
 
 		MXVector cons = {};
-
-		// Append joint constraints at every timestep
 		for (int t = 1; t < par::N; ++t)
 		{
 			MX xt = all_vars.at("X")(Slice(), t);
@@ -222,21 +220,6 @@ namespace nlp
 			MX vertical_grf = par::system.grf(xt)(1);
 			cons.push_back(vertical_grf < par::max_grf);
 		}
-		return cons;
-	}
-
-	std::vector<MX> no_ground_penetration_constraints(const MXDict& all_vars, bool return_conditionals)
-	{
-		std::vector<MX> cons;
-		for (int t = 0; t < par::N; ++t)
-		{
-			for (const body::Node& n : par::system.grf_nodes)
-			{
-				MX y = n.r(all_vars.at("X"))(1);
-				cons.push_back(y >= 0);
-			}
-		}
-
 		return cons;
 	}
 
