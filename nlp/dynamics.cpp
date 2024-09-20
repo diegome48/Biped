@@ -62,7 +62,7 @@ namespace dyn
 		MX q = par::force_unit_quaternion ?
 			x(Slice(0, par::q_dim)) :
 			alg::normalize_quaternions(x(Slice(0, par::q_dim)));
-		MX qdot = mtimes(alg::tangent_matrix(q), v);
+		MX qdot = alg::v_to_qdot(q, v);
 		MX xdot = vertcat(qdot, vdot);
 
 		return Function(

@@ -54,7 +54,7 @@ namespace integrate
 			q = alg::normalize_quaternions(q);
 		DM v = x(Slice(par::q_dim, par::x_dim));
 
-		DM qdot = mtimes(alg::tangent_matrix(q), v);
+		DM qdot = alg::v_to_qdot(q, v);
 		DMDict acc = acceleration(x, u);
 
 		DMDict result;

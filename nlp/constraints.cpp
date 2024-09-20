@@ -101,7 +101,7 @@ namespace nlp
 			DM qa = X(Slice(0, par::q_dim), t);
 			DM qb = X(Slice(0, par::q_dim), t + 1);
 			DM qdot = (qb - qa) / par::h;
-			X(vi, t) = mtimes(alg::tangent_matrix(qa).T(), qdot);
+			X(vi, t) = alg::qdot_to_v(qa, qdot);
 		}
 
 		X(vi, par::N - 1) = X(vi, par::N - 2);
