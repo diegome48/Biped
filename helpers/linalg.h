@@ -91,7 +91,7 @@ namespace alg
 			Slice p_i{ q_i + 3, q_i + 7 };
 				// Copy rdots, transform w --> pdot
 			v(Slice(v_i, v_i + 3)) = qdot(Slice(q_i, q_i + 3));
-			v(Slice(v_i + 3, v_i + 7)) = pdot_to_w(q(p_i), qdot(p_i));
+			v(Slice(v_i + 3, v_i + 6)) = pdot_to_w(q(p_i), qdot(p_i));
 		}
 
 		return v;
@@ -104,7 +104,22 @@ namespace alg
 	// tangent matrix.
 	inline MX v_to_qdot(const MX& q, const MX& v)
 	{
-		return mtimes(tangent_matrix(q), v);
+		int seg_count = q.size1() / pos_dim;
+		MX qdot = MX(q.size1());
+
+		for (int i = 0; i < seg_count; ++i)
+		{
+			// Moving to the beginning of the relevant block
+			int q_i = pos_dim * i;
+			int v_i = vel_dim * i;
+			Slice p_i{ q_i + 3, q_i + 7 };
+			Slice w_i{ v_i + 3, v_i + 6 };
+			// Copy rdots, transform pdot --> w
+			qdot(Slice(q_i, q_i + 3)) = v(Slice(v_i, v_i + 3));
+			qdot(p_i) = w_to_pdot(q(p_i), v(w_i));
+		}
+
+		return qdot;
 	}
 
 	inline DM v_to_qdot(const DM& q, const DM& v) { return evalf(v_to_qdot(MX(q), MX(v))); }
