@@ -66,11 +66,6 @@ namespace nlp
 		return { con };
 	}
 
-	std::vector<MX> initial_state(const MXDict& all_vars, const DMDict& guess, bool return_conditionals)
-	{
-		return initial_state(all_vars, guess.at("X")(Slice(), 0), return_conditionals);
-	}
-
 	std::vector<MX> joint_constraints(const MXDict& all_vars,
 		bool return_conditionals)
 	{
@@ -95,7 +90,7 @@ namespace nlp
 
 		if (return_conditionals)
 			for (int i = 0; i < cons.size(); ++i)
-				cons[i] = (cons[i] == 0); // TODO consider returning to inequality
+				cons[i] = (cons[i] == 0);
 
 		return cons;
 	}

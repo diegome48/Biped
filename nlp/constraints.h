@@ -9,39 +9,46 @@
 namespace nlp
 {
 	using namespace casadi;
+	// NOTE: Most constraint-building functions will ask for all of the symbolic
+	// variables in order to define constraints based on them. This argument
+	// will be called "all_vars" and it will be expected to contain the entries
+	//	- "X": system's state matrix
+	//	- "U": system's control matrix
+	//	- "L": lambda matrix
+	// Unless otherwise specified, the arguments for constraint-building
+	// functions are "all_vars" and it will return a vector containing the 
+	// constraints.
+	// The constraint vector will have N-1 elements for most functions, as
+	// constraints typically affect every point in time except the first, if
+	// constraining states, or the last, if constraining controls.
+	// Functions building equality constraints will have an optional flag called
+	// "return_conditionals". If true, the function will return constraints
+	// expressed as casadi comparisons, otherwise the numerical values will be
+	// returned (true by default)
 
-	// Computes the dynamical constraints appliad at all relevant points.
-	// Follows the integration scheme specified in par::int_scheme and 
+
+	// Computes the dynamical constraints applied at all relevant points.
+	// Follows the integration scheme specified in par::dyn_rule and 
 	// implemented in dynamics.h/cpp
-	// Inputs:
-	//	- Dictionary with entries
-	//		"X": system's state matrix
-	//		"U": system's control matrix
-	//		"L": lambda matrix
-	// - return_conditionals: if true, returns conditional constraints, this is
-	//		con == 0. Otherwise returns the numerical value of the constraints.
-	// 
-	// Outputs:
-	//	- Vector with N-1 dynamic constraints
 	std::vector<MX> dynamic_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
+	// Builds the constraint forcing the initial state of the system
+	// Inputs:
 	std::vector<MX> initial_state(const MXDict& all_vars, const DM& x0,
 		bool return_conditionals = true);
 	std::vector<MX> initial_state(const MXDict& all_vars, const DMDict& guess,
+		bool return_conditionals = true)
+	{
+		return initial_state(all_vars, guess.at("X")(Slice(), 0), return_conditionals);
+	}
+
+	// Computes the constraints enforcing the joints in the system
+	std::vector<MX> joint_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
-	// A vector of equality constraints containing
-	//		- Constraints at t0: x(0) = x0 and spherical, vertical, bounds on u
-	//		- For other t, spherical, vertical constraints
-	//		- Last pendulum height fixed to its max domain value
-	//		- Last pendulum velocity set to 0
-	// Input:
-	//	- A dictionary with entries
-	//		"X": System's state matrix
-	//		"U": Controls matrix
-	//		"L": Lambda matrix
-	std::vector<MX> joint_constraints(const MXDict& all_vars,
+	// Constraints defining the sum of the squares of the quaternions to be 1.
+	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
 	// Modifies the velocities in X so they are consistent with the positions
@@ -53,21 +60,7 @@ namespace nlp
 	// vertical component of the provided residual forces
 	void make_grf_consistent(DM& X, const DM& R);
 
-	// Constraints defining the sum of the squares of the quaternions to be 1.
-	// Input:
-	//	- A dictionary with entries
-	//		"X": System's state matrix
-	//		"U": Controls matrix
-	//		"L": Lambda matrix
-	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
-		bool return_conditionals = true);
-
 	// A vector of equality constraints containing the tasks of the simulation
-	// Input:
-	//	- A dictionary with entries
-	//		"X": System's state matrix
-	//		"U": Controls matrix
-	//		"L": Lambda matrix
 	std::vector<MX> task_constraints(const MXDict& all_vars, bool return_conditionals = true);
 
 	// Constraint: there must be <distance> in the x axis between the first and
@@ -79,20 +72,11 @@ namespace nlp
 
 	// A vector of inequality constraints restraining ground penetration
 	// Forces the vertical component of all nodes to be positive
-	// Input:
-	//	- A dictionary with entries
-	//		"X": System's state matrix
-	//		"U": Controls matrix
-	//		"L": Lambda matrix
 	std::vector<MX> no_ground_penetration_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
-	// A vector containing all bound-type constraints
-	// Input:
-	//	- A dictionary with entries
-	//		"X": System's state matrix
-	//		"U": Controls matrix
-	//		"L": Lambda matrix
+	// Computes all bound-type constraints
+	// Bounds are specified in settings.h
 	std::vector<MX> general_bounds(const MXDict& all_vars);
 
 	// Constraints so that the node top has a y-component greater than bottom's.
