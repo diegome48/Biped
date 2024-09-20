@@ -35,34 +35,6 @@ namespace alg
 		);
 	}
 
-	// Computes the tangent matrix, i.e. the linear map from v to qdot
-	// Built by stacking the linear maps (rdot, w) --> (rdot, pdot) for every
-	// segment in the system
-	inline MX tangent_matrix(const MX& q)
-	{
-		int seg_count = q.size1() / pos_dim;
-
-		MX T = MX(q.size1(), vel_dim * seg_count);
-
-		for (int i = 0; i < seg_count; ++i)
-		{
-			// Moving to the beginning of the relevant block
-			int row = pos_dim * i;
-			int col = vel_dim * i;
-
-			// Assigning the relevant values to T:
-			// rdot --> rdot map (identity)
-			T(Slice(row, row + 3), Slice(col, col + 3)) = MX::eye(3);
-
-			// w --> pdot map (see Nikravesh 175)
-			MX p = q(Slice(row + 3, row + 7));
-			T(Slice(row + 3, row + 7), Slice(col + 3, col + 6)) = 
-				L(p).T() / 2.0;
-		}
-
-		return T;
-	}
-
 	inline DM tangent_matrix(const DM& q)
 	{
 		return evalf(tangent_matrix(MX(q)));
