@@ -35,7 +35,6 @@ namespace nlp
 
 		Opti opti{};
 		MXDict vars;
-		MyCallback callback{ "mycallback", opti };
 
 		io::Report report;
 
