@@ -84,16 +84,19 @@ namespace alg
 
 	inline DM v_to_qdot(const DM& q, const DM& v) { return evalf(v_to_qdot(MX(q), MX(v))); }
 
-	// Computes a vector that is NOT PARALLEL to the argument vector
-	inline DM guess_normal(const DM& n)
+	// Computes a unit vector normal to n
+	inline DM compute_normal(const DM& n)
 	{
-		static const DM n_guess_a{ 1, 0, 0 };
-		static const DM n_guess_b{ 0, 1, 0 };
+		// Starting with two candidates in case n is parallel to either
+		static const DM guess_a{ 1, 0, 0 };
+		static const DM guess_b{ 0, 1, 0 };
 
-		double dot_a = dot(n_guess_a, n).get_nonzeros()[0];
-		double dot_b = dot(n_guess_b, n).get_nonzeros()[0];
+		double dot_a = dot(guess_a, n).get_nonzeros()[0];
+		double dot_b = dot(guess_b, n).get_nonzeros()[0];
 
-		return (dot_a < dot_b) ? n_guess_a : n_guess_b;
+		DM guess =  (dot_a < dot_b) ? guess_a : guess_b;
+		DM normal = guess - n * dot(guess, n);
+		return normal / norm_2(normal);
 	}
 
 	// Computes an 3D ortonormal basis based on the 3D vector n1.
@@ -102,7 +105,7 @@ namespace alg
 	{
 		DM n1_unit = n1 / norm_2(n1);
 
-		DM n_guess = guess_normal(n1);
+		DM n_guess = compute_normal(n1);
 		DM n2 = n_guess - n1 * dot(n_guess, n1);
 		DM n2_unit = n2 / norm_2(n2);
 
