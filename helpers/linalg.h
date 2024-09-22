@@ -104,12 +104,9 @@ namespace alg
 	inline std::vector<DM> gram_schmidt(const DM& n1)
 	{
 		DM n1_unit = n1 / norm_2(n1);
-
-		DM n_guess = compute_normal(n1);
-		DM n2 = n_guess - n1 * dot(n_guess, n1);
-		DM n2_unit = n2 / norm_2(n2);
-
+		DM n2_unit = compute_normal(n1_unit);
 		DM n3_unit = cross(n1_unit, n2_unit);
+		
 		return { n1_unit, n2_unit, n3_unit };
 	}
 
