@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 
+#include "helpers/debug_macros.h"
 
 namespace par
 {
