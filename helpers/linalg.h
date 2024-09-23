@@ -9,6 +9,9 @@ namespace alg
 {
 	using namespace casadi;
 
+	constexpr int pos_dim = 7;
+	constexpr int vel_dim = 6;
+
 	// Computes the rotation matrix A from the Euler parameters/quaternions p
 	inline const MX rotation_matrix(const MX& p)
 	{
@@ -32,54 +35,57 @@ namespace alg
 		);
 	}
 
-	// Computes the tangent matrix, i.e. the linear map from v to qdot
-	// Built by stacking the linear maps (rdot, w) --> (rdot, pdot) for every
-	// segment in the system
-	inline MX tangent_matrix(const MX& q)
+	inline MX pdot_to_w(const MX& p, const MX& pdot)
 	{
-		constexpr int pos_dim = 7;
-		constexpr int vel_dim = 6;
-		int seg_count = q.size1() / pos_dim;
+		return 2.0 * mtimes(L(p), pdot);
+	}
 
-		MX T = MX(q.size1(), vel_dim * seg_count);
+	inline MX w_to_pdot(const MX& p, const MX& w)
+	{
+		return 0.5 * mtimes(L(p).T(), w);
+	}
+
+	// Computes the velocity vector from the time derivative of the positions
+	inline MX qdot_to_v(const MX& q, const MX& qdot)
+	{
+		int seg_count = q.size1() / pos_dim;
+		MX v{ vel_dim * seg_count, 1 };
 
 		for (int i = 0; i < seg_count; ++i)
 		{
 			// Moving to the beginning of the relevant block
-			int row = pos_dim * i;
-			int col = vel_dim * i;
-
-			// Assigning the relevant values to T:
-			// rdot --> rdot map (identity)
-			T(Slice(row, row + 3), Slice(col, col + 3)) = MX::eye(3);
-
-			// w --> pdot map (see Nikravesh 175)
-			MX p = q(Slice(row + 3, row + 7));
-			T(Slice(row + 3, row + 7), Slice(col + 3, col + 6)) = 
-				L(p).T() / 2.0;
+			int q_i = pos_dim * i;
+			int v_i = vel_dim * i;
+			Slice p_i{ q_i + 3, q_i + 7 };
+				// Copy rdots, transform w --> pdot
+			v(Slice(v_i, v_i + 3)) = qdot(Slice(q_i, q_i + 3));
+			v(Slice(v_i + 3, v_i + 6)) = pdot_to_w(q(p_i), qdot(p_i));
 		}
 
-		return T;
-	}
-
-	inline DM tangent_matrix(const DM& q)
-	{
-		return evalf(tangent_matrix(MX(q)));
-	}
-
-	inline MX qdot_to_v(const MX& q, const MX& qdot)
-	{
-		return mtimes(tangent_matrix(q).T(), qdot);
+		return v;
 	}
 
 	inline DM qdot_to_v(const DM& q, const DM& qdot) { return evalf(qdot_to_v(MX(q), MX(qdot))); }
 
-	// Computes the rotation velocities w from the time derivative of the
-	// quaternions, qdot. The quaternions q are also needed to compute the 
-	// tangent matrix.
+	// Computes the time derivative of the positions from the velocity vector
 	inline MX v_to_qdot(const MX& q, const MX& v)
 	{
-		return mtimes(tangent_matrix(q), v);
+		int seg_count = q.size1() / pos_dim;
+		MX qdot{ q.size1(), 1 };
+
+		for (int i = 0; i < seg_count; ++i)
+		{
+			// Moving to the beginning of the relevant block
+			int q_i = pos_dim * i;
+			int v_i = vel_dim * i;
+			Slice p_i{ q_i + 3, q_i + 7 };
+			Slice w_i{ v_i + 3, v_i + 6 };
+			// Copy rdots, transform pdot --> w
+			qdot(Slice(q_i, q_i + 3)) = v(Slice(v_i, v_i + 3));
+			qdot(p_i) = w_to_pdot(q(p_i), v(w_i));
+		}
+
+		return qdot;
 	}
 
 	inline DM v_to_qdot(const DM& q, const DM& v) { return evalf(v_to_qdot(MX(q), MX(v))); }

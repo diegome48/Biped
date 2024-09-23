@@ -37,7 +37,7 @@ namespace nlp
 	// Inputs:
 	std::vector<MX> initial_state(const MXDict& all_vars, const DM& x0,
 		bool return_conditionals = true);
-	std::vector<MX> initial_state(const MXDict& all_vars, const DMDict& guess,
+	inline std::vector<MX> initial_state(const MXDict& all_vars, const DMDict& guess,
 		bool return_conditionals = true)
 	{
 		return initial_state(all_vars, guess.at("X")(Slice(), 0), return_conditionals);
