@@ -221,7 +221,7 @@ namespace io
 		}
 	};
 
-	std::ostream& operator<<(std::ostream& out, const MocapData& md)
+	inline std::ostream& operator<<(std::ostream& out, const MocapData& md)
 	{
 		out << "Markers:" << md.markers << "\n\n";
 		out << "GRFs:" << md.grf << std::endl;
