@@ -221,6 +221,13 @@ namespace io
 		}
 	};
 
+	std::ostream& operator<<(std::ostream& out, const MocapData& md)
+	{
+		out << "Markers:" << md.markers << "\n\n";
+		out << "GRFs:" << md.grf << std::endl;
+		return out;
+	}
+
 }// !namespace io
 
 #endif // !IO_HELPER_HPP
