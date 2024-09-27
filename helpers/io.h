@@ -16,7 +16,7 @@ namespace io
 	using body::jdict;
 	using body::nodelocs;
 	using matrix_dict = std::map<std::string, std::vector<std::vector<double>>>;
-	
+
 	// Reads a json file from a filename
 	inline json read_json(const std::string& filename)
 	{
@@ -201,6 +201,20 @@ namespace io
 	{
 		return read_json(trajectory_file)["t"];
 	}
+
+	struct MocapData
+	{
+		matrix_dict markers;
+		matrix_dict grf;
+
+		static MocapData from_json(const json& j)
+		{
+			return {
+				read_matrix_dict(j["markers"]),
+				read_matrix_dict(j["grf"])
+			};
+		}
+	};
 
 }// !namespace io
 
