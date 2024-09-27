@@ -214,6 +214,11 @@ namespace io
 				read_matrix_dict(j["grf"])
 			};
 		}
+
+		static MocapData from_json(const std::string& s)
+		{
+			return from_json(read_json(s));
+		}
 	};
 
 }// !namespace io
