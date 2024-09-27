@@ -145,7 +145,6 @@ namespace nlp
 	{
 	public:
 		InverseDynamics(const DM& X);
-		void reset(const DM& X);
 	};
 
 	// Defines an NLP control-minimizing problem:
