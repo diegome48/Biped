@@ -324,4 +324,9 @@ namespace nlp
 	{
 		this->opti.subject_to(cons);
 	}
+
+	MocapDataTracker::MocapDataTracker(const MocapData& data)
+	{
+		this->problem_name = "Mocap data tracker";
+	}
 }

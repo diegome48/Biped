@@ -16,6 +16,7 @@ namespace nlp
 {
 	using namespace casadi;
 	using vdict = std::map<std::string, std::vector<double>>;
+	using io::MocapData;
 
 	enum problem_status
 	{
@@ -159,7 +160,13 @@ namespace nlp
 	{
 	public:
 		OptimalControl(const DMDict& guess);
-	};	
+	};
+
+	class MocapDataTracker : public Problem
+	{
+	public:
+		MocapDataTracker(const MocapData& data);
+	};
 }
 
 #endif // !NLP_PROBLEM_H
