@@ -29,11 +29,19 @@ namespace nlp
 	// Error is the unweighted squared distance between the nodes computed from
 	// X and the nodes provided in marker_data
 	MX marker_tracking_error(const MX& X, const io::matrix_dict& marker_data);
+	MX marker_tracking_error(const MX& X, const io::MocapData& mocap_data)
+	{
+		return marker_tracking_error(X, mocap_data.markers);
+	}
 
 	// Tracking error: defines error between GRF computed from X and grf in the
 	// provided grf_data. Returns unweighted squared distance between the two
 	// ground reaction forces (no moments)
 	MX grf_tracking_error(const MX& X, const io::matrix_dict& grf_data);
+	MX grf_tracking_error(const MX& X, const io::MocapData& mocap_data)
+	{
+		return grf_tracking_error(X, mocap_data.grf);
+	}
 
 	// Height-only tracking error; same as tracking_error but ignoring
 	// non-height components
