@@ -328,5 +328,21 @@ namespace nlp
 	MocapDataTracker::MocapDataTracker(const MocapData& data)
 	{
 		this->problem_name = "Mocap data tracker";
+		this->vars = {
+			{"X", opti.variable(par::u_dim, par::N)},
+			{"U", opti.variable(par::u_dim, par::N - 1)},
+			{"L", opti.variable(par::l_dim, par::N - 1)},
+			{"R", opti.variable(par::r_dim, par::N - 1)}
+		};
+
+		// TODO implement cost function (mix between GRF and marker tracking)
+		MX cost;
+
+		this->opti.minimize(cost);
+
+		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
+		this->opti.subject_to(nlp::general_bounds(this->vars));
+		
+		this->set_initial_guess(par::linear_guess);
 	}
 }
