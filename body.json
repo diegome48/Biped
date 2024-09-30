@@ -210,10 +210,6 @@
     [ "rfoot", "rheellateral" ],
     [ "rfoot", "rtoemedial" ],
     [ "rfoot", "rtoelateral" ],
-    [ "rshank", "rknee" ],
-    [ "lshank", "lknee" ],
-    [ "rthigh", "rhip" ],
-    [ "lthigh", "lhip" ]
   ],
   "periodic_nodes": [
     [ "trunk", "trunkpelvis" ],
