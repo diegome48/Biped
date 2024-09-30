@@ -43,6 +43,10 @@ namespace nlp
 		return grf_tracking_error(X, mocap_data.grf);
 	}
 
+	// TODO modify to make into weighted sum
+	// Mocap error: sum of {grf, marker}_tracking_error
+	MX mocap_tracking_error(const MX& X, const io::MocapData& mocap_data);
+
 	// Height-only tracking error; same as tracking_error but ignoring
 	// non-height components
 	// Input:
