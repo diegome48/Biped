@@ -44,6 +44,26 @@ namespace nlp
 		return error;
 	}
 
+	MX grf_tracking_error(const MX& X, const io::matrix_dict& grf_data)
+	{
+		MX error = 0;
+		
+		for (int i = 0; i < par::N; ++i)
+		{
+			MX xt = X(Slice(), i);
+
+			DM left_data = grf_data.at("left").at(i);
+			MX left_state = par::system.grf_side(xt, true);
+			error += sumsqr(left_data - left_state);
+		
+			DM right_data = grf_data.at("right").at(i);
+			MX right_state = par::system.grf_side(xt, false);
+			error += sumsqr(right_data - right_state);
+		}
+
+		return error;
+	}
+
 	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
 	{
 		MX error = 0;
