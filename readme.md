@@ -167,3 +167,6 @@ where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or 
 ]
 ```
 which would mean that the nodes `"heel"` and `"toes"`, defined in the segment `"foot"`, would be influenced by the ground forces.
+
+#### GRF nodes
+Nodes defining the GRF interaction points -- specified in the `"grf_nodes"` list -- need special nomenclature when tracking real life GRF data. Experimental GRF data typically comes from two or more force plates, allowing us to distinguish between forces applied to the right and left foot. The names of the GRF nodes must reflect this in their names: if the node belongs to the left side, the node name must begin with "l", and if it belongs to the right side it must begin with "r". Nodes not following this notation will throw an error.
