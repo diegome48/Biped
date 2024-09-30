@@ -25,7 +25,7 @@ namespace nlp
 		return norm * cost;
 	}
 
-	MX tracking_error(const MX& X, const io::matrix_dict& markers)
+	MX marker_tracking_error(const MX& X, const io::matrix_dict& markers)
 	{
 		MX error = 0;
 		for (const auto& k_v : markers)

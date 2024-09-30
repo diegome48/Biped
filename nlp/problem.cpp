@@ -22,7 +22,7 @@ namespace nlp
 	{
 		this->problem_name = "Center of mass tracker";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::tracking_error(vars.at("X"), X_markers);
+		MX cost = nlp::marker_tracking_error(vars.at("X"), X_markers);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));

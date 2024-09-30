@@ -25,10 +25,10 @@ namespace nlp
 
 	MX com_heights_squared(const MXDict& all_vars);
 
-	// Tracking error: computes the difference between translational
-	// coordinates in X and XR for every segment and at every timestep,
-	// returns the sum of all scalar differences squared
-	MX tracking_error(const MX& X, const io::matrix_dict& marker_data);
+	// Tracking error: defines error between the states and data from markers
+	// Error is the unweighted squared distance between the nodes computed from
+	// X and the nodes provided in marker_data
+	MX marker_tracking_error(const MX& X, const io::matrix_dict& marker_data);
 
 	// Height-only tracking error; same as tracking_error but ignoring
 	// non-height components
