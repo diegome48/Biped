@@ -28,10 +28,16 @@ namespace nlp
 	// Tracking error: defines error between the states and data from markers
 	// Error is the unweighted squared distance between the nodes computed from
 	// X and the nodes provided in marker_data
-	MX marker_tracking_error(const MX& X, const io::matrix_dict& marker_data);
-	inline MX marker_tracking_error(const MX& X, const io::MocapData& mocap_data)
+	// If missing_marker_panic, throws error if a marker in marker_data is not
+	// found in the system's nodes
+	MX marker_tracking_error(const MX& X, 
+		const io::matrix_dict& marker_data,
+		bool missing_marker_panic = false);
+	inline MX marker_tracking_error(const MX& X,
+		const io::MocapData& mocap_data,
+		bool missing_marker_panic = false)
 	{
-		return marker_tracking_error(X, mocap_data.markers);
+		return marker_tracking_error(X, mocap_data.markers, missing_marker_panic);
 	}
 
 	// Tracking error: defines error between GRF computed from X and grf in the
