@@ -335,12 +335,11 @@ namespace nlp
 			{"R", opti.variable(par::r_dim, par::N - 1)}
 		};
 
-		// TODO implement cost function (mix between GRF and marker tracking)
-		MX cost;
+		MX cost{nlp::mocap_tracking_error(vars.at("X"), data)};
 
 		this->opti.minimize(cost);
-
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
+		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
 		
 		this->set_initial_guess(par::linear_guess);
