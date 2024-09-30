@@ -46,8 +46,6 @@ namespace body
 		// generalized forces, g
 		MX g_u(const MX& x, const MX& u) const;
 
-
-
 		// Extracts all residuals from all residual nodes. Output is a column
 		// vector where all the residual nodes 6-vector residuals have been
 		// vertically concatenated.
@@ -103,21 +101,26 @@ namespace body
 		// Function that computes the TOTAL ground reaction force, this is the
 		// sum of grf over all the grf-marked nodes.
 		MX grf(const MX& x) const;
-		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); };
+		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); }
+
+		// Computes the LEFT/RIGHT components fo the GRF, this is the sum over
+		// all GRF nodes starting with "l"/"r"
+		MX grf_side(const MX& x, bool left) const;
+		DM grf_side(const DM& x, bool left) const { return evalf(this->grf_side(MX(x), left)); }
 
 		// Computes the center of mass of the body
 		MX com(const MX& x) const;
-		DM com(const DM& x) const { return evalf(this->com(MX(x))); };
+		DM com(const DM& x) const { return evalf(this->com(MX(x))); }
 
 		// Computes the velocity of the center of mass of the body
 		MX com_v(const MX& x) const;
-		DM com_v(const DM& x) const { return evalf(this->com_v(MX(x))); };
+		DM com_v(const DM& x) const { return evalf(this->com_v(MX(x))); }
 		
 		// Returns the center of mass of the right/left foot
 		MX rfoot(const MX& x) const;
-		DM rfoot(const DM& x) const { return evalf(this->rfoot(MX(x))); };
+		DM rfoot(const DM& x) const { return evalf(this->rfoot(MX(x))); }
 		MX lfoot(const MX& x) const;
-		DM lfoot(const DM& x) const { return evalf(this->lfoot(MX(x))); };
+		DM lfoot(const DM& x) const { return evalf(this->lfoot(MX(x))); }
 
 		// Computes the minimum height across all Node s in the Body instance
 		double minimum_height(const DM& X) const;

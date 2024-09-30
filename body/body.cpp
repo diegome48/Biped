@@ -106,6 +106,21 @@ namespace body
 		return g;
 	}
 
+	MX Body::grf_side(const MX& x, bool left) const
+	{
+		char prefix = left ? 'l' : 'r';
+		nodeview nodes{};
+		for (const Node& n : this->grf_nodes)
+			if (n.name.rfind(prefix, 0))
+				nodes.push_back(n);
+
+		MX g;
+		for (const Node& n : nodes)
+			g += n.grf(x);
+
+		return g;
+	}
+
 	MX Body::residuals(const MX& x) const
 	{
 		MX g_res = MX(6 * this->seg_count, 1);
