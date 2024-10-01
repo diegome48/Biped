@@ -27,7 +27,7 @@ namespace par
 	using DM = casadi::DM;
 	using DMDict = casadi::DMDict;
 
-	constexpr bool read_time = false;
+	constexpr bool use_mocap = false;
 	constexpr double distance = 1.0;
 
 

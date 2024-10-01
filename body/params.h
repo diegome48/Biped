@@ -18,8 +18,12 @@ namespace par
 	using Slice = casadi::Slice;
 
 	// SIMULATION PARAMETERS
-	const static std::vector<double> t = read_time ? 
-		io::time(dirs.at("tracking")) :
+	const static io::MocapData mocap_data = use_mocap ?
+		io::MocapData::from_json(dirs.at("mocap")) : 
+		io::MocapData{};
+
+	const static std::vector<double> t = use_mocap ? 
+		alg::linspace(0.0, mocap_data.T, mocap_data.N) :
 		alg::linspace(0.0, 1.0, 256);
 	
 	const static int N = static_cast<int>(t.size());
