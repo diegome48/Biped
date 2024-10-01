@@ -12,6 +12,9 @@
         "w": [ 0.0, 0.0, 0.0 ]
       },
       "nodes": {
+        "RHEEL": [ -0.08, 0.0, 0.0 ],
+        "RTOELATERAL": [ 0.103, 0.0, 0.03 ],
+        "RTOEMEDIAL": [ 0.103, 0.0, -0.03 ],
         "rheellateral": [ -0.08, -0.0438, 0.02 ],
         "rheelmedial": [ -0.08, -0.0438, -0.02 ],
         "rtoelateral": [ 0.103, -0.0438, 0.03 ],
@@ -33,8 +36,9 @@
       "nodes": {
         "rankle": [ 0, -0.21525, 0 ],
         "rknee": [ 0, 0.21525, 0 ],
-        "inferior": [ 0, -0.15, 0 ],
-        "superior": [ 0, 0.15, 0 ]
+        "RSHANKINFERIOR": [ 0, -0.15, 0 ],
+        "RSHANKLATERAL": [ 0, 0.0, 0.05 ],
+        "RSHANKSUPERIOR": [ 0, 0.15, 0 ]
       }
     },
     "rthigh": {
@@ -51,8 +55,9 @@
       "nodes": {
         "rknee": [ 0, -0.21435, 0 ],
         "rhip": [ 0, 0.21435, 0 ],
-        "inferior": [ 0, -0.15, 0 ],
-        "superior": [ 0, 0.15, 0 ]
+        "RTHIGHINFERIOR": [ 0, -0.15, 0 ],
+        "RTHIGHLATERAL": [ 0, -0.05, 0.08 ],
+        "RTHIGHSUPERIOR": [ 0, 0.05, 0 ]
       }
     },
     "pelvis": {
@@ -70,8 +75,10 @@
         "rhip": [ 0, 0, 0.16712 ],
         "trunkpelvis": [ 0, 0, 0 ],
         "lhip": [ 0, 0, -0.16712 ],
-        "rpsis": [ 0, 0, 0.1 ],
-        "lpsis": [ 0, 0, -0.1 ]
+        "RPSIS": [ -0.1, 0, 0.05 ],
+        "LPSIS": [ -0.1, 0, -0.05 ],
+        "RASIS": [ 0.1, 0, 0.15 ],
+        "LASIS": [ 0.1, 0, -0.15 ]
       }
     },
     "trunk": {
@@ -87,8 +94,9 @@
       },
       "nodes": {
         "trunkpelvis": [ 0, -0.41125, 0 ],
-        "t10": [ 0, 0, 0 ],
-        "c7": [ 0, 0.15, 0 ]
+        "T10": [ -0.1, 0, 0 ],
+        "C7": [ -0.1, 0.25, 0 ],
+        "STERN": [ 0.1, 0.1, 0 ]
       }
     },
     "lthigh": {
@@ -105,8 +113,9 @@
       "nodes": {
         "lknee": [ 0, -0.21435, 0 ],
         "lhip": [ 0, 0.21435, 0 ],
-        "inferior": [ 0, -0.15, 0 ],
-        "superior": [ 0, 0.15, 0 ]
+        "LTHIGHINFERIOR": [ 0, -0.15, 0 ],
+        "LTHIGHLATERAL": [ 0, -0.05, -0.08 ],
+        "LTHIGHSUPERIOR": [ 0, 0.05, 0 ]
       }
     },
     "lshank": {
@@ -123,8 +132,9 @@
       "nodes": {
         "lankle": [ 0, -0.21525, 0 ],
         "lknee": [ 0, 0.21525, 0 ],
-        "inferior": [ 0, -0.15, 0 ],
-        "superior": [ 0, 0.15, 0 ]
+        "LSHANKINFERIOR": [ 0, -0.15, 0 ],
+        "LSHANKLATERAL": [ 0, 0.0, -0.05 ],
+        "LSHANKSUPERIOR": [ 0, 0.15, 0 ]
       }
     },
     "lfoot": {
@@ -139,6 +149,9 @@
         "w": [ 0.0, 0.0, 0.0 ]
       },
       "nodes": {
+        "LHEEL": [ -0.083, 0.0, 0.0 ],
+        "LTOELATERAL": [ 0.103, 0.0, -0.03 ],
+        "LTOEMEDIAL": [ 0.103, 0.0, 0.03 ],
         "lheellateral": [ -0.083, -0.0438, -0.02 ],
         "lheelmedial": [ -0.083, -0.0438, 0.02 ],
         "ltoelateral": [ 0.103, -0.0438, -0.03 ],
@@ -209,7 +222,7 @@
     [ "rfoot", "rheelmedial" ],
     [ "rfoot", "rheellateral" ],
     [ "rfoot", "rtoemedial" ],
-    [ "rfoot", "rtoelateral" ],
+    [ "rfoot", "rtoelateral" ]
   ],
   "periodic_nodes": [
     [ "trunk", "trunkpelvis" ],
