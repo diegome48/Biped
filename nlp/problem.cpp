@@ -329,7 +329,7 @@ namespace nlp
 	{
 		this->problem_name = "Mocap data tracker";
 		this->vars = {
-			{"X", opti.variable(par::u_dim, par::N)},
+			{"X", opti.variable(par::x_dim, par::N)},
 			{"U", opti.variable(par::u_dim, par::N - 1)},
 			{"L", opti.variable(par::l_dim, par::N - 1)},
 			{"R", opti.variable(par::r_dim, par::N - 1)}

@@ -114,9 +114,9 @@ namespace body
 			if (n.name.rfind(prefix, 0))
 				nodes.push_back(n);
 
-		MX g;
+		MX g{ 3, 1 };
 		for (const Node& n : nodes)
-			g += n.grf(x);
+			g += n.grf(x)(Slice(0, 3));
 
 		return g;
 	}
