@@ -204,12 +204,16 @@ namespace io
 
 	struct MocapData
 	{
+		double T;
+		int N;
 		matrix_dict markers;
 		matrix_dict grf;
 
 		static MocapData from_json(const json& j)
 		{
 			return {
+				j["T"],
+				j["N"],
 				read_matrix_dict(j["markers"]),
 				read_matrix_dict(j["grf"])
 			};
