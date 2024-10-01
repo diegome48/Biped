@@ -103,11 +103,10 @@ namespace nlp
 	// (no dynamic constraints applied)
 	// X_track can be given as a file location or directly as a matrix dictionary
 	// containing the positions of the nodes along time
-	class ComTracker : public Problem
+	class InverseKinematics : public Problem
 	{
 	public:
-		ComTracker(const io::matrix_dict& X_markers);
-		ComTracker(const std::string& X_track_file);
+		InverseKinematics(const MocapData& mocap_data = par::mocap_data);
 	};
 
 	// Defines a NLP HEIGHT-tracking problem
@@ -165,7 +164,7 @@ namespace nlp
 	class MocapDataTracker : public Problem
 	{
 	public:
-		MocapDataTracker(const MocapData& data = par::mocap_data);
+		MocapDataTracker(bool dynamic = true, const MocapData& data = par::mocap_data);
 	};
 }
 

@@ -18,37 +18,18 @@ namespace nlp
 		{ solution_found, "A solution has been found" },
 	};
 	
-	ComTracker::ComTracker(const io::matrix_dict& X_markers)
+	InverseKinematics::InverseKinematics(const MocapData& mocap_data)
 	{
 		this->problem_name = "Center of mass tracker";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::marker_tracking_error(vars.at("X"), X_markers);
+		MX cost = nlp::marker_tracking_error(vars.at("X"), mocap_data);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
 
-		// TODO remove after being done with pixar
-		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
-		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
-		for (const auto& n : par::system.grf_nodes)
-		{
-			for (int t = 0; t < par::N; ++t)
-			{
-				MX xt = this->vars.at("X")(Slice(), t);
-				MX n_height = n.get().r(xt)(1);
-				this->opti.subject_to(n_height > penetration);
-			}
-		}
-
-
 		this->set_initial_guess(par::linear_guess);
 	}
-
-	ComTracker::ComTracker(const std::string& X_track_file) :
-		ComTracker(io::read_matrix_dict(X_track_file))
-	{}
 
 	HeightTracker::HeightTracker(const vdict& marker_height)
 	{
@@ -325,23 +306,26 @@ namespace nlp
 		this->opti.subject_to(cons);
 	}
 
-	MocapDataTracker::MocapDataTracker(const MocapData& data)
+	MocapDataTracker::MocapDataTracker(bool dynamic, const MocapData& data)
 	{
 		this->problem_name = "Mocap data tracker";
-		this->vars = {
+		this->vars = dynamic ? 
+		MXDict{
 			{"X", opti.variable(par::x_dim, par::N)},
 			{"U", opti.variable(par::u_dim, par::N - 1)},
 			{"L", opti.variable(par::l_dim, par::N - 1)},
 			{"R", opti.variable(par::r_dim, par::N - 1)}
-		};
+		} : 
+		MXDict{{"X", opti.variable(par::x_dim, par::N)}};
 
 		MX cost{nlp::mocap_tracking_error(vars.at("X"), data)};
 
 		this->opti.minimize(cost);
-		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
-		
+		if (dynamic)
+			this->opti.subject_to(nlp::dynamic_constraints(this->vars));
+
 		this->set_initial_guess(par::linear_guess);
 	}
 }
