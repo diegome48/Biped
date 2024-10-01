@@ -5,7 +5,13 @@ int main()
 {
 	using namespace casadi;
 
-	nlp::MocapDataTracker mocap_tracker;
-	mocap_tracker.set_initial_guess(guess);
-	mocap_tracker.solve();
+	nlp::MocapDataTracker static_tracker{ false };
+	static_tracker.solve();
+
+	DMDict guess{ par::linear_guess };
+	guess["X"] = static_tracker.value("X");
+
+	nlp::MocapDataTracker dynamic_tracker{ true };
+	dynamic_tracker.set_initial_guess(guess);
+	dynamic_tracker.solve();
 }

@@ -322,9 +322,11 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		this->opti.subject_to(nlp::general_bounds(this->vars));
 		if (dynamic)
+		{
+			this->opti.subject_to(nlp::general_bounds(this->vars));
 			this->opti.subject_to(nlp::dynamic_constraints(this->vars));
+		}
 
 		this->set_initial_guess(par::linear_guess);
 	}
