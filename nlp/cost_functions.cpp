@@ -66,8 +66,6 @@ namespace nlp
 		{
 			MX xt = X(Slice(), i);
 
-			DUMP(i);
-			DUMP(grf_data.at("left").at(i));
 			DM left_data = DM(grf_data.at("left").at(i));
 			MX left_state = par::system.grf_side(xt, true);
 			error += sumsqr(left_data - left_state);
