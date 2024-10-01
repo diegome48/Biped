@@ -165,7 +165,7 @@ namespace nlp
 	class MocapDataTracker : public Problem
 	{
 	public:
-		MocapDataTracker(const MocapData& data);
+		MocapDataTracker(const MocapData& data = par::mocap_data);
 	};
 }
 
