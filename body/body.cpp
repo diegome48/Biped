@@ -109,7 +109,7 @@ namespace body
 		char prefix = left ? 'l' : 'r';
 		nodeview nodes{};
 		for (const Node& n : this->grf_nodes)
-			if (n.name.rfind(prefix, 0))
+			if (n.name.at(0) == prefix)
 				nodes.push_back(n);
 
 		MX g{ 3, 1 };
