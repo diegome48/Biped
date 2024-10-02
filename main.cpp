@@ -7,7 +7,6 @@ int main()
 
 	nlp::MocapDataTracker static_tracker{ false };
 	static_tracker.solve();
-
 	DMDict guess{ par::linear_guess };
 	guess["X"] = static_tracker.value("X");
 
