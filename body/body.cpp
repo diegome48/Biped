@@ -275,12 +275,17 @@ namespace body
 		return this->segments.at(s).get_node(seg_node);
 	}
 
-
 	const Node* Body::find_node(const std::string& node_name) const
 	{
-		for (const Node& n : this->get_all_nodes())
-			if (n.name == node_name)
+		const static nodeview all_nodes{ this->get_all_nodes() };
+		for (const Node& n : all_nodes)
+		{
+			bool ending_matches = node_name.size() > n.name.size() ?
+				false : 
+				std::equal(node_name.rbegin(), node_name.rend(), n.name.rbegin());
+			if (ending_matches)
 				return &n;
+		}
 		return nullptr;
 		
 	}
