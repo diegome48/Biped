@@ -283,7 +283,8 @@ namespace body
 	{
 		for (const Node& n : this->get_all_nodes())
 			if (n.name == node_name)
-				return n;
+				return &n;
+		return nullptr;
 		
 	}
 
