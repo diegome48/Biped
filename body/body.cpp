@@ -4,6 +4,7 @@
 #include "helpers/linalg.h"
 
 #include <set>
+#include <stdexcept>
 
 namespace body
 {
@@ -275,6 +276,15 @@ namespace body
 		size_t pos = seg_node.find("_");
 		std::string s = seg_node.substr(0, pos);
 		return this->segments.at(s).get_node(seg_node);
+	}
+
+
+	const Node* Body::find_node(const std::string& node_name) const
+	{
+		for (const Node& n : this->get_all_nodes())
+			if (n.name == node_name)
+				return n;
+		
 	}
 
 	double Body::minimum_height(const DM& X) const

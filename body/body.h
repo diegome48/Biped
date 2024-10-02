@@ -97,7 +97,8 @@ namespace body
 		// Finds a node in the body only by the node's name.
 		// The function looks over all nodes in the body, use get_node if the
 		// segment's name is known.
-		const Node& find_node(const std::string& node_name) const;
+		// Returns null pointer when there is no match
+		const Node* find_node(const std::string& node_name) const;
 		
 		// Does the body contain the provided node?
 		// Format must be "<segment_name>_<node_name>"
