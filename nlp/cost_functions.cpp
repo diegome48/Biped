@@ -31,8 +31,8 @@ namespace nlp
 		MX error = 0;
 		for (const auto& k_v : markers)
 		{
+			assert(k_v.second.size() == par::N && "Vectors in the Mocap data file do not have matching lengths.");
 			std::string node_name = k_v.first;
-			DM marker_positions = DM(k_v.second);
 			const body::Node* n = par::system.find_node(node_name);
 			if (!n && node_name != "com")
 				continue;
@@ -74,7 +74,8 @@ namespace nlp
 	{
 		MX marker{ marker_tracking_error(X, mocap_data) };
 		MX grf{ grf_tracking_error(X, mocap_data) };
-		return marker + grf;
+		// return marker + grf;
+		return marker;
 	}
 
 	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
