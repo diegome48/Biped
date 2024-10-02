@@ -31,39 +31,6 @@ namespace nlp
 		this->set_initial_guess(par::linear_guess);
 	}
 
-	HeightTracker::HeightTracker(const vdict& marker_height)
-	{
-		this->problem_name = "Height tracker";
-		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::height_error(vars.at("X"), marker_height);
-
-		this->opti.minimize(cost);
-		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
-		this->set_initial_guess(par::standing_initial_guess);
-
-		// TODO remove after being done with pixar
-		int grf_node_count = static_cast<int>(par::system.grf_nodes.size());
-		double mass = par::system.get_mass();
-		double penetration = -mass * 9.81 / (grf_node_count * par::grf::k);
-		for (const auto& n : par::system.grf_nodes)
-		{
-			for (int t = 0; t < par::N; ++t)
-			{
-				MX xt = this->vars.at("X")(Slice(), t);
-				MX n_height = n.get().r(xt)(1);
-				this->opti.subject_to(n_height > penetration);
-			}
-		}
-
-
-		this->set_initial_guess(par::linear_guess);
-	}
-
-	HeightTracker::HeightTracker(const std::string& track_file) :
-		HeightTracker(io::read_vector_dict(track_file))
-	{}
-
 	ForwardDynamics::ForwardDynamics()
 		: ForwardDynamics(par::U_guess, par::x0) {}
 

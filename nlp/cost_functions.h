@@ -52,22 +52,6 @@ namespace nlp
 	// TODO modify to make into weighted sum
 	// Mocap error: sum of {grf, marker}_tracking_error
 	MX mocap_tracking_error(const MX& X, const io::MocapData& mocap_data);
-
-	// Height-only tracking error; same as tracking_error but ignoring
-	// non-height components
-	// Input:
-	//	- X(MX): Complete state matrix
-	//	- heights (dict of vectors): dictionary containing the node names
-	//		as keys ("<segment>_<node>" format) and a vector of doubles with the
-	//		heights as values. Keys not recognized as a node of the system are
-	//		ignored with the exception of a "com" input, which is interpreted as
-	//		the center of mass of the whole system.
-	//	- warn_unrecognized (bool): the function throws warnings when an
-	//		unrecognized node is passed in the heights argument. Note that a
-	//		tracking file will typically include a time vector, which will not
-	//		be recognized as a node.
-	MX height_error(const MX& X, const vdict& heights, 
-		bool warn_unrecognized = false);
 }
 
 #endif // !COST_FUNCTIONS

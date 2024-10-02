@@ -109,22 +109,6 @@ namespace nlp
 		InverseKinematics(const MocapData& mocap_data = par::mocap_data);
 	};
 
-	// Defines a NLP HEIGHT-tracking problem
-	//	min (height(X)-prescribed_height)^2
-	//  s.t. Phi(t)
-	//		 mod(p(t)) - 1
-	// (no dynamic constraints applied)
-	// X_track can be given as a file location or directly as a vector map with
-	// (marker_name_str, height_vector) entries
-	class HeightTracker : public Problem
-	{
-	public:
-		HeightTracker(const vdict& marker_height);
-		HeightTracker(const std::string& track_file);
-	};
-	
-
-
 	// Defines a NLP forward dynamics problem.
 	// Implemented as prescribed initial state + control trayectories
 	// under joint and dynamic constraints
