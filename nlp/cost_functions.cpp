@@ -29,26 +29,17 @@ namespace nlp
 	MX marker_tracking_error(const MX& X, const io::matrix_dict& markers, bool missing_marker_panic)
 	{
 		MX error = 0;
-		MX r_state;
 		for (const auto& k_v : markers)
 		{
 			std::string node_name = k_v.first;
 			DM marker_positions = DM(k_v.second);
+			if (node_name != "com" && !par::system.contains_node(node_name))
+				continue;
 			for (int i = 0; i < par::N; ++i)
 			{
-				if (node_name == "com")
-				{
-					r_state = par::system.com(X(Slice(), i));
-				}
-				else if (!par::system.contains_node(node_name))
-				{
-					if (missing_marker_panic) throw std::runtime_error("Marker node " + node_name + " not found in body definition.\n");
-					continue;
-				}
-				else
-				{
-					r_state = par::system.get_node(k_v.first).r(X(Slice(), i));
-				}
+				MX r_state = (node_name == "com") ?
+					par::system.com(X(Slice(), i)) :
+					par::system.get_node(k_v.first).r(X(Slice(), i));
 
 				DM r_marker = marker_positions(Slice(), i);
 				error += sumsqr(r_state - r_marker);
@@ -82,7 +73,9 @@ namespace nlp
 	{
 		MX marker{ marker_tracking_error(X, mocap_data) };
 		MX grf{ grf_tracking_error(X, mocap_data) };
-		return marker + grf;
+		// TODO go back to full cost function
+		// return marker + grf;
+		return marker;
 	}
 
 	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
