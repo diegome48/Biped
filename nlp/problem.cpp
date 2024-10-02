@@ -20,7 +20,7 @@ namespace nlp
 	
 	InverseKinematics::InverseKinematics(const MocapData& mocap_data)
 	{
-		this->problem_name = "Center of mass tracker";
+		this->problem_name = "Inverse Kinematics";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
 		MX cost = nlp::marker_tracking_error(vars.at("X"), mocap_data);
 
