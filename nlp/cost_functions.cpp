@@ -33,15 +33,16 @@ namespace nlp
 		{
 			std::string node_name = k_v.first;
 			DM marker_positions = DM(k_v.second);
-			if (node_name != "com" && !par::system.contains_node(node_name))
+			const body::Node* n = par::system.find_node(node_name);
+			if (!n && node_name != "com")
 				continue;
 			for (int i = 0; i < par::N; ++i)
 			{
 				MX r_state = (node_name == "com") ?
 					par::system.com(X(Slice(), i)) :
-					par::system.get_node(k_v.first).r(X(Slice(), i));
+					n->r(X(Slice(), i));
 
-				DM r_marker = marker_positions(Slice(), i);
+				DM r_marker{ k_v.second[i] };
 				error += sumsqr(r_state - r_marker);
 			}
 		}
