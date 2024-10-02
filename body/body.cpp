@@ -4,12 +4,9 @@
 #include "helpers/linalg.h"
 
 #include <set>
-#include <stdexcept>
 
 namespace body
 {
-	
-
 	std::vector<Function> get_all_functors(const jdict& joints)
 	{
 		std::vector<Function> functors;
