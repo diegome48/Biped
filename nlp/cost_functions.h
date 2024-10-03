@@ -12,6 +12,12 @@ namespace nlp
 {
 	using namespace casadi;
 	using vdict = std::map<std::string, std::vector<double>>;
+	struct Weights
+	{
+		double grf{ 0.5 };
+		double markers{ 0.5 };
+	};
+
 
 	// Cost function of the optimization problem
 	// Input:
@@ -49,9 +55,12 @@ namespace nlp
 		return grf_tracking_error(X, mocap_data.grf);
 	}
 
-	// TODO modify to make into weighted sum
 	// Mocap error: sum of {grf, marker}_tracking_error
-	MX mocap_tracking_error(const MX& X, const io::MocapData& mocap_data);
+	MX mocap_tracking_error(
+		const MX& X,
+		const Weights& w,
+		const io::MocapData& mocap_data
+	);
 }
 
 #endif // !COST_FUNCTIONS

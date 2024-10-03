@@ -9,6 +9,7 @@
 
 #include "callbacks.h"
 #include "constraints.h"
+#include "cost_functions.h"
 #include "helpers/io.h"
 #include "helpers/report.h"
 
@@ -148,7 +149,11 @@ namespace nlp
 	class MocapDataTracker : public Problem
 	{
 	public:
-		MocapDataTracker(bool dynamic = true, const MocapData& data = par::mocap_data);
+		MocapDataTracker(
+			bool dynamic = true, 
+			const Weights& w = Weights(),
+			const MocapData& data = par::mocap_data
+		);
 	};
 }
 

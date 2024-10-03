@@ -70,11 +70,11 @@ namespace nlp
 		return error;
 	}
 
-	MX mocap_tracking_error(const MX& X, const io::MocapData& mocap_data)
+	MX mocap_tracking_error(const MX& X, const Weights& w, const io::MocapData& mocap_data)
 	{
 		MX marker{ marker_tracking_error(X, mocap_data) };
 		MX grf{ grf_tracking_error(X, mocap_data) };
-		return marker + grf;
+		return w.markers * marker + w.grf * grf;
 	}
 
 	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
