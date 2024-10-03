@@ -74,8 +74,7 @@ namespace nlp
 	{
 		MX marker{ marker_tracking_error(X, mocap_data) };
 		MX grf{ grf_tracking_error(X, mocap_data) };
-		// return marker + grf;
-		return marker;
+		return marker + grf;
 	}
 
 	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
