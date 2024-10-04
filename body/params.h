@@ -93,7 +93,6 @@ namespace par
 
 	// Cost function's normalization constant
 	const static double control_norm = 1 / (max_control / 2.0);
-	const static double height_norm = 1.0 / (N * 4);
 	const static double length_norm = 1 / 5.0;
 	const static double vel_norm = length_norm * (tf - ti);
 

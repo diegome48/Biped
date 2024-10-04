@@ -31,8 +31,6 @@ namespace nlp
 	//	- "cost": symbolic expression of the cost
 	MX controls_squared(const MXDict& all_vars);
 
-	MX com_heights_squared(const MXDict& all_vars);
-
 	// Tracking error: defines error between the states and data from markers
 	// Error is the unweighted squared distance between the nodes computed from
 	// X and the nodes provided in marker_data

@@ -13,19 +13,6 @@ namespace nlp
 		return cost;
 	}
 
-	MX com_heights_squared(const MXDict& vars)
-	{
-		const static double norm = 1 / par::N;
-		MX cost{ 0 };
-		for (int t = 0; t < par::N; ++t)
-		{
-			MX xt = vars.at("X")(Slice(), t);
-			cost += sumsqr(par::system.com(xt)(1));
-		}
-
-		return norm * cost;
-	}
-
 	MX marker_tracking_error(const MX& X, const io::matrix_dict& markers, bool missing_marker_panic)
 	{
 		MX error = 0;
@@ -75,30 +62,5 @@ namespace nlp
 		MX marker{ marker_tracking_error(X, mocap_data) };
 		MX grf{ grf_tracking_error(X, mocap_data) };
 		return w.markers * marker + w.grf * grf;
-	}
-
-	MX height_error(const MX& X, const vdict& marker_heights, bool warn_unrecognized)
-	{
-		MX error = 0;
-		for (const auto& k_v : marker_heights)
-		{
-			// Unrecognized vectors as nodes are ignored (e.g. time vector)
-			if (!par::system.contains_node(k_v.first))
-			{
-				if (warn_unrecognized)
-					std::cerr << "Unrecognized node at height_error: " + k_v.first << std::endl;
-				continue;
-			}
-			std::vector<double> marker_height{ k_v.second };
-			for (int i = 0; i < par::N; ++i)
-			{
-				MX state_height = k_v.first == "com" ?
-					par::system.com(X(Slice(), i))(1) :
-					par::system.get_node(k_v.first).r(X(Slice(), i))(1);
-				error += sumsqr(marker_height[i] - state_height);
-			}
-		}
-
-		return error;
 	}
 }
