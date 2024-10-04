@@ -12,6 +12,8 @@ namespace nlp
 {
 	using namespace casadi;
 	using vdict = std::map<std::string, std::vector<double>>;
+
+	// Weights for terms in the Mocap data tracking problem
 	struct Weights
 	{
 		double grf{ 0.5 };
