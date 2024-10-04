@@ -22,7 +22,7 @@ namespace nlp
 	{
 		this->problem_name = "Inverse Kinematics";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
-		MX cost = nlp::marker_tracking_error(vars.at("X"), mocap_data);
+		MX cost = nlp::marker_tracking_error(vars, mocap_data);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
@@ -285,7 +285,7 @@ namespace nlp
 		} : 
 		MXDict{{"X", opti.variable(par::x_dim, par::N)}};
 
-		MX cost{nlp::mocap_tracking_error(vars.at("X"), w, data)};
+		MX cost{nlp::mocap_tracking_error(vars, w, data)};
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));

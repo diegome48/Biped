@@ -39,28 +39,28 @@ namespace nlp
 	// X and the nodes provided in marker_data
 	// If missing_marker_panic, throws error if a marker in marker_data is not
 	// found in the system's nodes
-	MX marker_tracking_error(const MX& X, 
+	MX marker_tracking_error(const MXDict& all_vars,
 		const io::matrix_dict& marker_data,
 		bool missing_marker_panic = false);
-	inline MX marker_tracking_error(const MX& X,
+	inline MX marker_tracking_error(const MXDict& all_vars,
 		const io::MocapData& mocap_data,
 		bool missing_marker_panic = false)
 	{
-		return marker_tracking_error(X, mocap_data.markers, missing_marker_panic);
+		return marker_tracking_error(all_vars, mocap_data.markers, missing_marker_panic);
 	}
 
 	// Tracking error: defines error between GRF computed from X and grf in the
 	// provided grf_data. Returns unweighted squared distance between the two
 	// ground reaction forces (no moments)
-	MX grf_tracking_error(const MX& X, const io::matrix_dict& grf_data);
-	inline MX grf_tracking_error(const MX& X, const io::MocapData& mocap_data)
+	MX grf_tracking_error(const MXDict& all_vars, const io::matrix_dict& grf_data);
+	inline MX grf_tracking_error(const MXDict& all_vars, const io::MocapData& mocap_data)
 	{
-		return grf_tracking_error(X, mocap_data.grf);
+		return grf_tracking_error(all_vars, mocap_data.grf);
 	}
 
 	// Mocap error: sum of {grf, marker}_tracking_error
 	MX mocap_tracking_error(
-		const MX& X,
+		const MXDict& all_vars,
 		const Weights& w,
 		const io::MocapData& mocap_data
 	);

@@ -13,7 +13,7 @@ namespace nlp
 		return cost;
 	}
 
-	MX marker_tracking_error(const MX& X, const io::matrix_dict& markers, bool missing_marker_panic)
+	MX marker_tracking_error(const MXDict& all_vars, const io::matrix_dict& markers, bool missing_marker_panic)
 	{
 		MX error = 0;
 		for (const auto& k_v : markers)
@@ -25,9 +25,10 @@ namespace nlp
 				continue;
 			for (int i = 0; i < par::N; ++i)
 			{
+				MX xt = all_vars.at("X")(Slice(), i);
 				MX r_state = (node_name == "com") ?
-					par::system.com(X(Slice(), i)) :
-					n->r(X(Slice(), i));
+					par::system.com(xt) :
+					n->r(xt);
 
 				DM r_marker{ k_v.second[i] };
 				error += sumsqr(r_state - r_marker);
@@ -37,13 +38,13 @@ namespace nlp
 		return error;
 	}
 
-	MX grf_tracking_error(const MX& X, const io::matrix_dict& grf_data)
+	MX grf_tracking_error(const MXDict& all_vars, const io::matrix_dict& grf_data)
 	{
 		MX error = 0;
 		
 		for (int i = 0; i < par::N; ++i)
 		{
-			MX xt = X(Slice(), i);
+			MX xt = all_vars.at("X")(Slice(), i);
 
 			DM left_data = DM(grf_data.at("left").at(i));
 			MX left_state = par::system.grf_side(xt, true);
@@ -57,10 +58,10 @@ namespace nlp
 		return error;
 	}
 
-	MX mocap_tracking_error(const MX& X, const Weights& w, const io::MocapData& mocap_data)
+	MX mocap_tracking_error(const MXDict& all_vars, const Weights& w, const io::MocapData& mocap_data)
 	{
-		MX marker{ marker_tracking_error(X, mocap_data) };
-		MX grf{ grf_tracking_error(X, mocap_data) };
+		MX marker{ marker_tracking_error(all_vars, mocap_data) };
+		MX grf{ grf_tracking_error(all_vars, mocap_data) };
 		return w.markers * marker + w.grf * grf;
 	}
 }
