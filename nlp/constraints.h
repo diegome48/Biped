@@ -15,6 +15,7 @@ namespace nlp
 	//	- "X": system's state matrix
 	//	- "U": system's control matrix
 	//	- "L": lambda matrix
+	//	- "R": residual matrix
 	// Unless otherwise specified, the arguments for constraint-building
 	// functions are "all_vars" and it will return a vector containing the 
 	// constraints.

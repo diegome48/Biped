@@ -13,38 +13,24 @@ namespace nlp
 	using namespace casadi;
 	using vdict = std::map<std::string, std::vector<double>>;
 
-	// Cost function of the optimization problem
-	// Input:
-	//	- Dictionary (MXDict) with entries
-	//		"X": System state matrix (par::x_dim, par::N)
-	//		"U": Control matrix (par::control_dim, par::N)
-	//		"U": System state matrix (par::con_dim, par::N)
-	// Output:
-	//	- "cost": symbolic expression of the cost
+	// NOTE: Most cost functions will ask for all of the symbolic variables in
+	// order to define constraints based on them. This argument will be called 
+	// "all_vars" and it will be expected to contain the entries
+	//	- "X": system's state matrix
+	//	- "U": system's control matrix
+	//	- "L": lambda matrix
+	//	- "R": residual matrix
+	// Unless otherwise specified, the arguments for the cost functions are 
+	// "all_vars" and it will return a scalar MX containing the cost
+	// constraints.
+
+	// Cost function returning the unweighted sum of squared controls
 	MX controls_squared(const MXDict& all_vars);
 
-	MX com_heights_squared(const MXDict& all_vars);
-
 	// Tracking error: computes the difference between translational
-	// coordinates in X and XR for every segment and at every timestep,
-	// returns the sum of all scalar differences squared
+	// coordinates in the states and in the data marker_data, returns the sum
+	// of the squared euclidean distance over all markers
 	MX tracking_error(const MX& X, const io::matrix_dict& marker_data);
-
-	// Height-only tracking error; same as tracking_error but ignoring
-	// non-height components
-	// Input:
-	//	- X(MX): Complete state matrix
-	//	- heights (dict of vectors): dictionary containing the node names
-	//		as keys ("<segment>_<node>" format) and a vector of doubles with the
-	//		heights as values. Keys not recognized as a node of the system are
-	//		ignored with the exception of a "com" input, which is interpreted as
-	//		the center of mass of the whole system.
-	//	- warn_unrecognized (bool): the function throws warnings when an
-	//		unrecognized node is passed in the heights argument. Note that a
-	//		tracking file will typically include a time vector, which will not
-	//		be recognized as a node.
-	MX height_error(const MX& X, const vdict& heights, 
-		bool warn_unrecognized = false);
 }
 
 #endif // !COST_FUNCTIONS

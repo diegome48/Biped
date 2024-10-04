@@ -133,7 +133,7 @@ namespace nlp
 		const body::Node& heel_com = par::system.get_node("heel_com");
 		const body::Node& shank_com = par::system.get_node("shank_com");
 		const body::Node& thigh_com = par::system.get_node("thigh_com");
-		this->opti.minimize(-nlp::com_heights_squared(this->vars));
+		this->opti.minimize(1);
 		this->opti.subject_to(nlp::initial_state(this->vars, guess));
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
