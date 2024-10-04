@@ -18,8 +18,12 @@ namespace par
 	using Slice = casadi::Slice;
 
 	// SIMULATION PARAMETERS
-	const static std::vector<double> t = read_time ? 
-		io::time(dirs.at("tracking")) :
+	const static io::MocapData mocap_data = use_mocap ?
+		io::MocapData::from_json(dirs.at("mocap")) : 
+		io::MocapData{};
+
+	const static std::vector<double> t = use_mocap ? 
+		alg::linspace(0.0, mocap_data.T, mocap_data.N) :
 		alg::linspace(0.0, 1.0, 256);
 	
 	const static int N = static_cast<int>(t.size());
@@ -89,7 +93,6 @@ namespace par
 
 	// Cost function's normalization constant
 	const static double control_norm = 1 / (max_control / 2.0);
-	const static double height_norm = 1.0 / (N * 4);
 	const static double length_norm = 1 / 5.0;
 	const static double vel_norm = length_norm * (tf - ti);
 

@@ -9,6 +9,7 @@
 
 #include "callbacks.h"
 #include "constraints.h"
+#include "cost_functions.h"
 #include "helpers/io.h"
 #include "helpers/report.h"
 
@@ -16,6 +17,7 @@ namespace nlp
 {
 	using namespace casadi;
 	using vdict = std::map<std::string, std::vector<double>>;
+	using io::MocapData;
 
 	enum problem_status
 	{
@@ -35,7 +37,6 @@ namespace nlp
 
 		Opti opti{};
 		MXDict vars;
-		MyCallback callback{ "mycallback", opti };
 
 		io::Report report;
 
@@ -103,28 +104,11 @@ namespace nlp
 	// (no dynamic constraints applied)
 	// X_track can be given as a file location or directly as a matrix dictionary
 	// containing the positions of the nodes along time
-	class ComTracker : public Problem
+	class InverseKinematics : public Problem
 	{
 	public:
-		ComTracker(const io::matrix_dict& X_markers);
-		ComTracker(const std::string& X_track_file);
+		InverseKinematics(const MocapData& mocap_data = par::mocap_data);
 	};
-
-	// Defines a NLP HEIGHT-tracking problem
-	//	min (height(X)-prescribed_height)^2
-	//  s.t. Phi(t)
-	//		 mod(p(t)) - 1
-	// (no dynamic constraints applied)
-	// X_track can be given as a file location or directly as a vector map with
-	// (marker_name_str, height_vector) entries
-	class HeightTracker : public Problem
-	{
-	public:
-		HeightTracker(const vdict& marker_height);
-		HeightTracker(const std::string& track_file);
-	};
-	
-
 
 	// Defines a NLP forward dynamics problem.
 	// Implemented as prescribed initial state + control trayectories
@@ -146,7 +130,6 @@ namespace nlp
 	{
 	public:
 		InverseDynamics(const DM& X);
-		void reset(const DM& X);
 	};
 
 	// Defines an NLP control-minimizing problem:
@@ -161,7 +144,17 @@ namespace nlp
 	{
 	public:
 		OptimalControl(const DMDict& guess);
-	};	
+	};
+
+	class MocapDataTracker : public Problem
+	{
+	public:
+		MocapDataTracker(
+			bool dynamic = true, 
+			const Weights& w = Weights(),
+			const MocapData& data = par::mocap_data
+		);
+	};
 }
 
 #endif // !NLP_PROBLEM_H

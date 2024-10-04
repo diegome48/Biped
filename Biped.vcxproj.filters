@@ -45,9 +45,6 @@
     <ClInclude Include="nlp\problem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="params.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="body\body.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -65,6 +62,8 @@
     <ClInclude Include="helpers\report.h" />
     <ClInclude Include="nlp\callbacks.h" />
     <ClInclude Include="helpers\debug_macros.h" />
+    <ClInclude Include="settings.h" />
+    <ClInclude Include="body\params.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Header Files">
@@ -75,12 +74,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="biped.json">
-      <Filter>Source Files</Filter>
-    </None>
-    <None Include="trajectories.json" />
-    <None Include="triangle_chain.json" />
-    <None Include="triangle_nodes.json" />
     <None Include="body.json" />
+    <None Include=".gitattributes" />
+    <None Include=".gitignore" />
+    <None Include="readme.md" />
   </ItemGroup>
 </Project>

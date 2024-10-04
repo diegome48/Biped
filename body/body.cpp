@@ -7,8 +7,6 @@
 
 namespace body
 {
-	
-
 	std::vector<Function> get_all_functors(const jdict& joints)
 	{
 		std::vector<Function> functors;
@@ -103,6 +101,21 @@ namespace body
 		MX g = MX(6 * this->seg_count, 1);
 		for (const Node& n : this->grf_nodes)
 			g(n.v_i_v()) += n.grf(x);
+		return g;
+	}
+
+	MX Body::grf_side(const MX& x, bool left) const
+	{
+		char prefix = left ? 'l' : 'r';
+		nodeview nodes{};
+		for (const Node& n : this->grf_nodes)
+			if (n.name.at(0) == prefix)
+				nodes.push_back(n);
+
+		MX g{ 3, 1 };
+		for (const Node& n : nodes)
+			g += n.grf(x)(Slice(0, 3));
+
 		return g;
 	}
 
@@ -260,6 +273,21 @@ namespace body
 		size_t pos = seg_node.find("_");
 		std::string s = seg_node.substr(0, pos);
 		return this->segments.at(s).get_node(seg_node);
+	}
+
+	const Node* Body::find_node(const std::string& node_name) const
+	{
+		const static nodeview all_nodes{ this->get_all_nodes() };
+		for (const Node& n : all_nodes)
+		{
+			bool ending_matches = node_name.size() > n.name.size() ?
+				false : 
+				std::equal(node_name.rbegin(), node_name.rend(), n.name.rbegin());
+			if (ending_matches)
+				return &n;
+		}
+		return nullptr;
+		
 	}
 
 	double Body::minimum_height(const DM& X) const

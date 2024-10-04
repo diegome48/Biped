@@ -128,7 +128,8 @@ xcopy "$(ProjectDir)..\mkl\2023.1.0\AnyBody.MKL-2023.1.0-x64\*.*" "$(SolutionDir
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>..\CasADi\3.5.5.1\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\GW10SX\OneDrive - Aalborg Universitet\Documents\CasADi\Biped;C:\Users\GW10SX\OneDrive - Aalborg Universitet\Documents\CasADi\IPOPT\3.14.12\include;C:\Users\GW10SX\OneDrive - Aalborg Universitet\Documents\json\include\;..\CasADi\3.5.5.1\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
