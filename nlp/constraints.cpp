@@ -1,4 +1,5 @@
 #include "constraints.h"
+#include "cost_functions.h"
 #include "body/params.h"
 #include "dynamics.h"
 
@@ -249,6 +250,38 @@ namespace nlp
 			MX y_bottom{ bottom.r(all_vars.at("X")(Slice(), t))(1)};
 			cons.push_back(y_top > y_bottom);
 		}
+		return cons;
+	}
+	std::vector<MX> track_grf(const MXDict& all_vars, const matrix_dict& data, bool only_vertical, bool return_conditional)
+	{
+		std::vector<MX> cons;
+
+		for (int i = 0; i < par::N; ++i)
+		{
+			MX xt = all_vars.at("X")(Slice(), i);
+
+			DM left_data = DM(data.at("left").at(i));
+			MX left_state = par::system.grf_side(xt, true);
+			cons.push_back(
+					only_vertical ?
+					sumsqr(left_data(1) - left_state(1)) :
+					sumsqr(left_data - left_state)
+			);
+
+			DM right_data = data.at("right").at(i);
+			MX right_state = par::system.grf_side(xt, false);
+			cons.push_back(
+				only_vertical ?
+				sumsqr(right_data(1) - right_state(1)) :
+				sumsqr(right_data - right_state)
+			);
+		}
+
+		if (!return_conditional) return cons;
+
+		for (int i = 0; i < cons.size(); ++i)
+			cons[i] = (cons[i] == 0);
+
 		return cons;
 	}
 }

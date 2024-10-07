@@ -5,10 +5,13 @@
 
 #include "body/params.h"
 #include "body/node.h"
+#include "helpers/io.h"
 
 namespace nlp
 {
 	using namespace casadi;
+	using io::MocapData;
+	using io::matrix_dict;
 	// NOTE: Most constraint-building functions will ask for all of the symbolic
 	// variables in order to define constraints based on them. This argument
 	// will be called "all_vars" and it will be expected to contain the entries
@@ -81,6 +84,21 @@ namespace nlp
 		const body::Node& top,
 		const body::Node& bottom,
 		Slice range = Slice{ 0, par::N });
+
+	// Constraints enforcing exact matching of GRF in data.
+	// If vertical_only = false, matches the 3-vector of GRF, if true only the
+	// vertical component
+	std::vector<MX> track_grf(const MXDict& all_vars,
+		const matrix_dict& data,
+		bool only_vertical = false,
+		bool return_conditional = true);
+	inline std::vector<MX> track_grf(const MXDict& all_vars,
+		const MocapData& data,
+		bool only_vertical = false,
+		bool return_conditional = true)
+	{
+		return track_grf(all_vars, data.grf, only_vertical, return_conditional);
+	}
 }
 
 #endif // !CONSTRAINTS_H
