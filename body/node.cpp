@@ -6,9 +6,9 @@ namespace body
 {
 	std::ostream& operator<<(std::ostream& out, const Node& n)
 	{
-		out << "Node: " << n.name;
-		out << "\n\tsegment id: " << n.r_i.start / 7;
-		out << "\n\trelative position: " << n.s;
+		out << "Node (" << n.name << ")";
+		out << "\nsegment id: " << n.r_i.start / 7;
+		out << "\nrelative position: " << n.s;
 		return out;
 	}
 
