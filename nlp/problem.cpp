@@ -169,6 +169,7 @@ namespace nlp
 		for (const auto& v : this->var_names())
 		{
 			if (!this->vars.at(v).is_symbolic()) continue;
+			if (guess.find(v) == guess.end()) continue;
 			this->opti.set_initial(this->vars.at(v), guess.at(v));
 		}
 	}
