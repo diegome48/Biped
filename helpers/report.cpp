@@ -12,16 +12,17 @@ namespace io
 	v_series_dict extract_grf(const DM& X)
 	{
 		v_series_dict forces;
-		for (const auto& n : par::system.grf_nodes)
+		for (const body::Node& n : par::system.grf_nodes)
 		{
-			forces[n.get().name] = {};
+			forces[n.name] = {};
 			for (int t = 0; t < par::N; ++t)
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = n.get().grf(xt)(Slice(0, 3));
-				DM origin = n.get().r(xt);
-				forces[n.get().name].push_back(Vector{ axis, origin });
+				
+				DM axis = n.grf(xt)(Slice(0, 3));
+				DM origin = n.r(xt);
+				forces[n.name].push_back(Vector{ axis, origin });
 			}
 		}
 		return forces;

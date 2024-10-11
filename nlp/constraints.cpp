@@ -136,10 +136,10 @@ namespace nlp
 			}
 		}
 
-		if (return_conditionals)
+		if (!return_conditionals) return cons;
+
 			for (int i = 0; i < cons.size(); ++i)
 				cons[i] = cons[i] == 0;
-
 		return cons;
 	}
 
@@ -252,7 +252,11 @@ namespace nlp
 		}
 		return cons;
 	}
-	std::vector<MX> track_grf(const MXDict& all_vars, const matrix_dict& data, bool only_vertical, bool return_conditional)
+
+	std::vector<MX> track_grf(const MXDict& all_vars, 
+		const matrix_dict& data,
+		bool only_vertical, 
+		bool return_conditional)
 	{
 		std::vector<MX> cons;
 
@@ -280,7 +284,9 @@ namespace nlp
 		if (!return_conditional) return cons;
 
 		for (int i = 0; i < cons.size(); ++i)
+		{
 			cons[i] = (cons[i] == 0);
+		}
 
 		return cons;
 	}

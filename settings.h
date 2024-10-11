@@ -62,7 +62,7 @@ namespace par
 
 	const static std::string fixed_variable_treatment = "make_constraint";
 	const static std::string nlp_scaling_method = "gradient-based";
-	constexpr int solver_max_iter = 2500;
+	constexpr int solver_max_iter = 2000;
 	constexpr double dynamic_tolerance = vector_constraints ? 1e-1 : 1e-2;
 	constexpr double constraint_tolerance = vector_constraints ? 1e-6 : 1e-12;
 	constexpr double boundary_tolerance = vector_constraints ? 1e-4 : 1e-8;
@@ -84,11 +84,12 @@ namespace par
 	{
 		constexpr double k = 1e4;
 		constexpr double cv = 1e5;
-		constexpr double ch = 1e4;
+		constexpr double ch = 1e5;
 		constexpr double mu = 1.0;
 		constexpr double zero = 1e-10;
 		constexpr double k_min = 1e-7;
-		constexpr double tan_steep = 1500;
+		constexpr double tan_steep = 100;
+		constexpr double abs_smooth = 1e-2;
 	} // Namespace grf
 } // Namespace par
 

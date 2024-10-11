@@ -316,7 +316,7 @@ namespace body
 			double m = s.second.mass;
 			std::string n_name = s.second.get_name() + "_com";
 			M += m;
-			r_com += m * s.second.get_node(n_name).r(x);
+			r_com += m * s.second.get_com().r(x);
 		}
 
 		return r_com / M;
