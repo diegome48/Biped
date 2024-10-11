@@ -141,7 +141,7 @@ namespace nlp
 
 	void Problem::setup_solver()
 	{
-		Dict p_opts = {
+		const static Dict p_opts = {
 			// { "iteration_callback", this->callback},
 			// { "iteration_callback_step", 5 },
 			{ "iteration_callback_ignore_errors", true },
@@ -151,7 +151,7 @@ namespace nlp
 			{ "warn_initial_bounds", true }
 		};
 
-		Dict s_opts = {
+		const static Dict s_opts = {
 			{ "print_level", 5},
 			{ "print_user_options", "yes"},
 			{ "fixed_variable_treatment", par::fixed_variable_treatment },
