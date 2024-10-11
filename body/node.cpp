@@ -21,6 +21,17 @@ namespace body
 		return 0.5 * (a + b - sqrt(pow(a - b, 2) + par::grf::k_min));
 	}
 
+	// Implementation of a smooth absolute function using the logarithm of a
+	// hyperbolic cosine.
+	// Taken from the NMSM group/pipeline
+	MX sabs(const MX& x)
+	{
+		constexpr double c = par::grf::abs_smooth;
+		if (par::strict_grf)
+			return abs(x);
+		return c * log(cosh(x / c)) + c * log(2);
+	}
+
 	// Smooth switch, returns approx 1 when x>>0, 0 otherwise
 	// strict flag makes it into a step function
 	MX sswitch(const MX& x)
@@ -68,7 +79,7 @@ namespace body
 	{
 		// TODO choice of GRF model currently hardcoded, should
 		// be read from a config file instead.
-		MX fy = grf_v_hunt_crossley(x);
+		MX fy = grf_v_nmsm(x);
 		MX fh = grf_h(x, fy);
 		// Force and torque at the center of mass
 		MX f = vertcat(fh(0), fy, fh(1));
@@ -106,10 +117,27 @@ namespace body
 		return fy;
 	}
 
+	MX Node::grf_v_nmsm(const MX& x) const
+	{
+		// Declaring variables with smooth dependent definition
+		MX y = this->r(x)(1);
+		MX v = this->rdot(x)(1);
+		// Effective y
+		MX y_eff = 0.5 * (y - sabs(y));
+		// Velocity is multiplied by k as well in the Hunt-Crossley model, so
+		// we need to compensate
+		constexpr double c = par::grf::cv / par::grf::k;
+		// Force applied at the node
+		MX fy = - par::grf::k * y_eff * (1 - c * v);
+		return fy;
+	}
+
+
+
 	MX Node::grf_h(const MX& x, const MX& fy) const
 	{
 		MX vh = this->rdot(x)(Slice(0, 3, 2));
-		MX vh_norm = norm_2(vh);
+		MX vh_norm = norm_2(vh) + par::grf::zero;
 		MX fh = smin(par::grf::mu * fy, par::grf::ch * vh_norm) * (-vh/vh_norm);
 		return fh;
 	}

@@ -90,6 +90,11 @@ namespace body
 		// Computes an optionally smooth Hunt and Crossley 1975 model for grf
 		MX grf_v_hunt_crossley(const MX& x) const;
 	
+		// Computes a grf model based on the NMSM group grf model
+		// It is a Hunt Crossley model with a smoothing based on a smooth
+		// version of an absolute function
+		MX grf_v_nmsm(const MX& x) const;
+	
 		// Computes the horizontal component of the GRFs, given the vertical force
 		// The model is a horizontal damper limited by a Coulomb friction
 		// Returns a 2D vector containing x and z coordinates
