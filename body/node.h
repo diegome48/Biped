@@ -89,7 +89,7 @@ namespace body
 
 		// Computes an optionally smooth Hunt and Crossley 1975 model for grf
 		MX grf_v_hunt_crossley(const MX& x) const;
-	
+
 		// Computes a grf model based on the NMSM group grf model
 		// It is a Hunt Crossley model with a smoothing based on a smooth
 		// version of an absolute function

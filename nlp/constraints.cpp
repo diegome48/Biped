@@ -226,17 +226,24 @@ namespace nlp
 
 	std::vector<MX> general_bounds(const MXDict& all_vars)
 	{
-		if (par::u_dim == 0)
-			return {};
-
 		std::vector<MX> bounds = {};
+		for (int t = 1; t < par::N; ++t)
+		{
+			MX xt = all_vars.at("X")(Slice(), t);
+			for (const auto& s : par::system.get_all_segments())
+			{
+				MX rcom{ s.second.get_com().r(xt) };
+				bounds.push_back(Opti::bounded(par::rlb, rcom, par::rub));
+			}
+		}
+
+		if (!all_vars.count("U"))
+			return bounds;
+
 		for (int t = 0; t < par::N - 1; ++t)
 		{
-			MX xt = all_vars.at("X")(Slice(), t+1);
 			MX ut = all_vars.at("U")(Slice(), t);
 			bounds.push_back(Opti::bounded(par::ulb, ut, par::uub));
-			MX bound = Opti::bounded(par::rlb, par::system.com(xt), par::rub);
-			bounds.push_back(bound);
 		}
 
 		return bounds;
