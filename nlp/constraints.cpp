@@ -138,8 +138,8 @@ namespace nlp
 
 		if (!return_conditionals) return cons;
 
-			for (int i = 0; i < cons.size(); ++i)
-				cons[i] = cons[i] == 0;
+		for (int i = 0; i < cons.size(); ++i)
+			cons[i] = cons[i] == 0;
 		return cons;
 	}
 

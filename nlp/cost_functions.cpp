@@ -61,11 +61,4 @@ namespace nlp
 
 		return error;
 	}
-
-	MX mocap_tracking_error(const MXDict& all_vars, const Weights& w, const io::MocapData& mocap_data, bool only_vertical_grf)
-	{
-		MX marker{ marker_tracking_error(all_vars, mocap_data) };
-		MX grf{ grf_tracking_error(all_vars, mocap_data, only_vertical_grf) };
-		return w.markers * marker + w.grf * grf;
-	}
 }

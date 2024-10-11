@@ -24,14 +24,6 @@ namespace nlp
 	// "all_vars" and it will return a scalar MX containing the cost
 	// constraints.
 
-	// Cost function returning the unweighted sum of squared controls
-	// Weights for terms in the Mocap data tracking problem
-	struct Weights
-	{
-		double grf{ 0.5 };
-		double markers{ 0.5 };
-	};
-
 	MX controls_squared(const MXDict& all_vars);
 
 	// Tracking error: defines error between the states and data from markers
@@ -57,14 +49,6 @@ namespace nlp
 	{
 		return grf_tracking_error(all_vars, mocap_data.grf, only_vertical);
 	}
-
-	// Mocap error: sum of {grf, marker}_tracking_error
-	MX mocap_tracking_error(
-		const MXDict& all_vars,
-		const Weights& w,
-		const io::MocapData& mocap_data,
-		bool only_vertical_grf = true
-	);
 }
 
 #endif // !COST_FUNCTIONS
