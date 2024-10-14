@@ -285,7 +285,7 @@ namespace nlp
 		this->opti.subject_to(cons);
 	}
 
-	MocapDataTracker::MocapDataTracker(bool dynamic, const Weights& w, const MocapData& data)
+	MocapDataTracker::MocapDataTracker(bool dynamic, const MocapData& data, double max_grf_error)
 	{
 		this->problem_name = "Mocap data tracker";
 		this->vars = dynamic ? 
@@ -297,14 +297,18 @@ namespace nlp
 		} : 
 		MXDict{{"X", opti.variable(par::x_dim, par::N)}};
 
-		MX cost{nlp::mocap_tracking_error(vars, w, data)};
+		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 
 		this->opti.minimize(cost);
+		this->opti.subject_to(nlp::track_grf(this->vars, data, false));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
+		//this->opti.subject_to(nlp::general_bounds(this->vars));
+		if (!dynamic)
+		{
 		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
+		}
 		if (dynamic)
 		{
-			this->opti.subject_to(nlp::general_bounds(this->vars));
 			this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		}
 

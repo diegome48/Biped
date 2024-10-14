@@ -154,8 +154,8 @@ namespace nlp
 	public:
 		MocapDataTracker(
 			bool dynamic = true, 
-			const Weights& w = Weights(),
-			const MocapData& data = par::mocap_data
+			const MocapData& data = par::mocap_data,
+			double max_allowable_error = 10.0
 		);
 	};
 }
