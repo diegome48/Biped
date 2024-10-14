@@ -244,23 +244,33 @@ namespace nlp
 
 		io::save_map(this->report.get_params(), par::dirs.at("params"));
 	}
+
+	void Problem::report_constraints(std::ostream& out)
+	{
+		MX X = this->vars.at("X");
+		MX g = this->opti.g();
+
+		out << "Elements of g:\n";
+		for (int n = 0; n < g.size1(); ++n)
+		{
+			out << "Constraint number " << n << "\n";
+			out << "Constrain expression:\n" << g(n) << "\n\n";
+		}
+	}
+
 	void Problem::report_constraint_derivatives(std::ostream& out)
 	{
 		MX X = this->vars.at("X");
-		MX U = this->vars.at("U");
-		MX L = this->vars.at("L");
-
 		MX g = this->opti.g();
 		
 		out << "Elements of g:\n";
-		out << "n\tExpression\tNumerical value:\n";
-	
 		for (int n = 0; n < g.size1(); ++n)
 		{
 			MX jg = jacobian(g(n), X);
 			
 			out << "Constraint number " << n << "\n";
 			out << "Jacobian expression:\n" << jg << "\n\n";
+			if (this->status != problem_status::not_started)
 			out << "Jacobian value:\n" << this->opti.value(jg) << "\n\n";
 		}
 	}

@@ -86,8 +86,11 @@ namespace nlp
 		// Extracts the problem's variables and saves them at {x,u,l,con}_save_dir
 		void save_problem_vars();
 
+		// Prints all constraints. Useful for debugging e.g. faulty initial guesses
+		void report_constraints(std::ostream& out = std::cout);
+
 		// Prints all jacobians. Useful for debugging e.g. faulty initial guesses
-		void report_constraint_derivatives(std::ostream& out);
+		void report_constraint_derivatives(std::ostream& out = std::cout);
 
 		// Gets reference to optimizer
 		const Opti& get_opti() const { return this->opti; };
