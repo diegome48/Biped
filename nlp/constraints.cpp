@@ -260,41 +260,49 @@ namespace nlp
 		return cons;
 	}
 
-	std::vector<MX> track_grf(const MXDict& all_vars, 
-		const matrix_dict& data,
-		bool only_vertical, 
-		bool return_conditional)
+	Function build_grf_error(const matrix_dict& data, bool only_vertical)
 	{
-		std::vector<MX> cons;
+		MX X = MX::sym("X", par::x_dim, par::N);
+		MX error = MX(2 * par::N, 1);
 
 		for (int i = 0; i < par::N; ++i)
 		{
-			MX xt = all_vars.at("X")(Slice(), i);
+			MX xt = X(Slice(), i);
 
 			DM left_data = DM(data.at("left").at(i));
 			MX left_state = par::system.grf_side(xt, true);
-			cons.push_back(
-					only_vertical ?
-					sumsqr(left_data(1) - left_state(1)) :
-					sumsqr(left_data - left_state)
-			);
+			error(2*i) = only_vertical ?
+				sumsqr(left_data(1) - left_state(1)) :
+				sumsqr(left_data - left_state);
 
 			DM right_data = data.at("right").at(i);
 			MX right_state = par::system.grf_side(xt, false);
-			cons.push_back(
-				only_vertical ?
+			error(2*i+1) = only_vertical ?
 				sumsqr(right_data(1) - right_state(1)) :
-				sumsqr(right_data - right_state)
-			);
+				sumsqr(right_data - right_state);
 		}
 
-		if (!return_conditional) return cons;
+		return Function("grf_tracker",
+			{ X },
+			{ error },
+			{ "X" },
+			{ "error" }
+		);
+	}
 
-		for (int i = 0; i < cons.size(); ++i)
-		{
-			cons[i] = (cons[i] == 0);
-		}
-
-		return cons;
+	std::vector<MX> track_grf(const MXDict& all_vars,
+		const matrix_dict& data,
+		bool only_vertical,
+		bool return_conditional)
+	{
+		Function tracker{ build_grf_error(data, only_vertical) };
+		MX error { tracker({{"X", all_vars.at("X")}}).at("error") };
+		std::vector<MX> v;
+		v.push_back(
+			return_conditional?
+			error == 0 :
+			error
+		);
+		return v;
 	}
 }
