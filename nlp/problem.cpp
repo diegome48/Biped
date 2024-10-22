@@ -271,7 +271,7 @@ namespace nlp
 			out << "Constraint number " << n << "\n";
 			out << "Jacobian expression:\n" << jg << "\n\n";
 			if (this->status != problem_status::not_started)
-			out << "Jacobian value:\n" << this->opti.value(jg) << "\n\n";
+				out << "Jacobian value:\n" << this->opti.value(jg) << "\n\n";
 		}
 	}
 	
@@ -302,10 +302,10 @@ namespace nlp
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::track_grf(this->vars, data, false));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		//this->opti.subject_to(nlp::general_bounds(this->vars));
+		this->opti.subject_to(nlp::general_bounds(this->vars));
 		if (!dynamic)
 		{
-		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
+			this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
 		}
 		if (dynamic)
 		{
