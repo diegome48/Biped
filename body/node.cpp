@@ -18,7 +18,7 @@ namespace body
 	{
 		if (par::strict_grf)
 			return fmin(a, b);
-		return 0.5 * (a + b - sqrt(pow(a - b, 2) + par::grf::k_min));
+		return 0.5 * (a + b - sabs(a-b));
 	}
 
 	// Implementation of a smooth absolute function using the logarithm of a

@@ -87,7 +87,6 @@ namespace par
 		constexpr double ch = 1e5;
 		constexpr double mu = 1.0;
 		constexpr double zero = 1e-10;
-		constexpr double k_min = 1e-7;
 		constexpr double tan_steep = 100;
 		constexpr double abs_smooth = 1e-2;
 	} // Namespace grf
