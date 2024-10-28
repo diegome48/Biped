@@ -16,7 +16,7 @@ namespace body
 	// p-norm tends to max as p tends to infinity
 	MX smin(const MX& a, const MX& b)
 	{
-		if (par::strict_grf)
+		if (par::grf::strict)
 			return fmin(a, b);
 		return 0.5 * (a + b - sqrt(pow(a - b, 2) + par::grf::k_min));
 	}
@@ -25,7 +25,7 @@ namespace body
 	// strict flag makes it into a step function
 	MX sswitch(const MX& x)
 	{
-		if (par::strict_grf)
+		if (par::grf::strict)
 			return x > 0;
 		return (1 + tanh(par::grf::tan_steep * x)) / 2;
 	}

@@ -27,11 +27,11 @@ namespace par
 	using Dict = casadi::Dict;
 	using DMDict = casadi::DMDict;
 
+	// Are we using motion capture data
 	constexpr bool use_mocap = true;
 	constexpr double distance = 1.0;
 
-
-	// Maximum control force (N) and corresponding bounds
+	// Maximum control torque (Nm)
 	constexpr double max_control = 250;
 
 	// Maximum allowed GRF to bodyweight ratio
@@ -41,7 +41,7 @@ namespace par
 	const static DM rlb = { -3.0, -0.5, -3.0 };
 	const static DM rub = { 3.0, 3.0, 3.0 };
 
-	// NLP SOLVER PARAMS
+	// Are we normalizing quaternions before computing rotation matrices?
 	constexpr bool force_unit_quaternion = true;
 
 	// Implemented integration schemes for the dynamical constraint
@@ -51,21 +51,8 @@ namespace par
 		euler_midpoint,
 		hermite_simpson
 	};
-
 	// Selected integration scheme
 	constexpr dynamic_rule dyn_rule = hermite_simpson;
-	constexpr bool vector_constraints = true;
-	const static std::string e_type = vector_constraints ?
-		"error_vector" : "error_scalar";
-	//const static std::string solver = "sqpmethod";
-	const static std::string solver = "ipopt";
-
-	const static std::string fixed_variable_treatment = "make_constraint";
-	const static std::string nlp_scaling_method = "gradient-based";
-	constexpr int solver_max_iter = 2500;
-	constexpr double dynamic_tolerance = vector_constraints ? 1e-1 : 1e-2;
-	constexpr double constraint_tolerance = vector_constraints ? 1e-6 : 1e-12;
-	constexpr double boundary_tolerance = vector_constraints ? 1e-4 : 1e-8;
 
 	// Forward dynamics integration
 	enum fd_integration_method
@@ -76,12 +63,9 @@ namespace par
 	constexpr fd_integration_method fd_integration = RK4;
 	constexpr int integration_substeps = 5;
 
-	// Are ground reaction forces computed strictly to their physical models?
-	// If false smoothing terms are used to avoid discontinuities.
-	constexpr bool strict_grf = true;
-
 	namespace grf
 	{
+		constexpr bool strict = true;
 		constexpr double k = 1e4;
 		constexpr double cv = 1e5;
 		constexpr double ch = 1e4;
@@ -91,6 +75,19 @@ namespace par
 		constexpr double tan_steep = 1500;
 	} // Namespace grf
 
+	// NLP SOLVER PARAMS
+	constexpr bool vector_constraints = true;
+	const static std::string e_type = vector_constraints ?
+		"error_vector" : "error_scalar";
+	const static std::string fixed_variable_treatment = "make_constraint";
+	const static std::string nlp_scaling_method = "gradient-based";
+	constexpr int solver_max_iter = 2500;
+	constexpr double dynamic_tolerance = vector_constraints ? 1e-1 : 1e-2;
+	constexpr double constraint_tolerance = vector_constraints ? 1e-6 : 1e-12;
+	constexpr double boundary_tolerance = vector_constraints ? 1e-4 : 1e-8;
+	const static std::string solver = "ipopt";
+
+	// Container for the NLP parameters
 	Dict p_opts = {
 		// { "iteration_callback", this->callback},
 		// { "iteration_callback_step", 5 },
