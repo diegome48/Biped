@@ -40,7 +40,6 @@ namespace nlp
 
 		io::Report report;
 
-	
 	public:
 		Problem(bool setup = true)
 		{
@@ -52,16 +51,19 @@ namespace nlp
 			return this->opti.value(this->vars.at(k));
 		}
 
-		// Extracts the last numerical value of the variables
+		// Extracts the last numerical value of all variables stored by Problem
 		DMDict extract_vars();
 
 		// Tries to solve the problem.
-		// If save_bars is true, the problem's last state is saved, whether
+		// If save_vars is true, the problem's last state is saved, whether
 		// it reached an optimal solution or not
 		void solve(bool save_vars = true, std::ostream& out = std::cout);
 
-		// Configures the solver inside opti as specified in params.h
-		void setup_solver();
+		// Configures the solver inside opti as specified in settings.h
+		void setup_solver()
+		{
+			this->opti.solver(par::solver, par::p_opts, par::s_opts);
+		}
 
 		// Sets the provided dict as the initial guess
 		void set_initial_guess(const DMDict& guess);
@@ -80,9 +82,6 @@ namespace nlp
 		// states X.
 		DM get_constraint_history();
 		
-		// Builds a map with the most relevant parameters from param.h
-		std::map<std::string, double> get_params() const;
-
 		// Extracts the problem's variables and saves them at {x,u,l,con}_save_dir
 		void save_problem_vars();
 
@@ -94,10 +93,6 @@ namespace nlp
 
 		// Gets reference to optimizer
 		const Opti& get_opti() const { return this->opti; };
-
-		// Adds a constraint to the problem
-		void add_constraints(const MX& con);
-		void add_constraints(const std::vector<MX>& cons);
 	};
 
 	// Defines a NLP COM-tracking problem:
@@ -116,10 +111,10 @@ namespace nlp
 	// Defines a NLP forward dynamics problem.
 	// Implemented as prescribed initial state + control trayectories
 	// under joint and dynamic constraints
+	// Reads initial state from default guesses in namespace par by default
 	class ForwardDynamics : public Problem
 	{
 	public:
-		// Reads initial state from default guesses in namespace par
 		ForwardDynamics();
 		ForwardDynamics(const DM& U, const DM& x0 = par::x0);
 	};
@@ -136,7 +131,7 @@ namespace nlp
 	};
 
 	// Defines an NLP control-minimizing problem:
-	//	min (control)^2
+	//	min integral{(control)^2}
 	//  s.t. Phi = 0
 	//		 boundary constraints
 	//		 dynamic constraints

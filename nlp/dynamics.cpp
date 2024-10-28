@@ -5,19 +5,17 @@
 
 namespace dyn
 {
-	static const body::Body& system = par::system;
-
 	Function get_b_functor()
 	{
 		MX v = MX::sym("v", par::v_dim, 1);
 		MX b = MX(par::v_dim, 1);
 
-		static const int block_size = par::v_dim / system.seg_count;
-		for (int i = 0; i < system.seg_count; ++i)
+		static const int block_size = par::v_dim / par::system.seg_count;
+		for (int i = 0; i < par::system.seg_count; ++i)
 		{
 			Slice range = Slice(i * block_size + 3, i * block_size + 6);
 
-			DM Ji = system.get_mass_matrix()(range, range);
+			DM Ji = par::system.get_mass_matrix()(range, range);
 			MX wi = v(range);
 
 			b(range) = mtimes(skew(wi), mtimes(Ji, wi));
@@ -28,7 +26,7 @@ namespace dyn
 			{ "v" }, { "b" });
 	}
 
-	Function b_functor = get_b_functor();
+	Function b_functor{ get_b_functor() };
 
 	Function get_system_equation_functor()
 	{
@@ -39,10 +37,10 @@ namespace dyn
 		MX r = MX::sym("r", par::r_dim);
 
 		// Computation of B
-		MX B = system.B({ {"x", x} }).at("B");
+		MX B = par::system.B({ {"x", x} }).at("B");
 		// Computation of applied forces
 		MXDict in = { { "x", x }, { "u", u }, { "r", r } };
-		MX app_forces = system.app_forces(in).at("g");
+		MX app_forces = par::system.app_forces(in).at("g");
 
 		// Computation of the b term
 		MX v = x(Slice(par::q_dim, par::x_dim));
@@ -56,7 +54,7 @@ namespace dyn
 			{"B", B},
 			});
 
-		MX vdot = system.acceleration_functor(acc_input).at("vdot");
+		MX vdot = par::system.acceleration_functor(acc_input).at("vdot");
 
 		// Transformation from v to qdot
 		MX q = par::force_unit_quaternion ?
@@ -74,7 +72,7 @@ namespace dyn
 		);
 	}
 
-	Function system_equation = get_system_equation_functor();
+	Function system_equation { get_system_equation_functor() };
 
 	Function get_step_integrator()
 	{
@@ -96,7 +94,7 @@ namespace dyn
 		);
 	}
 
-	Function step_integrator = get_step_integrator();
+	Function step_integrator{ get_step_integrator() };
 
 	Function get_euler_forward()
 	{
@@ -154,7 +152,6 @@ namespace dyn
 		);
 	}
 
-	// CURRENT VERSION
 	// Implemented from "An Introduction to Trajectory Optimization", Matthew
 	// Kelly, 2017. 
 	// x_mid is computed from x_a, x_b, f_a, f_b as in the paper's eq. 4.4.

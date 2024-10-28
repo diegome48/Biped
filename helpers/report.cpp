@@ -1,5 +1,4 @@
 #include "helpers/report.h"
-
 #include "fstream"
 
 namespace io

@@ -95,9 +95,6 @@ namespace par
 	const static double control_norm = 1 / (max_control / 2.0);
 	const static double length_norm = 1 / 5.0;
 	const static double vel_norm = length_norm * (tf - ti);
-
-
-	
 } // namespace par
 
 #endif /* PARAMETERS_H */

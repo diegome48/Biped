@@ -59,6 +59,19 @@ namespace nlp
 		return cons;
 	}
 
+	std::vector<DM> dynamic_constraints(const DMDict& all_vars,
+		bool return_conditionals = true)
+	{
+		MXDict mx_vars{};
+		for (const auto& k_v : all_vars)
+			mx_vars[k_v.first] = k_v.second;
+
+		std::vector<DM> cons;
+		for (const MX& x : dynamic_constraints(mx_vars, return_conditionals))
+			cons.push_back(evalf(x));
+		return cons;
+	}
+
 	std::vector<MX> initial_state(const MXDict& all_vars, const DM& x0, bool return_conditionals)
 	{
 		MX con = x0 - all_vars.at("X")(Slice(), 0);

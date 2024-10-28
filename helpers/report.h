@@ -50,13 +50,12 @@ namespace io
 
 		// Builds a json object containing all forces and moments available
 		json build_json() const;
+		std::map<std::string, double> get_params() const;
 
 	public:
 		// Loads and processes the data in vars. vars must contain at least
 		// the state matrix X.
 		Report& load_data(const DMDict& vars);
-
-		std::map<std::string, double> get_params() const;
 
 		// Saves all loaded data into file_destination and frees their space
 		void dump(const std::string& file_destination = par::dirs.at("report"));
