@@ -19,12 +19,12 @@ namespace par
 		{ "con", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\con_mod.txt" },
 		{ "dyn_error", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\dyn_error.txt" },
 		{ "grf", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\grf.txt" },
-		{ "params", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Desktop\\results\\raw\\params.json" },
 		{ "body", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\body.json" },
 		{ "mocap", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\mocap.json" }
 	};
 
 	using DM = casadi::DM;
+	using Dict = casadi::Dict;
 	using DMDict = casadi::DMDict;
 
 	constexpr bool use_mocap = true;
@@ -90,6 +90,25 @@ namespace par
 		constexpr double k_min = 1e-7;
 		constexpr double tan_steep = 1500;
 	} // Namespace grf
+
+	Dict p_opts = {
+		// { "iteration_callback", this->callback},
+		// { "iteration_callback_step", 5 },
+		{ "iteration_callback_ignore_errors", true },
+		{ "expand", true},
+		{ "print_time", false },
+		{ "verbose_init", true },
+		{ "warn_initial_bounds", true }
+	};
+
+	Dict s_opts = {
+		{ "print_level", 5},
+		{ "print_user_options", "yes"},
+		{ "fixed_variable_treatment", par::fixed_variable_treatment },
+		{ "nlp_scaling_method", par::nlp_scaling_method },
+		{ "print_frequency_time", 0 },
+		{ "max_iter", par::solver_max_iter }
+	};
 } // Namespace par
 
 

@@ -9,8 +9,6 @@
 
 namespace nlp
 {
-	static const body::Body& system = par::system;
-	
 	const static std::map<problem_status, std::string> status_description
 	{
 		{ not_started, "Problem's solve hasn't been called yet" },
@@ -85,7 +83,6 @@ namespace nlp
 		this->opti.subject_to(nlp::initial_state(this->vars, guess));
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		// this->opti.subject_to(nlp::com_displacement(this->vars, distance));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
 		this->opti.subject_to(nlp::on_top(this->vars, thigh_com, shank_com));
 		this->opti.subject_to(nlp::on_top(this->vars, shank_com, heel_com));
@@ -139,31 +136,6 @@ namespace nlp
 		this->report.load_data(solution).dump(par::dirs.at("report"));
 	}
 
-	void Problem::setup_solver()
-	{
-		Dict p_opts = {
-			// { "iteration_callback", this->callback},
-			// { "iteration_callback_step", 5 },
-			{ "iteration_callback_ignore_errors", true },
-			{ "expand", true},
-			{ "print_time", false },
-			{ "verbose_init", true },
-			{ "warn_initial_bounds", true }
-		};
-
-		Dict s_opts = {
-			{ "print_level", 5},
-			{ "print_user_options", "yes"},
-			{ "fixed_variable_treatment", par::fixed_variable_treatment },
-			{ "nlp_scaling_method", par::nlp_scaling_method },
-			{ "print_frequency_time", 0 },
-			{ "max_iter", par::solver_max_iter }
-		};
-
-		this->opti.solver(par::solver, p_opts, s_opts);
-		
-	}
-
 	void Problem::set_initial_guess(const DMDict& guess)
 	{
 		for (const auto& v : this->var_names())
@@ -181,7 +153,7 @@ namespace nlp
 		for (int t = 0; t < X.size2(); ++t)
 		{
 			DMDict in = { {"x", X(Slice(0, par::x_dim), t)}};
-			Phi(Slice(), t) = system.Phi(in).at("Phi");
+			Phi(Slice(), t) = par::system.Phi(in).at("Phi");
 		}
 
 		return Phi;
@@ -212,7 +184,7 @@ namespace nlp
 		DM grf = DM(3, par::N);
 
 		for (int t = 0; t < par::N; ++t)
-			for (const body::Node& n : system.grf_nodes)
+			for (const body::Node& n : par::system.grf_nodes)
 				grf(Slice(), t) += evalf(n.grf(X(Slice(), t))(Slice(0, 3)));
 
 		return grf;
@@ -220,27 +192,19 @@ namespace nlp
 
 	void Problem::save_problem_vars()
 	{
-		MXDict num_vars;
-		for (const auto& k_v : this->vars)
-			num_vars[k_v.first] = this->value(k_v.first);
-		
-		// Revert when dynamic constraints are column-vectors
-		// DM dyn_error = horzcat(dynamic_constraints(num_vars, false));
-		MX dyn_error = vertcat(dynamic_constraints(num_vars, false));
+		DMDict num_vars{ this->extract_vars() };
+		DM dyn_error = vertcat(dynamic_constraints(num_vars, false));
 
-		evalf(num_vars.at("X")).to_file(par::dirs.at("X"), "txt");
-		evalf(num_vars.at("U")).to_file(par::dirs.at("U"), "txt");
-		evalf(dyn_error).to_file(par::dirs.at("dyn_error"), "txt");
+		num_vars.at("X").to_file(par::dirs.at("X"), "txt");
+		num_vars.at("U").to_file(par::dirs.at("U"), "txt");
+		dyn_error.to_file(par::dirs.at("dyn_error"), "txt");
 		if (par::l_dim > 0)
 		{
-			evalf(num_vars.at("L")).to_file(par::dirs.at("L"), "txt");
-			DM C = this->get_constraint_history();
-			C.to_file(par::dirs.at("con"), "txt");
+			num_vars.at("L").to_file(par::dirs.at("L"), "txt");
+			this->get_constraint_history().to_file(par::dirs.at("con"), "txt");
 		}
-		if (system.grf_nodes.size() != 0)
-			compute_grf(evalf(num_vars.at("X"))).to_file(par::dirs.at("grf"), "txt");
-
-		io::save_map(this->report.get_params(), par::dirs.at("params"));
+		if (par::system.grf_nodes.size() != 0)
+			compute_grf(num_vars.at("X")).to_file(par::dirs.at("grf"), "txt");
 	}
 	void Problem::report_constraint_derivatives(std::ostream& out)
 	{
@@ -261,16 +225,6 @@ namespace nlp
 			out << "Jacobian expression:\n" << jg << "\n\n";
 			out << "Jacobian value:\n" << this->opti.value(jg) << "\n\n";
 		}
-	}
-	
-	void Problem::add_constraints(const MX& con)
-	{
-		this->opti.subject_to(con);
-	}
-
-	void Problem::add_constraints(const std::vector<MX>& cons)
-	{
-		this->opti.subject_to(cons);
 	}
 
 	MocapDataTracker::MocapDataTracker(bool dynamic, const Weights& w, const MocapData& data)

@@ -33,6 +33,8 @@ namespace nlp
 	// implemented in dynamics.h/cpp
 	std::vector<MX> dynamic_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
+	std::vector<DM> dynamic_constraints(const DMDict& all_vars,
+		bool return_conditionals = true);
 
 	// Builds the constraint forcing the initial state of the system
 	// Inputs:
