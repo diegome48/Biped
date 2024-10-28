@@ -1,11 +1,7 @@
 #ifndef DYNAMICS_H
 #define DYNAMICS_H
 
-// Implementation of multibody dynamics using CasADi
-// Formulation as in Nikravesh
-
 #include <casadi/casadi.hpp>
-
 namespace dyn
 {
 	using namespace casadi;
@@ -24,7 +20,7 @@ namespace dyn
 	//	- Dictionary with fields
 	//		"x":	  state vector of the system at a timestep, x = [q; v]
 	//		"u":	  controls applied to the system at a timestep
-	//		"l": reaction forces at a timestep
+	//		"l":	  reaction forces at a timestep
 	// Output:
 	//	- Dictionary with single field
 	//		"xdot":	  time derivative of x
@@ -35,7 +31,7 @@ namespace dyn
 	//	- Dictionary with fields
 	//		"xt":	  state at current time
 	//		"ut":	  controls applied to the system, dim. consistent with v
-	//		"lt": reaction forces, dimensionally consistent with v
+	//		"lt":	  reaction forces, dimensionally consistent with v
 	// Output:
 	//	- Dictionary with single entry
 	//		"xn":	  next state of the system
