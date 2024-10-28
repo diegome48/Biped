@@ -12,15 +12,6 @@ namespace body
 		return out;
 	}
 
-	// Implementation of smooth minimum function using p norm
-	// p-norm tends to max as p tends to infinity
-	MX smin(const MX& a, const MX& b)
-	{
-		if (par::strict_grf)
-			return fmin(a, b);
-		return 0.5 * (a + b - sabs(a-b));
-	}
-
 	// Implementation of a smooth absolute function using the logarithm of a
 	// hyperbolic cosine.
 	// Taken from the NMSM group/pipeline
@@ -30,6 +21,15 @@ namespace body
 		if (par::strict_grf)
 			return abs(x);
 		return c * log(cosh(x / c)) + c * log(2);
+	}
+
+	// Implementation of smooth minimum function using p norm
+	// p-norm tends to max as p tends to infinity
+	MX smin(const MX& a, const MX& b)
+	{
+		if (par::strict_grf)
+			return fmin(a, b);
+		return 0.5 * (a + b - sabs(a-b));
 	}
 
 	// Smooth switch, returns approx 1 when x>>0, 0 otherwise
