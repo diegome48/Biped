@@ -224,7 +224,7 @@ namespace io
 			return from_json(read_json(s));
 		}
 
-		json to_json()
+		json to_json() const
 		{
 			json j;
 			j["T"] = this->T;
