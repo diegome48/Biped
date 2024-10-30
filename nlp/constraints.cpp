@@ -60,7 +60,7 @@ namespace nlp
 	}
 
 	std::vector<DM> dynamic_constraints(const DMDict& all_vars,
-		bool return_conditionals = true)
+		bool return_conditionals)
 	{
 		MXDict mx_vars{};
 		for (const auto& k_v : all_vars)
