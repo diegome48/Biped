@@ -18,7 +18,7 @@ namespace body
 	MX sabs(const MX& x)
 	{
 		constexpr double c = par::grf::abs_smooth;
-		if (par::strict_grf)
+		if (par::grf::strict)
 			return abs(x);
 		return c * log(cosh(x / c)) + c * log(2);
 	}
