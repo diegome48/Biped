@@ -223,6 +223,16 @@ namespace io
 		{
 			return from_json(read_json(s));
 		}
+
+		json to_json()
+		{
+			json j;
+			j["T"] = this->T;
+			j["N"] = this->N;
+			j["markers"] = this->markers;
+			j["grf"] = this->grf;
+			return j;
+		}
 	};
 
 	inline std::ostream& operator<<(std::ostream& out, const MocapData& md)

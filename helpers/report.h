@@ -49,7 +49,8 @@ namespace io
 		compendium data;
 
 		// Builds a json object containing all forces and moments available
-		json build_json() const;
+		// If include_mocap is true, then a copy of the Mocap data is included
+		json build_json(bool include_mocap = true) const;
 		std::map<std::string, double> get_params() const;
 
 	public:

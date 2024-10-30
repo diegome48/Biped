@@ -272,7 +272,7 @@ namespace io
 		};
 	}
 
-	json Report::build_json() const
+	json Report::build_json(bool include_mocap) const
 	{
 		json j;
 		for (const auto& tag_data : this->data)
@@ -289,6 +289,9 @@ namespace io
 		}
 		j["parameters"] = this->get_params();
 		j["t"] = par::t;
+
+		if (include_mocap)
+			j["mocap"] = par::mocap_data.to_json();
 		return j;
 }
 
