@@ -214,6 +214,15 @@
       }
     }
   },
+  "grf_array": {
+    "left_foot": {
+      "o": [0, 0, 0],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "nx":  2,
+      "ny":  2
+    }
+},
   "grf_nodes": [
     [ "lfoot", "lheelmedial" ],
     [ "lfoot", "lheellateral" ],
