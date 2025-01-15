@@ -101,6 +101,17 @@ namespace body
 		MX grf_h(const MX& x, const MX& fy) const;
 	};
 
+	// Computes the posiitons of nodes in a rectangular grid.
+	// Inputs:
+	//	- o (DM): origin of the grid
+	//	- x, y (DM): length, width axes of the grid, normal between them
+	//	- nx, ny (int): number of grid edges along the x, y axes
+	// Outputs:
+	//	- 1D array of 3D vectors. Each element is the position of a node in
+	//		the grid. Elements are ordered by lowest to highest x, and by
+	//		lowest to highest y.
+	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny);
+
 	std::ostream& operator<<(std::ostream& out, const Node& n);
 	using nodeview = std::vector<std::reference_wrapper<const Node>>;
 

@@ -1,3 +1,4 @@
+#include <cmath>
 #include "node.h"
 #include "settings.h"
 #include "helpers/linalg.h"
@@ -139,13 +140,19 @@ namespace body
 		return fy;
 	}
 
-
-
 	MX Node::grf_h(const MX& x, const MX& fy) const
 	{
 		MX vh = this->rdot(x)(Slice(0, 3, 2));
 		MX vh_norm = norm_2(vh) + par::grf::zero;
 		MX fh = smin(par::grf::mu * fy, par::grf::ch * vh_norm) * (-vh/vh_norm);
 		return fh;
+	}
+
+	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny)
+	{
+		std::vector<DM> rs;
+		for (int k = 0; k < nx * ny; ++k)
+			rs.push_back(o + (k % nx) * x + (k / nx) * y);
+		return rs;
 	}
 }
