@@ -23,13 +23,20 @@ namespace body
 		return c * log(cosh(x / c)) + c * log(2);
 	}
 
-	// Implementation of smooth minimum function using p norm
+	// Implementation of smooth min/max function using p norm
 	// p-norm tends to max as p tends to infinity
 	MX smin(const MX& a, const MX& b)
 	{
 		if (par::grf::strict)
 			return fmin(a, b);
 		return 0.5 * (a + b - sabs(a-b));
+	}
+
+	MX smax(const MX& a, const MX& b)
+	{
+		if (par::grf::strict)
+			return fmax(a, b);
+		return 0.5 * (a + b + sabs(a - b));
 	}
 
 	// Smooth switch, returns approx 1 when x>>0, 0 otherwise
