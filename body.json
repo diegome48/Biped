@@ -223,16 +223,7 @@
       "ny":  2
     }
 },
-  "grf_nodes": [
-    [ "lfoot", "lheelmedial" ],
-    [ "lfoot", "lheellateral" ],
-    [ "lfoot", "ltoemedial" ],
-    [ "lfoot", "ltoelateral" ],
-    [ "rfoot", "rheelmedial" ],
-    [ "rfoot", "rheellateral" ],
-    [ "rfoot", "rtoemedial" ],
-    [ "rfoot", "rtoelateral" ]
-  ],
+  "grf_nodes": [],
   "periodic_nodes": [
     [ "trunk", "trunkpelvis" ],
     [ "rthigh", "rknee" ],
