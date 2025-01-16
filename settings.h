@@ -101,6 +101,7 @@ namespace par
 	const static Dict s_opts = {
 		{ "print_level", 5},
 		{ "print_user_options", "yes"},
+		// { "check_derivatives_for_naninf", "yes"},
 		{ "fixed_variable_treatment", par::fixed_variable_treatment },
 		{ "nlp_scaling_method", par::nlp_scaling_method },
 		{ "print_frequency_time", 0 },
