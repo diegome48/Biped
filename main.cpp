@@ -4,4 +4,6 @@
 int main()
 {
 	using namespace casadi;
+	nlp::InverseKinematics fd;
+	fd.solve();
 }
