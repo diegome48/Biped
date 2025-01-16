@@ -16,7 +16,7 @@ namespace io
 	using body::jdict;
 	using body::nodelocs;
 	using matrix_dict = std::map<std::string, std::vector<std::vector<double>>>;
-	
+
 	// Reads a json file from a filename
 	inline json read_json(const std::string& filename)
 	{
@@ -86,11 +86,7 @@ namespace io
 		sdict parsed_segs;
 		const int size = static_cast<int>(j["segments"].size());
 
-		std::set<std::string> segments_with_arrays;
-		for (auto& entry : j["grf_arrays"].items())
-			segments_with_arrays.insert(entry.key());
-
-		int s_i = 0;
+		int i = 0;
 		for (auto& entry : j["segments"].items())
 		{
 			std::string seg_name = entry.key();
@@ -101,40 +97,20 @@ namespace io
 			body::vdict node_dict = seg_data["nodes"];
 
 			std::map<std::string, body::Node> nodes;
-			// Adding manually specified nodes
 			for (auto const& key_val : node_dict)
 			{
 				std::string node_name = seg_name + "_" + key_val.first;
-				body::Node node = body::Node(node_name, s_i, size, key_val.second);
+				body::Node node = body::Node(node_name, i, size, key_val.second);
 				nodes.insert(std::make_pair(node_name, node));
 			}
-
+			
 			// Adding center of mass node to every segment
 			std::string node_name = seg_name + "_com";
-			body::Node node = body::Node(node_name, s_i, size, { 0.0, 0.0, 0.0 });
+			body::Node node = body::Node(node_name, i, size, { 0.0, 0.0, 0.0 });
 			nodes.insert(std::make_pair(node_name, node));
 			
-			// Adding nodes declared as a grf-array, if specified
-			if (segments_with_arrays.find(seg_name) != segments_with_arrays.end())
-			{
-				auto array_data = j["grf_arrays"][seg_name];
-				std::vector<double> o = array_data["o"];
-				std::vector<double> x = array_data["x"];
-				std::vector<double> y = array_data["y"];
-				int nx = array_data["nx"];
-				int ny = array_data["ny"];
-				const auto& node_positions = body::rectangular_grid(o, x, y, nx, ny);
-				for (int n = 0; n < node_positions.size(); ++n)
-				{
-					std::string node_name = seg_name + "_grfarray" + std::to_string(n);
-					body::Node node = body::Node(node_name, s_i, size, node_positions[n]);
-					nodes.insert(std::make_pair(node_name, node));
-				}
-			}
-			
-			body::Segment s = body::Segment(s_i, seg_name, mass, Jii, x0, nodes);
+			body::Segment s = body::Segment(i++, seg_name, mass, Jii, x0, nodes);
 			parsed_segs.insert(std::make_pair(seg_name, s));
-			++s_i;
 		}
 		
 		return parsed_segs;
@@ -160,7 +136,7 @@ namespace io
 	//	- joints (json): entry in the system specification file defining the
 	//		joints in the system
 	//	- segments (dict of Segments): The complete parsed segments of the system
-	inline jdict parse_joints(const json& joints, const sdict& segments)
+	inline jdict parse_joints(const json& joints, const sdict segments)
 	{
 		jdict parsed_joints;
 		int seg_count = static_cast<int>(segments.size());
@@ -201,31 +177,6 @@ namespace io
 		return nl;
 	}
 
-	// Finds the GRF nodes, both the individually specified in the "grf_nodes"
-	// section of the json and the ones produced as a grfarray
-	inline nodelocs find_grf_nodes(const json& j, const sdict& segments)
-	{
-		// Reading individual nodes
-		nodelocs nl = parse_nodelocs(j);
-		
-		// Looking for array nodes inside segments
-		for (const auto& s : segments)
-		{
-			for (const std::string& node_name : s.second.get_node_names())
-			{
-				int name_match = static_cast<int>(node_name.find("grfarray"));
-				if (name_match != std::string::npos)
-				{
-					int tag_length = static_cast<int>(node_name.length()) - name_match;
-					std::string clean_name = node_name.substr(name_match, tag_length);
-					nl.push_back({s.first, clean_name});
-				}
-			}
-		}
-
-		return nl;
-	}
-
 	// Parses joints from the complete system-specifying json file j
 	inline body::body_input read_body(const std::string& filename)
 	{
@@ -236,7 +187,7 @@ namespace io
 		return body::body_input{
 			segments,
 			parse_joints(j["joints"], segments),
-			find_grf_nodes(j["grf_nodes"], segments),
+			parse_nodelocs(j["grf_nodes"]),
 			parse_nodelocs(j["periodic_nodes"]),
 			parse_nodelocs(j["residuals"]),
 			j["split_grf"]

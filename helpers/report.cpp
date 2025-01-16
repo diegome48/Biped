@@ -291,10 +291,7 @@ namespace io
 		j["t"] = par::t;
 
 		if (include_mocap)
-		{
-			j["mocap_markers"] = par::mocap_data.markers;
-			j["mocap_grf"] = par::mocap_data.grf;
-		}
+			j["mocap"] = par::mocap_data.to_json();
 		return j;
 }
 
