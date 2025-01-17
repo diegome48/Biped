@@ -7,7 +7,8 @@ The system of rigid bodies must be specified in `body.json`. The system is speci
 At its base level, `body.json` must contain the following entries
  - `"segments"`: Segments (rigid bodies) of the system.
  - `"joints"`: Joints connecting the segments of the system.
- - `"grf_nodes"`: Nodes that are allowed to interact with the ground
+ - `"grf_nodes"`: Nodes that are meant to interact with the ground, specified individually.
+ - `"grf_arrays"`: Nodes that are meant to interact with the ground, specified in rectangular arrays. 
  - `"periodic_nodes"`: Nodes that are required to be in the same state at the beginning and end of the simulation, if this applies.
  - `"residuals"`: Nodes at which residual forces are applied. If residuals are allowed in the OC problem, a 6 degree of freedom generalized force is applied at the node.
  - `"split_grf"`: Boolean. If true, the ground reaction forces are split between left and right sides of the body; otherwise all ground reaction forces are summed into a single vector. TODO describe how they are split left from right
@@ -138,11 +139,13 @@ Note that this joint specification assumes the existance of the segments "foot" 
 ```
 
 ### Nodes
-Nodes are defined inside the segment they are attached to. To define a node, you need to create an entry in the `"nodes"` dictionary, located inside every segment entry. Each node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
+Nodes are defined inside the segment they are attached to. A node can be defined individaully by creating an entry in the `"nodes"` dictionary, located inside every segment entry. A single node entry is composed by a string `<node_name>` -- representing the name of the node -- and a 3-vector `<node_position>` -- representing the position of the node in the segment. A node representing the center of mass of the segment (at position [0, 0, 0]) is added automatically by the program.
 
 The name of the node `<node_name>` must be unique inside each segment: other segments are allowed to contain nodes with the same `<node_name>`, but two entries with the same name inside the same segment will cause an error. The `<node_name>` "com" is not allowed, since it is the name of the node representing the center of mass of the segment, added by default by the program.
 
 The position of the node with respect to the segment, `<node_position>`, represent the displacement from the node to the segment's center of mass and must be expressed in the local coordinates of the segment. There aren't any uniqueness requirements on `<node_position>`, but it is unlikely that you will need two different nodes placed on the same spot of the same segment. Note that segments represent rigid bodies in this software. Therefore, the location of a node with respect to its segment, when expressed in local coordinates (i.e., `<node_position>`) is constant at all times.
+
+Nodes meant to perceive ground reaction forces are often specified in sets forming rectangular arrays. Such nodes can be specified simultaneously as a node array in the `"node_arrays"` section of the json file. See the subsection for the definition syntax.
 
 #### Nodes specifying joints
 To specify a joint, one has to provide the center of rotation in both of the segments involved. These locations are specified as regular nodes inside the segments. However, both nodes must have the same name, and this name must be the name of the joint.
@@ -150,7 +153,7 @@ To specify a joint, one has to provide the center of rotation in both of the seg
 An example is provided at the end of the joint subsection. There, a joint called `"ankle"` is defined, constraining the segments `"foot"` and "shank". In order for the input to be correct, an `"ankle"` node must be defined in the `"nodes"` of both `"foot"` and `"ankle"`.
 
 #### Node lists outside of segments
-Lists of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. The nodes in these lists are specified by referring to nodes defined inside segments. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
+Lists of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. These nodes need to be previously defined within their respective segments; these lists are comoposed of references to those nodes. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
 ```
 <node_list>: [
     ...
@@ -170,3 +173,38 @@ which would mean that the nodes `"heel"` and `"toes"`, defined in the segment `"
 
 #### GRF nodes
 Nodes defining the GRF interaction points -- specified in the `"grf_nodes"` list -- need special nomenclature when tracking real life GRF data. Experimental GRF data typically comes from two or more force plates, allowing us to distinguish between forces applied to the right and left foot. The names of the GRF nodes must reflect this in their names: if the node belongs to the left side, the node name must begin with "l", and if it belongs to the right side it must begin with "r". Nodes not following this notation will throw an error.
+
+#### Array of GRF nodes (`"grf_arrays"`)
+A rectangular array of nodes can be specified in a single entry, instead of defining a node entry for every element of the array. Nodes specified in this manner are distributed forming a rectangular grid specified by the user. All nodes defined in this manner are attached solidly to a segment. The `"grf_arrays"` field is specified at the root of the json and its syntax is the following:
+```
+"grf_arrays": [
+    <segment_name>: {
+      "o": <o>,
+      "x": <x>,
+      "y": <y>,
+      "nx": <nx>,
+      "ny": <ny>
+    },
+    ...
+]
+```
+where `<segment_name>` is the name of the segment containing the array, `<o>` is the _origin_ of the rectangle (its inferior-left corner), `<x>` and `<y>` are 3D vectors representing the width and height axes of the rectangle, respectively. `<x>` can be seen as the vector that connects the inferior-left corner with the inferior-right corner, and `<y>` as connecting the inferior-left corner with the superior-left corner. The number of grid edges along `<x>` and `<y>` is given by `<nx>` and `<ny>` respectively. All vectors are given in local coordinates of the segment indicated by `<segment_name>`.
+
+The total number of nodes created is the product of `<nx>` and `<ny>`. The names associated with them are `"grfarray<n>"`, with `<n>` being an index unique to the specific node, n = 0, 1, ..., nx*ny-1.
+
+For a rectangular grid, `<x>` and `<y>` should be perpendicular. However, this is not checked at any point, meaning that it is posible to define a parallelogram grid with parallelogram cells.
+
+The following is an example of an array definition:
+
+```
+"grf_arrays": [
+    "rfoot": {
+      "o": [ -0.1, 0, -0.05 ],
+      "x": [ 0.2, 0, 0 ],
+      "y": [ 0, 0, 0.1 ],
+      "nx": 2,
+      "ny": 3
+    }
+]
+```
+In this definition, a single array is specified, all its nodes attached to the segment named "rfoot". The array lays in the plane perpendicular to `[0, 1, 0]` (in local coordinates of "rfoot"). Its width (aligned with the `[1, 0, 0]` vector) is of 0.2 and its height (aligned wiht the `[0, 0, 1]` vector) is of 0.1. Its origin `<o>` is offset by half the width and half the height, so the center of the rectangle lays at the center of mass of "rfoot", `[0, 0, 0]`.
