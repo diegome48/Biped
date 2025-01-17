@@ -80,6 +80,15 @@ namespace io
 		return read_vector_dict(read_json(filename));
 	}
 
+	inline std::string to_string_trail_zeros(int n, int width = 2)
+	{
+		std::ostringstream oss;
+		oss.width(width);
+		oss.fill('0');
+		oss << n;
+		return oss.str();
+	}
+
 	// Parses segments from the complete system-specifying json file j
 	inline sdict parse_segments(const json& j)
 	{
@@ -126,7 +135,8 @@ namespace io
 				const auto& node_positions = body::rectangular_grid(o, x, y, nx, ny);
 				for (int n = 0; n < node_positions.size(); ++n)
 				{
-					std::string node_name = seg_name + "_grfarray" + std::to_string(n);
+					std::string id = to_string_trail_zeros(n, 2);
+					std::string node_name = seg_name + "_grfarray" + id;
 					body::Node node = body::Node(node_name, s_i, size, node_positions[n]);
 					nodes.insert(std::make_pair(node_name, node));
 				}
