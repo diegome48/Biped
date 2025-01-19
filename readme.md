@@ -190,7 +190,7 @@ A rectangular array of nodes can be specified in a single entry, instead of defi
 ```
 where `<segment_name>` is the name of the segment containing the array, `<o>` is the _origin_ of the rectangle (its inferior-left corner), `<x>` and `<y>` are 3D vectors representing the width and height axes of the rectangle, respectively. `<x>` can be seen as the vector that connects the inferior-left corner with the inferior-right corner, and `<y>` as connecting the inferior-left corner with the superior-left corner. The number of grid edges along `<x>` and `<y>` is given by `<nx>` and `<ny>` respectively. All vectors are given in local coordinates of the segment indicated by `<segment_name>`.
 
-The total number of nodes created is the product of `<nx>` and `<ny>`. The names associated with them are `"grfarray<n>"`, with `<n>` being an index unique to the specific node, n = 0, 1, ..., nx*ny-1.
+The total number of nodes created is the product of `<nx>` and `<ny>`. The names associated with them are `"grfarray<n>-<N>"`, with `<n>` being an index unique to the specific node, n = 0, 1, ..., N-1, with N=nx*ny.
 
 For a rectangular grid, `<x>` and `<y>` should be perpendicular. However, this is not checked at any point, meaning that it is posible to define a parallelogram grid with parallelogram cells.
 
