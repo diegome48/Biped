@@ -11,6 +11,7 @@
 namespace body
 {
 	using namespace casadi;
+	double weight_from_name(const std::string& node_name);
 
 	// Class representing a point in a (rigid) segment
 	// Holds the local, constant location in the segment's ref. system,
@@ -37,7 +38,7 @@ namespace body
 			DM s) :
 			name(name),
 			seg_count(seg_count),
-			array_weight(1.0),
+			array_weight(weight_from_name(name)),
 			s(s),
 			r_i(Slice(7 * seg_i, 7 * seg_i + 3)),
 			p_i(Slice(7 * seg_i + 3, 7 * seg_i + 7)),
@@ -113,6 +114,19 @@ namespace body
 	//		the grid. Elements are ordered by lowest to highest x, and by
 	//		lowest to highest y.
 	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny);
+
+	inline double weight_from_name(const std::string& node_name)
+	{
+		// If not part of an array, return default weight
+		if (node_name.find("grfarray") == std::string::npos)
+			return 1.0;
+		
+		// Otherwise, find the number of nodes in array, N, and return 1/N
+		auto start = node_name.find('-') + 1;
+		auto length = node_name.length() - start;
+		double N = std::stod(node_name.substr(start, length));
+		return 1.0 / N;
+	}
 
 	std::ostream& operator<<(std::ostream& out, const Node& n);
 	using nodeview = std::vector<std::reference_wrapper<const Node>>;
