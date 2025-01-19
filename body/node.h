@@ -20,6 +20,7 @@ namespace body
 	{
 	public:
 		const std::string name = "";
+		const double array_weight = 1.0;
 
 		const int seg_count = -1;
 		const DM s = {};
@@ -36,6 +37,7 @@ namespace body
 			DM s) :
 			name(name),
 			seg_count(seg_count),
+			array_weight(1.0),
 			s(s),
 			r_i(Slice(7 * seg_i, 7 * seg_i + 3)),
 			p_i(Slice(7 * seg_i + 3, 7 * seg_i + 7)),
