@@ -90,7 +90,7 @@ namespace body
 		MX fy = grf_v_nmsm(x);
 		MX fh = grf_h(x, fy);
 		// Force and torque at the center of mass
-		MX f = vertcat(fh(0), fy, fh(1));
+		MX f = this->array_weight * vertcat(fh(0), fy, fh(1));
 		MX n = cross(this->s, f);
 		
 		return vertcat(f, n);
