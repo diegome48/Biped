@@ -19,6 +19,15 @@ namespace io
 	using namespace casadi;
 	using json = nlohmann::json;
 
+	// Copies casadi DM matrix into a vector of double-vectors
+	inline std::vector<std::vector<double>> to_vec(const DM& dm)
+	{
+		std::vector<std::vector<double>> vec;
+		for (int col = 0; col < dm.size2(); ++col)
+			vec.push_back(dm(Slice(), col).get_elements());
+		return vec;
+	}
+
 	// Struct to hold a vector time series, including vector origin
 	struct FixedVectorTS
 	{
@@ -28,8 +37,8 @@ namespace io
 		json to_json() const
 		{
 			json j;
-			j["axis"] = this->axis.get_elements();
-			j["origin"] = this->origin.get_elements();
+			j["axis"] = to_vec(this->axis);
+			j["origin"] = to_vec(this->origin);
 			return j;
 		}
 	};

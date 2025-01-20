@@ -19,9 +19,8 @@ namespace io
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
-				
-				axis(Slice(t), Slice()) = n.grf(xt)(Slice(0, 3));
-				origin(Slice(t), Slice()) = n.r(xt);
+				axis(Slice(), t) = n.grf(xt)(Slice(0, 3));
+				origin(Slice(), t) = n.r(xt);
 			}
 			forces[n.name] = FixedVectorTS{ axis, origin };
 		}
