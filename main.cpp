@@ -6,7 +6,14 @@ int main()
 	using namespace casadi;
 	nlp::InverseKinematics fd;
 	fd.solve();
-	auto guess = fd.extract_vars();
-	nlp::InverseDynamics id{ guess.at("X") };
+	DM X = fd.value("X");
+	nlp::make_velocity_consistent(X);
+	
+	nlp::InverseDynamics id{ X };
 	id.solve();
+	DMDict guess = id.extract_vars();
+
+	nlp::MocapDataTracker tracker{};
+	tracker.set_initial_guess(guess);
+	tracker.solve();
 }
