@@ -8,9 +8,9 @@ namespace io
 		return str.rfind(c) == 0;
 	}
 
-	v_series_dict extract_grf(const DM& X)
+	vec_ts_dict extract_grf(const DM& X)
 	{
-		v_series_dict forces;
+		vec_ts_dict forces;
 		for (const body::Node& n : par::system.grf_nodes)
 		{
 			DM axis = DM(3, par::N);
@@ -28,7 +28,7 @@ namespace io
 		return forces;
 	}
 
-	void add_summed_grf(v_series_dict& grf, const DM& X)
+	void add_summed_grf(vec_ts_dict& grf, const DM& X)
 	{
 		const static DM z_vec = { 0.0, 0.0, 0.0 };
 		FixedVectorTS grf_c {DM(3, par::N), DM(3, par::N)};
@@ -63,57 +63,56 @@ namespace io
 		grf["l"] = grf_l;
 	}
 
-	v_series_dict extract_grm(const DM& X)
+	vec_ts_dict extract_grm(const DM& X)
 	{
-		v_series_dict moments;
+		vec_ts_dict moments;
 		for (const auto& n : par::system.grf_nodes)
 		{
-			moments[n.get().name] = {};
+			FixedVectorTS grm{ DM(3, par::N), DM(3, par::N)};
 			for (int t = 0; t < par::N; ++t)
 			{
 				// Computing every node's grm contribution at time t
 				DM xt = X(Slice(), t);
-				DM axis = n.get().grf(xt)(Slice(3, 6));
-				DM origin { 0.0, 0.0, 0.0 };
+				grm.axis(Slice(), t) = n.get().grf(xt)(Slice(3, 6));
 				if (startswith(n.get().name, 'r'))
-					origin = par::system.rfoot(xt);
+					grm.origin(Slice(), t) = par::system.rfoot(xt);
 				if (startswith(n.get().name, 'l'))
-					origin = par::system.lfoot(xt);
-
-				moments[n.get().name].push_back(Vector{ axis, origin });
+					grm.origin(Slice(), t) = par::system.lfoot(xt);
 			}
+			moments[n.get().name] = grm;
 		}
 		return moments;
 	}
 
-	void add_summed_grm(v_series_dict& grm, const DM& X)
+	void add_summed_grm(vec_ts_dict& grm, const DM& X)
 	{
 		if (!par::system.split_grf) return;
 
 		const static DM z_vec = { 0.0, 0.0, 0.0 };
-		std::vector<Vector> grm_r;
-		std::vector<Vector> grm_l;
+		FixedVectorTS grm_r { DM(3, par::N), DM(3, par::N) };
+		FixedVectorTS grm_l { DM(3, par::N), DM(3, par::N) };
 
 		for (int t = 0; t < par::N; ++t)
 		{
 			DM xt = X(Slice(), t);
-			grm_r.push_back(Vector{ z_vec, par::system.rfoot(xt) });
-			grm_l.push_back(Vector{ z_vec, par::system.lfoot(xt) });
-			for (const auto& entry : grm)
-			{
-				if (startswith(entry.first, 'r'))
-					grm_r.at(t).axis += entry.second.at(t).axis;
-				if (startswith(entry.first, 'l'))
-					grm_l.at(t).axis += entry.second.at(t).axis;
-			}
+			grm_r.origin(Slice(), t) = par::system.rfoot(xt);
+			grm_l.origin(Slice(), t) = par::system.lfoot(xt);
+		}
+
+		for (const auto& entry : grm)
+		{
+			if (startswith(entry.first, 'r'))
+				grm_r.axis += entry.second.axis;
+			if (startswith(entry.first, 'l'))
+				grm_l.axis += entry.second.axis;
 		}
 		grm["r"] = grm_r;
 		grm["l"] = grm_l;
 	}
 
-	v_series_dict extract_controls(const DMDict& vars)
+	vec_ts_dict extract_controls(const DMDict& vars)
 	{
-		v_series_dict moments;
+		vec_ts_dict moments;
 		int u_i = 0;
 		for (const auto& j : par::system.get_joints())
 		{
@@ -135,9 +134,9 @@ namespace io
 		return moments;
 	}
 
-	v_series_dict extract_residual_forces(const DMDict& vars)
+	vec_ts_dict extract_residual_forces(const DMDict& vars)
 	{
-		v_series_dict forces;
+		vec_ts_dict forces;
 		int node_i = 0;
 		for (const auto& n : par::system.residual_nodes)
 		{
@@ -154,9 +153,9 @@ namespace io
 		return forces;
 	}
 
-	v_series_dict extract_residual_moments(const DMDict& vars)
+	vec_ts_dict extract_residual_moments(const DMDict& vars)
 	{
-		v_series_dict moments;
+		vec_ts_dict moments;
 		int node_i = 0;
 		for (const auto& n : par::system.residual_nodes)
 		{
@@ -175,9 +174,9 @@ namespace io
 		return moments;
 	}
 
-	v_series_dict extract_positions(const DM& X)
+	vec_ts_dict extract_positions(const DM& X)
 	{
-		v_series_dict positions;
+		vec_ts_dict positions;
 		for (const auto& s : par::system.get_all_segments())
 		{
 			for (const auto& node_name : s.second.get_node_names())
@@ -201,9 +200,9 @@ namespace io
 		return positions;
 	}
 
-	v_series_dict extract_velocities(const DM& X)
+	vec_ts_dict extract_velocities(const DM& X)
 	{
-		v_series_dict velocities;
+		vec_ts_dict velocities;
 		for (const auto& s : par::system.get_all_segments())
 		{
 			for (const auto& node_name : s.second.get_node_names())

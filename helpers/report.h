@@ -42,10 +42,10 @@ namespace io
 	}
 
 	// Dictionary containing multiple series of Vector objects
-	using v_series_dict = std::map<std::string, FixedVectorTS>;
+	using vec_ts_dict = std::map<std::string, FixedVectorTS>;
 
 	// Dictionary containing multiple Vector-series dictionaries
-	using compendium = std::map<std::string, v_series_dict>;
+	using compendium = std::map<std::string, vec_ts_dict>;
 
 	// Class to process variables into meaningful variables and save them
 	class Report
