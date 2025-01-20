@@ -117,6 +117,7 @@ namespace io
 		for (const auto& j : par::system.get_joints())
 		{
 			Slice u_range = Slice(u_i, u_i + j.second.dof);
+			FixedVectorTS control{ DM(3, par::N-1), DM(3, par::N-1) };
 			for (int t = 0; t < par::N - 1; ++t)
 			{
 				const body::Node& n = j.second.nodes.first;
@@ -125,10 +126,12 @@ namespace io
 					{"u", vars.at("U")(u_range, t)}
 				};
 				DMDict out = j.second.control(in);
-				Vector v{out.at("m"), n.r(in.at("x"))};
-				moments[j.first].push_back(v);
+				
+				control.axis(Slice(), t) = out.at("m");
+				control.origin(Slice(), t) = n.r(in.at("x"));
 			}
 			u_i += j.second.dof;
+			moments[j.first] = control;
 		}
 		
 		return moments;
