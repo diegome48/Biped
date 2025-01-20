@@ -19,21 +19,6 @@ namespace io
 	using namespace casadi;
 	using json = nlohmann::json;
 
-	// Struct to hold vectors with a fixed origin
-	struct Vector
-	{
-		DM axis;
-		DM origin = {0.0, 0.0, 0.0};
-
-		json to_json() const
-		{
-			json j;
-			j["axis"] = this->axis.get_elements();
-			j["origin"] = this->origin.get_elements();
-			return j;
-		}
-	};
-
 	// Struct to hold a vector time series, including vector origin
 	struct FixedVectorTS
 	{
@@ -49,10 +34,15 @@ namespace io
 		}
 	};
 	
-	std::ostream& operator<<(std::ostream& out, const Vector& v);
+	inline std::ostream& operator<<(std::ostream& out, const FixedVectorTS& v)
+	{
+		out << "FixedVectorTS{ axis: " << v.axis << ", origin: " << v.origin;
+		out << " }" << std::endl;
+		return out;
+	}
 
 	// Dictionary containing multiple series of Vector objects
-	using v_series_dict = std::map<std::string, std::vector<Vector>>;
+	using v_series_dict = std::map<std::string, FixedVectorTS>;
 
 	// Dictionary containing multiple Vector-series dictionaries
 	using compendium = std::map<std::string, v_series_dict>;
