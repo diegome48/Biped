@@ -131,10 +131,12 @@ namespace nlp
 
 	void Problem::save_vars()
 	{
+		std::cout << "Saving variables...\n";
 		DMDict solution = this->extract_vars();
 		for (std::string& var : this->var_names())
 			solution[var].to_file(par::dirs.at(var));
 		this->report.load_data(solution).dump(par::dirs.at("report"));
+		std::cout << "Variables saved.\n" << std::endl;
 	}
 
 	void Problem::set_initial_guess(const DMDict& guess)
