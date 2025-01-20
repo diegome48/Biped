@@ -33,6 +33,21 @@ namespace io
 			return j;
 		}
 	};
+
+	// Struct to hold a vector time series, including vector origin
+	struct FixedVectorTS
+	{
+		DM axis;
+		DM origin = { };
+
+		json to_json() const
+		{
+			json j;
+			j["axis"] = this->axis.get_elements();
+			j["origin"] = this->origin.get_elements();
+			return j;
+		}
+	};
 	
 	std::ostream& operator<<(std::ostream& out, const Vector& v);
 
