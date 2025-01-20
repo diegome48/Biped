@@ -286,10 +286,7 @@ namespace io
 			j[tag] = {};
 			for (const auto& node_data : tag_data.second)
 			{
-				std::string node = node_data.first;
-				j[tag][node] = {};
-				for (const Vector& v : node_data.second)
-					j[tag][node].push_back(v.to_json());
+				j[tag][node_data.first] = node_data.second.to_json();
 			}
 		}
 		j["parameters"] = this->get_params();
