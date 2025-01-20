@@ -13,16 +13,17 @@ namespace io
 		v_series_dict forces;
 		for (const body::Node& n : par::system.grf_nodes)
 		{
-			forces[n.name] = {};
+			DM axis = DM(3, par::N);
+			DM origin = DM(3, par::N);
 			for (int t = 0; t < par::N; ++t)
 			{
 				// Computing every node's grf contribution at time t
 				DM xt = X(Slice(), t);
 				
-				DM axis = n.grf(xt)(Slice(0, 3));
-				DM origin = n.r(xt);
-				forces[n.name].push_back(Vector{ axis, origin });
+				axis(Slice(t), Slice()) = n.grf(xt)(Slice(0, 3));
+				origin(Slice(t), Slice()) = n.r(xt);
 			}
+			forces[n.name] = FixedVectorTS{ axis, origin };
 		}
 		return forces;
 	}
@@ -30,33 +31,34 @@ namespace io
 	void add_summed_grf(v_series_dict& grf, const DM& X)
 	{
 		const static DM z_vec = { 0.0, 0.0, 0.0 };
-		std::vector<Vector> grf_c;
-		std::vector<Vector> grf_r;
-		std::vector<Vector> grf_l;
+		FixedVectorTS grf_c {DM(3, par::N), DM(3, par::N)};
+		FixedVectorTS grf_r {DM(3, par::N), DM(3, par::N)};
+		FixedVectorTS grf_l {DM(3, par::N), DM(3, par::N)};
 
 		for (int t = 0; t < par::N; ++t)
 		{
 			DM xt = X(Slice(), t);
-			grf_c.push_back(Vector{ z_vec, par::system.com(xt) });
+			grf_c.origin(Slice(), t) = par::system.com(xt);
 			if (par::system.split_grf)
 			{
-				grf_r.push_back(Vector{ z_vec, par::system.rfoot(xt) });
-				grf_l.push_back(Vector{ z_vec, par::system.lfoot(xt) });
+				grf_r.origin(Slice(), t) = par::system.rfoot(xt);
+				grf_l.origin(Slice(), t) = par::system.lfoot(xt);
 			}
-			for (const auto& entry : grf)
+		}
+		for (const auto& entry : grf)
+		{
+			grf_c.axis += entry.second.axis;
+			if (par::system.split_grf)
 			{
-				grf_c.at(t).axis += entry.second.at(t).axis;
-				if (par::system.split_grf)
-				{
-					if (startswith(entry.first, 'r'))
-						grf_r.at(t).axis += entry.second.at(t).axis;
-					if (startswith(entry.first, 'l'))
-						grf_l.at(t).axis += entry.second.at(t).axis;
-				}
+				if (startswith(entry.first, 'r'))
+					grf_r.axis += entry.second.axis;
+				if (startswith(entry.first, 'l'))
+					grf_l.axis += entry.second.axis;
 			}
 		}
 		grf["c"] = grf_c;
-		if (!par::system.split_grf) return;
+		if (!par::system.split_grf) 
+			return;
 		grf["r"] = grf_r;
 		grf["l"] = grf_l;
 	}
