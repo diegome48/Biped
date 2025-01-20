@@ -139,42 +139,42 @@ namespace io
 
 	vec_ts_dict extract_residual_forces(const DMDict& vars)
 	{
-		vec_ts_dict forces;
-		int node_i = 0;
-		for (const auto& n : par::system.residual_nodes)
+		vec_ts_dict residuals;
+		for (int i = 0; i < par::system.residual_nodes.size(); ++i)
 		{
-			forces[n.get().name] = {};
-			Slice res_i = Slice(6 * node_i, 6 * node_i + 3);
+			const body::Node& n = par::system.residual_nodes.at(i);
+			FixedVectorTS force { DM(3, par::N-1), DM(3, par::N-1)};
+			Slice res_i = Slice(6 * i, 6 * i + 3);
 			for (int t = 0; t < par::N-1; ++t)
 			{
-				DM axis = vars.at("R")(res_i, t);
-				DM origin = n.get().r(vars.at("X")(Slice(), t));
-				forces[n.get().name].push_back(Vector{ axis, origin });
+				force.origin(Slice(), t) = n.r(vars.at("X")(Slice(), t));
 			}
-			++node_i;
+			force.axis = vars.at("R")(res_i, Slice());
+
+			residuals[n.name] = force;
+			++i;
 		}
-		return forces;
+		return residuals;
 	}
 
 	vec_ts_dict extract_residual_moments(const DMDict& vars)
 	{
-		vec_ts_dict moments;
-		int node_i = 0;
-		for (const auto& n : par::system.residual_nodes)
+		vec_ts_dict residuals;
+		for (int i = 0; i < par::system.residual_nodes.size(); ++i)
 		{
-			moments[n.get().name] = {};
-			Slice res_i = Slice(6 * node_i + 3, 6 * node_i + 6);
+			FixedVectorTS moment{DM(3, par::N-1), DM(3, par::N-1)};
+			Slice res_i = Slice(6 * i + 3, 6 * i + 6);
+			const body::Node& n = par::system.residual_nodes.at(i);
 			for (int t = 0; t < par::N - 1; ++t)
 			{
 				DM xt = vars.at("X")(Slice(), t);
 				DM axis_local = vars.at("R")(res_i, t);
-				DM axis = mtimes(n.get().A(xt), axis_local);
-				DM origin = n.get().r(xt);
-				moments[n.get().name].push_back(Vector{ axis, origin });
+				moment.axis(Slice(), t) = mtimes(n.A(xt), axis_local);
+				moment.origin = n.r(xt);
 			}
-			++node_i;
+			residuals[n.name] = moment;
 		}
-		return moments;
+		return residuals;
 	}
 
 	vec_ts_dict extract_positions(const DM& X)
