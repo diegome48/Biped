@@ -185,21 +185,21 @@ namespace io
 			for (const auto& node_name : s.second.get_node_names())
 			{
 				const auto& n = s.second.get_node(node_name);
-				positions[node_name] = {};
+				FixedVectorTS node_pos{ DM (3, par::N) };
 				for (int t = 0; t < par::N; ++t)
 				{
-					DM r = n.r(X(Slice(), t));
-					positions[node_name].push_back(Vector{ r });
+					node_pos.axis(Slice(), t) = n.r(X(Slice(), t));
 				}
+				positions[node_name] = node_pos;
 			}
 		}
 
-		positions["com"] = {};
+		FixedVectorTS com{DM(3, par::N)};
 		for (int t = 0; t < par::N; ++t)
 		{
-			DM r_com = par::system.com(X(Slice(), t));
-			positions["com"].push_back(Vector{r_com});
+			com.axis(Slice(), t) = par::system.com(X(Slice(), t));
 		}
+		positions["com"] = com;
 		return positions;
 	}
 
