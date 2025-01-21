@@ -165,23 +165,14 @@ namespace io
 			for (const auto& node_name : s.second.get_node_names())
 			{
 				const auto& n = s.second.get_node(node_name);
-				FixedVectorTS node_vel {DM(3, par::N), DM(3, par::N)};
-				for (int t = 0; t < par::N; ++t)
-				{
-					node_vel.origin(Slice(), t) = n.r(X(Slice(), t));
-					node_vel.axis(Slice(), t) = n.rdot(X(Slice(), t));
-				}
-				velocities[node_name] = node_vel;
+				velocities[node_name] = { n.rdot(X), n.r(X) };
 			}
 		}
 		
-		FixedVectorTS com_vel{ DM(3, par::N), DM(3, par::N) };
-		for (int t = 0; t < par::N; ++t)
-		{
-			com_vel.axis(Slice(), t) = par::system.com_v(X(Slice(), t));
-			com_vel.origin(Slice(), t) = par::system.com(X(Slice(), t));
-		}
-		velocities["com"] = com_vel;
+		velocities["com"] = {
+			par::system.com_v(X),
+			par::system.com(X)
+		};
 		
 		return velocities;
 	}
