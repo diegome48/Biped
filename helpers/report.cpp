@@ -8,20 +8,6 @@ namespace io
 		return str.rfind(c) == 0;
 	}
 
-	vec_ts_dict extract_grf(const DM& X)
-	{
-		vec_ts_dict forces;
-		for (const body::Node& n : par::system.grf_nodes)
-		{
-			DM origin = n.r(X);
-			DM axis = n.grf(X)(Slice(0, 3), Slice());
-			forces[n.name] = FixedVectorTS{ axis, origin };
-		}
-
-		add_summed_grf(forces, X);
-		return forces;
-	}
-
 	void add_summed_grf(vec_ts_dict& grf, const DM& X)
 	{
 		FixedVectorTS grf_c {DM(3, par::N), par::system.com(X)};
@@ -49,25 +35,18 @@ namespace io
 		grf["l"] = grf_l;
 	}
 
-	vec_ts_dict extract_grm(const DM& X)
+	vec_ts_dict extract_grf(const DM& X)
 	{
-		vec_ts_dict moments;
-		for (const auto& n : par::system.grf_nodes)
+		vec_ts_dict forces;
+		for (const body::Node& n : par::system.grf_nodes)
 		{
-			// Computing every node's grm contribution at time t
-			DM axis = n.get().grf(X)(Slice(3, 6), Slice());
-			bool right = startswith(n.get().name, 'r');
-			bool left = startswith(n.get().name, 'l');
-			if (!left && !right)
-				continue;
-			DM origin = right ?
-				par::system.rfoot(X):
-				par::system.lfoot(X);
-			moments[n.get().name] = FixedVectorTS{axis, origin};
+			DM origin = n.r(X);
+			DM axis = n.grf(X)(Slice(0, 3), Slice());
+			forces[n.name] = FixedVectorTS{ axis, origin };
 		}
 
-		add_summed_grm(moments, X);
-		return moments;
+		add_summed_grf(forces, X);
+		return forces;
 	}
 
 	void add_summed_grm(vec_ts_dict& grm, const DM& X)
@@ -86,6 +65,27 @@ namespace io
 		}
 		grm["r"] = grm_r;
 		grm["l"] = grm_l;
+	}
+
+	vec_ts_dict extract_grm(const DM& X)
+	{
+		vec_ts_dict moments;
+		for (const auto& n : par::system.grf_nodes)
+		{
+			// Computing every node's grm contribution at time t
+			DM axis = n.get().grf(X)(Slice(3, 6), Slice());
+			bool right = startswith(n.get().name, 'r');
+			bool left = startswith(n.get().name, 'l');
+			if (!left && !right)
+				continue;
+			DM origin = right ?
+				par::system.rfoot(X) :
+				par::system.lfoot(X);
+			moments[n.get().name] = FixedVectorTS{ axis, origin };
+		}
+
+		add_summed_grm(moments, X);
+		return moments;
 	}
 
 	vec_ts_dict extract_controls(const DMDict& vars)
