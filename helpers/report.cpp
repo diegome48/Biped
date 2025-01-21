@@ -112,13 +112,11 @@ namespace io
 			const body::Node& n = par::system.residual_nodes.at(i);
 			FixedVectorTS force { DM(3, par::N-1), DM(3, par::N-1)};
 			Slice res_i = Slice(6 * i, 6 * i + 3);
-			for (int t = 0; t < par::N-1; ++t)
-			{
-				force.origin(Slice(), t) = n.r(vars.at("X")(Slice(), t));
-			}
-			force.axis = vars.at("R")(res_i, Slice());
 
-			residuals[n.name] = force;
+			DM axis = vars.at("R")(res_i, Slice());
+			DM origin = n.r(vars.at("X"));
+
+			residuals[n.name] = FixedVectorTS{axis, origin};
 			++i;
 		}
 		return residuals;
