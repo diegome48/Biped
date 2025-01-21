@@ -88,24 +88,17 @@ namespace io
 	{
 		vec_ts_dict moments;
 		int u_i = 0;
+		const DM& X = vars.at("X");
+		const DM& U = vars.at("U");
 		for (const auto& j : par::system.get_joints())
 		{
 			Slice u_range = Slice(u_i, u_i + j.second.dof);
-			FixedVectorTS control{ DM(3, par::N-1), DM(3, par::N-1) };
-			for (int t = 0; t < par::N - 1; ++t)
-			{
-				const body::Node& n = j.second.nodes.first;
-				DMDict in = {
-					{"x", vars.at("X")(Slice(), t)},
-					{"u", vars.at("U")(u_range, t)}
-				};
-				DMDict out = j.second.control(in);
-				
-				control.axis(Slice(), t) = out.at("m");
-				control.origin(Slice(), t) = n.r(in.at("x"));
-			}
+			const body::Node& n = j.second.nodes.first;
+			
+			DM axis = j.second.control_ts(X, U)(Slice(3, 6), Slice());
+			moments[j.first] = FixedVectorTS{axis, n.r(X)};
+		
 			u_i += j.second.dof;
-			moments[j.first] = control;
 		}
 		
 		return moments;
