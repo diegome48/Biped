@@ -13,15 +13,8 @@ namespace io
 		vec_ts_dict forces;
 		for (const body::Node& n : par::system.grf_nodes)
 		{
-			DM axis = DM(3, par::N);
-			DM origin = DM(3, par::N);
-			for (int t = 0; t < par::N; ++t)
-			{
-				// Computing every node's grf contribution at time t
-				DM xt = X(Slice(), t);
-				axis(Slice(), t) = n.grf(xt)(Slice(0, 3));
-				origin(Slice(), t) = n.r(xt);
-			}
+			DM origin = n.r(X);
+			DM axis = n.grf(X)(Slice(0, 3), Slice());
 			forces[n.name] = FixedVectorTS{ axis, origin };
 		}
 		return forces;
