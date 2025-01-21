@@ -245,7 +245,7 @@ namespace io
 			j["mocap_grf"] = par::mocap_data.grf;
 		}
 		return j;
-}
+	}
 
 	void Report::dump(const std::string& file_destination)
 	{
