@@ -55,33 +55,25 @@ namespace body
 		Slice v_i_v() const;
 
 		// Computes translational coordinates in global ref.
-		MX r(const MX& x) const
-		{
-			MX r_cm = x(this->r_i);
-			return r_cm + mtimes(this->A(x), this->s);
-		}
+		MX r(const MX& x) const;
 		DM r(const DM& x) const { return evalf(this->r(MX(x))); }
 
 		// Extracts quaternions
-		MX p(const MX& x) const { return x(this->p_i); }
+		MX p(const MX& x) const;
 
 		// Computes translational velocity of the node (not the com)
-		MX rdot(const MX& x) const
-		{
-			MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
-			return x(this->rdot_i) + v_rot;
-		}
+		MX rdot(const MX& x) const;
 		DM rdot(const DM& x) const { return evalf(this->rdot(MX(x))); }
 
 		// Extracts rotational velocities (of the center of mass)
-		MX w_com(const MX& x) const { return x(this->w_i); }
+		MX w_com(const MX& x) const;
 
 		// Computes rotational matrix
 		MX A(const MX& x) const;
 		DM A(const DM& x) const { return evalf(this->A(MX(x))); }
 
 		// Computes rotational matrix relative to other Node's reference
-		MX Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
+		MX Aji(const MX& x, const Node& n) const;
 
 		// Computes (smooth) numerical model of grf
 		MX grf(const MX& x) const;

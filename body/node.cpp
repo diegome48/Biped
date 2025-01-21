@@ -75,7 +75,25 @@ namespace body
 		);
 	}
 
-	MX Node::A(const MX& x) const 
+	// Computes translational coordinates in global ref.
+
+	inline MX Node::r(const MX& x) const
+	{
+		MX r_cm = x(this->r_i);
+		return r_cm + mtimes(this->A(x), this->s);
+	}
+
+	inline MX Node::p(const MX& x) const { return x(this->p_i); }
+
+	inline MX Node::rdot(const MX& x) const
+	{
+		MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
+		return x(this->rdot_i) + v_rot;
+	}
+
+	inline MX Node::w_com(const MX& x) const { return x(this->w_i); }
+
+	MX Node::A(const MX& x) const
 	{
 		MX p = this->p(x);
 		if (par::force_unit_quaternion)
@@ -83,6 +101,8 @@ namespace body
 		return alg::rotation_matrix(this->p(x)); 
 	}
 	
+	inline MX Node::Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
+
 	MX Node::grf(const MX& x) const
 	{
 		// TODO choice of GRF model currently hardcoded, should
