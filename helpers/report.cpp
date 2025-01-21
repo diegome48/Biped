@@ -127,15 +127,14 @@ namespace io
 		vec_ts_dict residuals;
 		for (int i = 0; i < par::system.residual_nodes.size(); ++i)
 		{
-			FixedVectorTS moment{DM(3, par::N-1), DM(3, par::N-1)};
-			Slice res_i = Slice(6 * i + 3, 6 * i + 6);
 			const body::Node& n = par::system.residual_nodes.at(i);
+			FixedVectorTS moment{DM(3, par::N-1), n.r(vars.at("X"))};
+			Slice res_i = Slice(6 * i + 3, 6 * i + 6);
 			for (int t = 0; t < par::N - 1; ++t)
 			{
 				DM xt = vars.at("X")(Slice(), t);
 				DM axis_local = vars.at("R")(res_i, t);
 				moment.axis(Slice(), t) = mtimes(n.A(xt), axis_local);
-				moment.origin = n.r(xt);
 			}
 			residuals[n.name] = moment;
 		}
