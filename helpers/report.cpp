@@ -70,16 +70,8 @@ namespace io
 	{
 		if (!par::system.split_grf) return;
 
-		const static DM z_vec = { 0.0, 0.0, 0.0 };
-		FixedVectorTS grm_r { DM(3, par::N), DM(3, par::N) };
-		FixedVectorTS grm_l { DM(3, par::N), DM(3, par::N) };
-
-		for (int t = 0; t < par::N; ++t)
-		{
-			DM xt = X(Slice(), t);
-			grm_r.origin(Slice(), t) = par::system.rfoot(xt);
-			grm_l.origin(Slice(), t) = par::system.lfoot(xt);
-		}
+		FixedVectorTS grm_r { DM(3, par::N), par::system.rfoot(X)};
+		FixedVectorTS grm_l { DM(3, par::N), par::system.lfoot(X)};
 
 		for (const auto& entry : grm)
 		{
