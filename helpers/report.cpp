@@ -52,18 +52,13 @@ namespace io
 		vec_ts_dict moments;
 		for (const auto& n : par::system.grf_nodes)
 		{
-			FixedVectorTS grm{ DM(3, par::N), DM(3, par::N)};
-			for (int t = 0; t < par::N; ++t)
-			{
-				// Computing every node's grm contribution at time t
-				DM xt = X(Slice(), t);
-				grm.axis(Slice(), t) = n.get().grf(xt)(Slice(3, 6));
-				if (startswith(n.get().name, 'r'))
-					grm.origin(Slice(), t) = par::system.rfoot(xt);
-				if (startswith(n.get().name, 'l'))
-					grm.origin(Slice(), t) = par::system.lfoot(xt);
-			}
-			moments[n.get().name] = grm;
+			// Computing every node's grm contribution at time t
+			DM axis = n.get().grf(X)(Slice(3, 6), Slice());
+			if (startswith(n.get().name, 'r'))
+				DM origin = par::system.rfoot(X);
+			if (startswith(n.get().name, 'l'))
+				DM origin = par::system.lfoot(X);
+			moments[n.get().name] = FixedVectorTS{axis, origin};
 		}
 		return moments;
 	}
