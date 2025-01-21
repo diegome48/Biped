@@ -252,7 +252,7 @@ namespace body
 	{
 	}
 
-	MX Joint::control_ts(const MX& X, const MX& U)
+	MX Joint::control_ts(const MX& X, const MX& U) const
 	{
 		MX g = MX(6, U.size2());
 		for (int col = 0; col < U.size2(); ++col)
