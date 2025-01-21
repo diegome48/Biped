@@ -251,4 +251,17 @@ namespace body
 		control(build_control(*this))
 	{
 	}
+
+	MX Joint::control_ts(const MX& X, const MX& U)
+	{
+		MX g = MX(6, U.size2());
+		for (int col = 0; col < U.size2(); ++col)
+		{
+			MXDict in = { {"x", X(Slice(), col)}, {"u", U(Slice(), col)} };
+			MXDict out = this->control(in);
+			g(Slice(), col) = out.at("g_u");
+		}
+		
+		return g;
+	}
 }

@@ -86,6 +86,11 @@ namespace body
 		//		"m": vector with the resulting moment in global coordinates
 		//		"g_u": resulting applied generalized forces
 		const Function control;
+
+		// Calls control for each column in U and each column in X except the last
+		// one, returns the corresponding control vectors as columns of a matrix
+		MX control_ts(const MX& X, const MX& U);
+		DM control_ts(const DM& X, const DM& U) { return evalf(control_ts(MX(X), MX(U))); };
 	};
 
 	std::ostream& operator<<(std::ostream& out, const Joint& j);
