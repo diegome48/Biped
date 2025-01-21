@@ -149,21 +149,11 @@ namespace io
 			for (const auto& node_name : s.second.get_node_names())
 			{
 				const auto& n = s.second.get_node(node_name);
-				FixedVectorTS node_pos{ DM (3, par::N) };
-				for (int t = 0; t < par::N; ++t)
-				{
-					node_pos.axis(Slice(), t) = n.r(X(Slice(), t));
-				}
-				positions[node_name] = node_pos;
+				positions[node_name] = { n.r(X) };
 			}
 		}
 
-		FixedVectorTS com{DM(3, par::N)};
-		for (int t = 0; t < par::N; ++t)
-		{
-			com.axis(Slice(), t) = par::system.com(X(Slice(), t));
-		}
-		positions["com"] = com;
+		positions["com"] = { par::system.com(X) };
 		return positions;
 	}
 
