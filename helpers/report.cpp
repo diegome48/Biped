@@ -54,10 +54,13 @@ namespace io
 		{
 			// Computing every node's grm contribution at time t
 			DM axis = n.get().grf(X)(Slice(3, 6), Slice());
-			if (startswith(n.get().name, 'r'))
-				DM origin = par::system.rfoot(X);
-			if (startswith(n.get().name, 'l'))
-				DM origin = par::system.lfoot(X);
+			bool right = startswith(n.get().name, 'r');
+			bool left = startswith(n.get().name, 'l');
+			if (!left && !right)
+				continue;
+			DM origin = right ?
+				par::system.rfoot(X):
+				par::system.lfoot(X);
 			moments[n.get().name] = FixedVectorTS{axis, origin};
 		}
 		return moments;
