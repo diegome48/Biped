@@ -115,12 +115,12 @@ namespace body
 		DM grf_side(const DM& x, bool left) const { return evalf(this->grf_side(MX(x), left)); }
 
 		// Computes the center of mass of the body
-		MX com(const MX& x) const;
-		DM com(const DM& x) const { return evalf(this->com(MX(x))); }
+		MX com(const MX& X) const;
+		DM com(const DM& X) const { return evalf(this->com(MX(X))); }
 
 		// Computes the velocity of the center of mass of the body
-		MX com_v(const MX& x) const;
-		DM com_v(const DM& x) const { return evalf(this->com_v(MX(x))); }
+		MX com_v(const MX& X) const;
+		DM com_v(const DM& X) const { return evalf(this->com_v(MX(X))); }
 		
 		// Returns the center of mass of the right/left foot
 		MX rfoot(const MX& X) const;

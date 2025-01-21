@@ -306,33 +306,33 @@ namespace body
 		return y_min;
 	}
 
-	MX Body::com(const MX& x) const
+	MX Body::com(const MX& X) const
 	{
 		double M{ 0 };
-		MX r_com = MX(3, 1);
+		MX r_com = MX(3, X.size2());
 
 		for (const auto& s : this->segments)
 		{
 			double m = s.second.mass;
 			std::string n_name = s.second.get_name() + "_com";
 			M += m;
-			r_com += m * s.second.get_com().r(x);
+			r_com += m * s.second.get_com().r(X);
 		}
 
 		return r_com / M;
 	}
 
-	MX Body::com_v(const MX& x) const
+	MX Body::com_v(const MX& X) const
 	{
 		double M{ 0 };
-		MX rdot_com = MX(3, 1);
+		MX rdot_com = MX(3, X.size2());
 
 		for (const auto& s : this->segments)
 		{
 			double m = s.second.mass;
 			std::string n_name = s.second.get_name() + "_com";
 			M += m;
-			rdot_com += m * evalf(s.second.get_node(n_name).rdot(x));
+			rdot_com += m * evalf(s.second.get_node(n_name).rdot(X));
 		}
 
 		return rdot_com / M;
