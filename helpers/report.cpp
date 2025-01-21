@@ -22,35 +22,27 @@ namespace io
 
 	void add_summed_grf(vec_ts_dict& grf, const DM& X)
 	{
-		const static DM z_vec = { 0.0, 0.0, 0.0 };
-		FixedVectorTS grf_c {DM(3, par::N), DM(3, par::N)};
-		FixedVectorTS grf_r {DM(3, par::N), DM(3, par::N)};
-		FixedVectorTS grf_l {DM(3, par::N), DM(3, par::N)};
-
-		for (int t = 0; t < par::N; ++t)
+		FixedVectorTS grf_c {DM(3, par::N), par::system.com(X)};
+		for (const auto& entry : grf)
+			grf_c.axis += entry.second.axis;
+		if (!par::system.split_grf)
 		{
-			DM xt = X(Slice(), t);
-			grf_c.origin(Slice(), t) = par::system.com(xt);
-			if (par::system.split_grf)
-			{
-				grf_r.origin(Slice(), t) = par::system.rfoot(xt);
-				grf_l.origin(Slice(), t) = par::system.lfoot(xt);
-			}
+			grf["c"] = grf_c;
+			return;
 		}
+
+		FixedVectorTS grf_r{ DM(3, par::N), par::system.rfoot(X) };
+		FixedVectorTS grf_l{ DM(3, par::N), par::system.lfoot(X) };
+		
 		for (const auto& entry : grf)
 		{
-			grf_c.axis += entry.second.axis;
-			if (par::system.split_grf)
-			{
-				if (startswith(entry.first, 'r'))
-					grf_r.axis += entry.second.axis;
-				if (startswith(entry.first, 'l'))
-					grf_l.axis += entry.second.axis;
-			}
+			if (startswith(entry.first, 'r'))
+				grf_r.axis += entry.second.axis;
+			if (startswith(entry.first, 'l'))
+				grf_l.axis += entry.second.axis;
 		}
+
 		grf["c"] = grf_c;
-		if (!par::system.split_grf) 
-			return;
 		grf["r"] = grf_r;
 		grf["l"] = grf_l;
 	}
