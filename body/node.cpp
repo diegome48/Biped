@@ -77,21 +77,47 @@ namespace body
 
 	// Computes translational coordinates in global ref.
 
-	inline MX Node::r(const MX& x) const
+	MX Node::r(const MX& X) const
 	{
-		MX r_cm = x(this->r_i);
-		return r_cm + mtimes(this->A(x), this->s);
+		MX r = MX(3, X.size2());
+		for (int col = 0; col < X.size2(); ++col)
+		{
+			MX r_cm = X(this->r_i);
+			MX A = this->A(X(Slice(), col));
+			r(Slice(), col) = r_cm + mtimes(A, this->s);
+		}
+		return r;
 	}
 
-	inline MX Node::p(const MX& x) const { return x(this->p_i); }
-
-	inline MX Node::rdot(const MX& x) const
+	MX Node::p(const MX& X) const 
 	{
-		MX v_rot = mtimes(this->A(x), cross(this->w_com(x), this->s));
-		return x(this->rdot_i) + v_rot;
+		MX p = MX(4, X.size2());
+		for (int col = 0; col < X.size2(); ++col)
+			p(Slice(), col) = X(this->p_i, col);
+		return p; 
 	}
 
-	inline MX Node::w_com(const MX& x) const { return x(this->w_i); }
+	MX Node::rdot(const MX& X) const
+	{
+		MX rdot = MX(3, X.size2());
+		for (int col = 0; col < X.size2(); ++col)
+		{
+			MX A = this->A(X(Slice(), col));
+			MX w = this->w_com(X(Slice(), col));
+			MX vrot = mtimes(A, cross(w, this->s));
+			MX vcom = X(this->rdot_i, col);
+			rdot(Slice(), col) = vrot + vcom;
+		}
+		return rdot;
+	}
+
+	MX Node::w_com(const MX& X) const
+	{ 
+		MX w = MX(3, X.size2());
+		for (int col = 0; col < X.size2(); ++col)
+			w(Slice(), col) = X(this->w_i, col);
+		return w;
+	}
 
 	MX Node::A(const MX& x) const
 	{
@@ -101,19 +127,27 @@ namespace body
 		return alg::rotation_matrix(this->p(x)); 
 	}
 	
-	inline MX Node::Aji(const MX& x, const Node& n) const { return mtimes(this->A(x).T(), n.A(x)); }
+	MX Node::Aji(const MX& x, const Node& n) const 
+	{
+		return mtimes(this->A(x).T(), n.A(x)); 
+	}
 
-	MX Node::grf(const MX& x) const
+	MX Node::grf(const MX& X) const
 	{
 		// TODO choice of GRF model currently hardcoded, should
 		// be read from a config file instead.
-		MX fy = grf_v_nmsm(x);
-		MX fh = grf_h(x, fy);
-		// Force and torque at the center of mass
-		MX f = this->array_weight * vertcat(fh(0), fy, fh(1));
-		MX n = cross(this->s, f);
-		
-		return vertcat(f, n);
+		MX grf = MX(6, X.size2());
+		for (int col = 0; col < X.size2(); ++col)
+		{
+			MX x = X(Slice(), col);
+			MX fy = grf_v_nmsm(x);
+			MX fh = grf_h(x, fy);
+			// Force and torque at the center of mass
+			MX f = this->array_weight * vertcat(fh(0), fy, fh(1));
+			MX n = cross(this->s, f);
+			grf(Slice(), col) = vertcat(f, n);
+		}
+		return grf;
 	}
 
 	MX Node::grf_v_diego_2024(const MX& x) const

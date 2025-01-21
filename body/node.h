@@ -55,18 +55,18 @@ namespace body
 		Slice v_i_v() const;
 
 		// Computes translational coordinates in global ref.
-		MX r(const MX& x) const;
-		DM r(const DM& x) const { return evalf(this->r(MX(x))); }
+		MX r(const MX& X) const;
+		DM r(const DM& X) const { return evalf(this->r(MX(X))); }
 
 		// Extracts quaternions
-		MX p(const MX& x) const;
+		MX p(const MX& X) const;
 
 		// Computes translational velocity of the node (not the com)
-		MX rdot(const MX& x) const;
-		DM rdot(const DM& x) const { return evalf(this->rdot(MX(x))); }
+		MX rdot(const MX& X) const;
+		DM rdot(const DM& X) const { return evalf(this->rdot(MX(X))); }
 
 		// Extracts rotational velocities (of the center of mass)
-		MX w_com(const MX& x) const;
+		MX w_com(const MX& X) const;
 
 		// Computes rotational matrix
 		MX A(const MX& x) const;
@@ -76,7 +76,7 @@ namespace body
 		MX Aji(const MX& x, const Node& n) const;
 
 		// Computes (smooth) numerical model of grf
-		MX grf(const MX& x) const;
+		MX grf(const MX& X) const;
 		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); }
 
 		// Computes vertical component of the grfs, Diego 2024 model
