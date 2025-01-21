@@ -123,10 +123,10 @@ namespace body
 		DM com_v(const DM& x) const { return evalf(this->com_v(MX(x))); }
 		
 		// Returns the center of mass of the right/left foot
-		MX rfoot(const MX& x) const;
-		DM rfoot(const DM& x) const { return evalf(this->rfoot(MX(x))); }
-		MX lfoot(const MX& x) const;
-		DM lfoot(const DM& x) const { return evalf(this->lfoot(MX(x))); }
+		MX rfoot(const MX& X) const;
+		DM rfoot(const DM& X) const { return evalf(this->rfoot(MX(X))); }
+		MX lfoot(const MX& X) const;
+		DM lfoot(const DM& X) const { return evalf(this->lfoot(MX(X))); }
 
 		// Computes the minimum height across all Node s in the Body instance
 		double minimum_height(const DM& X) const;

@@ -338,16 +338,16 @@ namespace body
 		return rdot_com / M;
 	}
 
-	MX Body::rfoot(const MX& x) const
+	MX Body::rfoot(const MX& X) const
 	{
 		assert(this->contains_node("rfoot_com"));
-		return this->get_node("rfoot_com").r(x);
+		return this->get_node("rfoot_com").r(X);
 	}
 
-	MX Body::lfoot(const MX& x) const
+	MX Body::lfoot(const MX& X) const
 	{
 		assert(this->contains_node("lfoot_com"));
-		return this->get_node("lfoot_com").r(x);
+		return this->get_node("lfoot_com").r(X);
 	}
 
 	bool Body::contains_node(const std::string& seg_node) const
