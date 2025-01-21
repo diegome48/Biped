@@ -17,6 +17,8 @@ namespace io
 			DM axis = n.grf(X)(Slice(0, 3), Slice());
 			forces[n.name] = FixedVectorTS{ axis, origin };
 		}
+
+		add_summed_grf(forces, X);
 		return forces;
 	}
 
@@ -63,6 +65,8 @@ namespace io
 				par::system.lfoot(X);
 			moments[n.get().name] = FixedVectorTS{axis, origin};
 		}
+
+		add_summed_grm(moments, X);
 		return moments;
 	}
 
@@ -187,9 +191,7 @@ namespace io
 		}
 		
 		this->data["grf"] = extract_grf(vars.at("X"));
-		add_summed_grf(this->data["grf"], vars.at("X"));
 		this->data["grm"] = extract_grm(vars.at("X"));
-		add_summed_grm(this->data["grm"], vars.at("X"));
 		this->data["positions"] = extract_positions(vars.at("X"));
 		this->data["velocities"] = extract_velocities(vars.at("X"));
 		
