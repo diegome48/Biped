@@ -82,7 +82,7 @@ namespace body
 		MX r = MX(3, X.size2());
 		for (int col = 0; col < X.size2(); ++col)
 		{
-			MX r_cm = X(this->r_i);
+			MX r_cm = X(this->r_i, col);
 			MX A = this->A(X(Slice(), col));
 			r(Slice(), col) = r_cm + mtimes(A, this->s);
 		}
