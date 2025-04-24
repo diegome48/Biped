@@ -91,18 +91,13 @@ namespace io
 	vec_ts_dict extract_controls(const DMDict& vars)
 	{
 		vec_ts_dict moments;
-		int u_i = 0;
 		const DM& X = vars.at("X");
 		const DM& U = vars.at("U");
 		for (const auto& j : par::system.get_joints())
 		{
-			Slice u_range = Slice(u_i, u_i + j.second.dof);
-			const body::Node& n = j.second.nodes.first;
-			
-			DM axis = j.second.control_ts(X, U)(Slice(3, 6), Slice());
-			moments[j.first] = FixedVectorTS{axis, n.r(X)};
-		
-			u_i += j.second.dof;
+			DM origin = j.second.nodes.first.r(X);
+			DM axis = j.second.control_ts(X, U);
+			moments[j.first] = FixedVectorTS{axis, origin};
 		}
 		
 		return moments;
