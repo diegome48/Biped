@@ -175,7 +175,7 @@ namespace io
 	{
 		jdict parsed_joints;
 		int seg_count = static_cast<int>(segments.size());
-
+		int u_index = 0;
 		for (auto& entry : joints.items())
 		{
 			std::string j_name = entry.key();
@@ -193,9 +193,9 @@ namespace io
 			};
 			body::vdict vecs = joint_data["vecs"];
 			
-			parsed_joints.insert(
-				std::make_pair(j_name, body::Joint(j_name, j_type, nodes, vecs))
-			);
+			body::Joint joint = body::Joint(j_name, j_type, nodes, vecs, u_index);
+			parsed_joints.insert(std::make_pair(j_name, joint));
+			u_index += joint.dof;
 		}
 
 		return parsed_joints;
