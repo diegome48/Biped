@@ -178,17 +178,15 @@ namespace body
 	Function build_control(const Joint& j)
 	{
 		// Implementation of Joint's Functor control:
-		// Moment introduced by the control at a joint j, given a state x and a
-		// control u
+		// Moment introduced by the control at a joint j, given a system's state x 
+		// and a joint control u
 
-		MX u = MX::sym("u", j.dof, 1);
 		MX x = MX::sym("x", 13 * j.seg_count, 1);
+		MX u = MX::sym("u", j.dof, 1);
 		MX g = MX(6 * j.seg_count, 1);
-		
-		// Implementation
-
 		MX m = MX(3, 1);
 
+		// Implementation
 		MX Ai = j.nodes.first.A(x);
 		MX Aj = j.nodes.second.A(x);
 
@@ -240,13 +238,15 @@ namespace body
 	Joint::Joint(const std::string& name,
 		const Joint::joint_type& j_type,
 		const std::pair<Node, Node>& nodes,
-		const vdict& vecs) :
+		const vdict& vecs,
+		const int u_index) :
 		dof(body::dof(j_type)),
 		seg_count(nodes.first.seg_count),
 		name(name),
 		j_type(j_type),
 		nodes(nodes.first, nodes.second),
 		vecs(parse_joint_vecs(vecs)),
+		u_slice(Slice(u_index, u_index + this->dof)),
 		constraint(build_constraint(*this)),
 		control(build_control(*this))
 	{
@@ -254,14 +254,14 @@ namespace body
 
 	MX Joint::control_ts(const MX& X, const MX& U) const
 	{
-		MX g = MX(6, U.size2());
+		MX m = MX(3, U.size2());
 		for (int col = 0; col < U.size2(); ++col)
 		{
-			MXDict in = { {"x", X(Slice(), col)}, {"u", U(Slice(), col)} };
+			MXDict in = { {"x", X(Slice(), col)}, {"u", U(this->u_slice, col)} };
 			MXDict out = this->control(in);
-			g(Slice(), col) = out.at("g_u");
+			m(Slice(), col) = out.at("m");
 		}
 		
-		return g;
+		return m;
 	}
 }

@@ -45,6 +45,7 @@ namespace body
 		};
 		const joint_vecs vecs = { };
 		const int dof = -1;
+		const Slice u_slice = Slice(0, 0);
 		const int seg_count = -1;
 		const std::string name = "";							// Name of the joint
 		const joint_type j_type = Joint::spherical;				// Joint type
@@ -63,7 +64,8 @@ namespace body
 		Joint(const std::string& name,
 			const joint_type& j_type,
 			const std::pair<Node, Node>& nodes,
-			const vdict& vecs);
+			const vdict& vecs,
+			const int u_index);
 
 		// Computes constraints and constraint gradients related to the joint
 		// Inputs:
