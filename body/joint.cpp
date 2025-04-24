@@ -180,7 +180,7 @@ namespace body
 		// Implementation of Joint's Functor control:
 		// Moment introduced by the control at a joint j, given a system's state x 
 		// and a joint control u
-
+		
 		MX x = MX::sym("x", 13 * j.seg_count, 1);
 		MX u = MX::sym("u", j.dof, 1);
 		MX g = MX(6 * j.seg_count, 1);
