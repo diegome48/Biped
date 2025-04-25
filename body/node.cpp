@@ -132,15 +132,17 @@ namespace body
 		return mtimes(this->A(x).T(), n.A(x)); 
 	}
 
-	MX Node::grf(const MX& X) const
+	MX Node::grf(const MX& X, const MX& v_offset) const
 	{
 		// TODO choice of GRF model currently hardcoded, should
 		// be read from a config file instead.
 		MX grf = MX(6, X.size2());
+		MX offset = MX(X.size1(), 1);
 		for (int col = 0; col < X.size2(); ++col)
 		{
 			MX x = X(Slice(), col);
-			MX fy = grf_v_nmsm(x);
+			offset(this->r_i) = v_offset * this->A(x)(Slice(), 1);
+			MX fy = grf_v_nmsm(x + offset);
 			MX fh = grf_h(x, fy);
 			// Force and torque at the center of mass
 			MX f = this->array_weight * vertcat(fh(0), fy, fh(1));
