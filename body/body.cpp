@@ -100,7 +100,7 @@ namespace body
 	{
 		MX g = MX(6 * this->seg_count, 1);
 		for (const Node& n : this->grf_nodes)
-			g(n.v_i_v()) += n.grf(x);
+			g(n.v_i_v()) += n.grf(x, this->grf_vertical_offset);
 		return g;
 	}
 
@@ -114,7 +114,7 @@ namespace body
 
 		MX g{ 3, 1 };
 		for (const Node& n : nodes)
-			g += n.grf(x)(Slice(0, 3));
+			g += n.grf(x, this->grf_vertical_offset)(Slice(0, 3));
 
 		return g;
 	}

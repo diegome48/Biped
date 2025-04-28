@@ -41,6 +41,7 @@ namespace body
 		sdict segments;
 		jdict joints;
 		DM gravity_force;
+		MX grf_vertical_offset = 0.0;
 
 		// Function that maps a vector of controls (u) to the corresponding 
 		// generalized forces, g
