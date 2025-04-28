@@ -362,26 +362,6 @@ namespace body
 		}
 		return true;
 	}
-
-	void Body::adjust_grf(DM& X, double max_grf) const
-	{
-		const static Slice y_ids = Slice(1, 7*this->seg_count, 7);
-		int N = X.size2();
-		double penetration_goal = - max_grf / par::grf::k;
-		
-		double min_height = INFINITY;
-		for (const auto& node : this->grf_nodes)
-		{
-			for (int t = 0; t < N; ++t)
-			{
-				DM xt = X(Slice(), t);
-				double y = evalf(node.get().r(xt)(1)).scalar();
-				if (y < min_height) min_height = y;
-			}
-		}
-		double lift = penetration_goal - min_height;
-		X(y_ids, Slice()) += lift;
-	}
 	
 	bool Body::initial_state_feasibility(double tol, bool print_on_fail) const
 	{

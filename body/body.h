@@ -132,10 +132,6 @@ namespace body
 		// Computes the minimum height across all Node s in the Body instance
 		double minimum_height(const DM& X) const;
 		
-		// Vertically displaces the input so that the maximum force exerted
-		// by the spring component of the grfs is max_grf
-		void adjust_grf(DM& X, double max_grf) const;
-
 		// Functor that computes applied forces.
 		// Inputs:
 		//	- Dictionary with only field
