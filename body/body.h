@@ -196,6 +196,12 @@ namespace body
 		// reports them
 		void report_joint_violation(DM& x, double tol) const;
 		
+		// Makes the vertical GRF offset into a symbolic variable
+		void make_vertical_offset_symbolic();
+
+		// Gives the vertical offset a (non-symbolic) scalar value
+		void set_vertical_offset(double offset);
+		
 		// Singleton pattern-related
 		Body(Body& other) = delete; // no copying
 		Body(Body&& other) = delete; // no copying

@@ -32,7 +32,7 @@ namespace par
 	const static double h = (tf - ti) / N;
 
 	// PHYSICAL SYSTEM
-	const static body::Body& system = body::Body::access(dirs.at("body"));
+	static body::Body& system = body::Body::access(dirs.at("body"));
 	const static int q_dim = 7 * system.seg_count;
 	const static int v_dim = 6 * system.seg_count;
 	const static int x_dim = q_dim + v_dim;
