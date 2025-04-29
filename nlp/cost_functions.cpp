@@ -40,25 +40,19 @@ namespace nlp
 
 	MX grf_tracking_error(const MXDict& all_vars, const io::matrix_dict& grf_data, bool only_vertical)
 	{
-		MX error = 0;
-		
-		for (int i = 0; i < par::N; ++i)
+		DM grf_left = DM(grf_data.at("left")).T();
+		DM grf_right = DM(grf_data.at("right")).T();
+		MX cost{ 0.0 };
+		for (bool left : {false, true})
 		{
-			MX xt = all_vars.at("X")(Slice(), i);
-
-			DM left_data = DM(grf_data.at("left").at(i));
-			MX left_state = par::system.grf_side(xt, true);
-			error += only_vertical ? 
-				sumsqr(left_data(1) - left_state(1)) :
-				sumsqr(left_data - left_state);
-		
-			DM right_data = grf_data.at("right").at(i);
-			MX right_state = par::system.grf_side(xt, false);
-			error += only_vertical ?
-				sumsqr(right_data(1) - right_state(1)) :
-				sumsqr(right_data - right_state);
+			for (int t = 0; t <par::N; ++t)
+			{
+				MX xt = all_vars.at("X")(t, Slice());
+				MX model_grf = par::system.grf_side(xt, left);
+				DM mocap_grf = left ? grf_left(t, Slice()) : grf_right(t, Slice());
+				cost += only_vertical? sumsqr(mocap_grf(1) - model_grf(1)) : sumsqr(mocap_grf - model_grf);
+			}
 		}
-
-		return error;
+		return cost;
 	}
 }
