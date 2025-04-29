@@ -144,6 +144,16 @@ namespace nlp
 		OptimalControl(const DMDict& guess);
 	};
 
+	class VerticalOffsetOptimization : public Problem
+	{
+	public:
+		VerticalOffsetOptimization(
+			const DM& X,
+			const MocapData& data = par::mocap_data,
+			bool use_only_vertical_grf = false
+		);
+	};
+
 	class MocapDataTracker : public Problem
 	{
 	public:
