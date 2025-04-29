@@ -195,7 +195,7 @@ namespace body
 		// Evaluates joint-costraint violations bigger than tol at x and
 		// reports them
 		void report_joint_violation(DM& x, double tol) const;
-		
+
 		// Makes the vertical GRF offset into a symbolic variable
 		void make_vertical_offset_symbolic();
 
@@ -209,7 +209,7 @@ namespace body
 
 		// Body´s singleton access function. On the first call it will construct
 		// the unique instance and return a reference to it
-		const static Body& access(const std::string& filename);
+		static Body& access(const std::string& filename);
 	};
 }
 

@@ -410,9 +410,9 @@ namespace body
 	}
 
 	// Singleton-type access
-	const Body& Body::access(const std::string& filename)
+	Body& Body::access(const std::string& filename)
 	{
-		const static Body instance{io::read_body(filename)};
+		static Body instance{io::read_body(filename)};
 		return instance;
 	}
 }
