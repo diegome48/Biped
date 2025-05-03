@@ -126,13 +126,12 @@ namespace nlp
 		out << "Finished attempting to solve problem (";
 		out << this->problem_name << ").\n";
 		this->report_status(out);
-		if (save_vars)
-			this->save_vars();
-		
 		// If offset had been set as symbolic during problem, it is set to the last numerical value.
 		MX offset = par::system.get_vertical_offset();
 		if (offset.is_symbolic())
 			par::system.set_vertical_offset(this->value(offset));
+		if (save_vars)
+			this->save_vars();
 	}
 
 	void Problem::save_vars()
