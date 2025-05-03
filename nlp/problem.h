@@ -158,7 +158,8 @@ namespace nlp
 	{
 	public:
 		MocapDataTracker(
-			bool dynamic = true, 
+			bool dynamic = true,
+			bool track_grf = true,
 			const MocapData& data = par::mocap_data,
 			double max_allowable_error = 10.0
 		);

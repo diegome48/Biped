@@ -241,7 +241,7 @@ namespace nlp
 		}
 	}
 
-	MocapDataTracker::MocapDataTracker(bool dynamic, const MocapData& data, double max_grf_error)
+	MocapDataTracker::MocapDataTracker(bool dynamic, bool track_grf, const MocapData& data, double max_grf_error)
 	{
 		this->problem_name = "Mocap data tracker";
 		this->vars = dynamic ? 
@@ -256,7 +256,6 @@ namespace nlp
 		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 
 		this->opti.minimize(cost);
-		this->opti.subject_to(nlp::track_grf(this->vars, data, false));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
 		if (!dynamic)
@@ -266,6 +265,10 @@ namespace nlp
 		if (dynamic)
 		{
 			this->opti.subject_to(nlp::dynamic_constraints(this->vars));
+		}
+		if (track_grf)
+		{
+			this->opti.subject_to(nlp::track_grf(this->vars, data, false));
 		}
 
 		this->set_initial_guess(par::linear_guess);
@@ -283,8 +286,8 @@ namespace nlp
 		for (int t = 0; t < X.size2(); ++t)
 		{
 			MX xt = MX(X(Slice(), t));
-		for (bool left : {false, true})
-		{
+			for (bool left : {false, true})
+			{
 				MX model_grf = par::system.grf_side(xt, left);
 				DM mocap_grf = left ? mocap_grf_left(Slice(), t) : mocap_grf_right(Slice(), t);
 				cost + sumsqr(mocap_grf - model_grf);
