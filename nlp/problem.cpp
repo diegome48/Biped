@@ -274,18 +274,19 @@ namespace nlp
 	VerticalOffsetOptimization::VerticalOffsetOptimization(const DM& X, const MocapData& data, bool use_only_vertical_grf)
 	{
 		this->problem_name = "Vertical offset optimization";
-		par::system.make_vertical_offset_symbolic();
+		par::system.make_vertical_offset_symbolic(this->opti);
 		this->vars = MXDict{ {"X", X } };
 		DM mocap_grf_left = DM(data.grf.at("left")).T();
 		DM mocap_grf_right = DM(data.grf.at("right")).T();
 		
 		MX cost = grf_tracking_error(this->vars, data.grf, use_only_vertical_grf);
+		for (int t = 0; t < X.size2(); ++t)
+		{
+			MX xt = MX(X(Slice(), t));
 		for (bool left : {false, true})
 		{
-			for (int t = 0; t < X.size2(); ++t)
-			{
-				MX model_grf = par::system.grf_side(X(t, Slice()), left);
-				DM mocap_grf = left ? mocap_grf_left(t, Slice()) : mocap_grf_right(t, Slice());
+				MX model_grf = par::system.grf_side(xt, left);
+				DM mocap_grf = left ? mocap_grf_left(Slice(), t) : mocap_grf_right(Slice(), t);
 				cost + sumsqr(mocap_grf - model_grf);
 			}
 		}
