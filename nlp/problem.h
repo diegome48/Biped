@@ -46,10 +46,10 @@ namespace nlp
 			if (setup) this->setup_solver();
 		}
 
-		DM value(const std::string& k)
-		{
-			return this->opti.value(this->vars.at(k));
-		}
+		// Direct access to numerical values of Opti's design variables
+		DM value(const MX& var) { return this->opti.value(var); }
+		DM value(const std::string& k) { return this->opti.value(this->vars.at(k)); }
+
 
 		// Extracts the last numerical value of all variables stored by Problem
 		DMDict extract_vars();
