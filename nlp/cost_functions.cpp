@@ -45,8 +45,8 @@ namespace nlp
 		MX cost{ 0.0 };
 		for (int t = 0; t < par::N; ++t)
 		{
-		for (bool left : {false, true})
-		{
+			for (bool left : {false, true})
+			{
 				MX xt = all_vars.at("X")(Slice(), t);
 				MX model_grf = par::system.grf_side(xt, left);
 				DM mocap_grf = left ? grf_left(Slice(), t) : grf_right(Slice(), t);
