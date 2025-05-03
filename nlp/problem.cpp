@@ -283,8 +283,11 @@ namespace nlp
 	VerticalOffsetOptimization::VerticalOffsetOptimization(const DM& X, const MocapData& data, bool use_only_vertical_grf)
 	{
 		this->problem_name = "Vertical offset optimization";
-		par::system.make_vertical_offset_symbolic(this->opti);
-		this->vars = MXDict{ {"X", X } };
+		this->vars = MXDict{ 
+			{"X", X },
+			{"grf_vertical_offset", this->opti.variable(1, 1)}
+		};
+		par::system.set_vertical_offset(this->vars.at("grf_vertical_offset"));
 		DM mocap_grf_left = DM(data.grf.at("left")).T();
 		DM mocap_grf_right = DM(data.grf.at("right")).T();
 		
