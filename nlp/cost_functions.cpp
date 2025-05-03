@@ -43,13 +43,13 @@ namespace nlp
 		DM grf_left = DM(grf_data.at("left")).T();
 		DM grf_right = DM(grf_data.at("right")).T();
 		MX cost{ 0.0 };
+		for (int t = 0; t < par::N; ++t)
+		{
 		for (bool left : {false, true})
 		{
-			for (int t = 0; t <par::N; ++t)
-			{
-				MX xt = all_vars.at("X")(t, Slice());
+				MX xt = all_vars.at("X")(Slice(), t);
 				MX model_grf = par::system.grf_side(xt, left);
-				DM mocap_grf = left ? grf_left(t, Slice()) : grf_right(t, Slice());
+				DM mocap_grf = left ? grf_left(Slice(), t) : grf_right(Slice(), t);
 				cost += only_vertical? sumsqr(mocap_grf(1) - model_grf(1)) : sumsqr(mocap_grf - model_grf);
 			}
 		}
