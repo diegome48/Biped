@@ -197,10 +197,15 @@ namespace body
 		void report_joint_violation(DM& x, double tol) const;
 
 		// Makes the vertical GRF offset into a symbolic variable
-		void make_vertical_offset_symbolic();
+		inline void make_vertical_offset_symbolic(Opti& opti){ this->grf_vertical_offset = opti.variable(1, 1); }
 
 		// Gives the vertical offset a (non-symbolic) scalar value
-		void set_vertical_offset(double offset);
+		inline void set_vertical_offset(MX offset) { this->grf_vertical_offset = offset; }
+		inline void set_vertical_offset(DM offset) { this->grf_vertical_offset = MX(offset); }
+		inline void set_vertical_offset(double offset){ this->grf_vertical_offset = MX(offset);}
+
+		// Vertical offset getter
+		inline MX get_vertical_offset() { return this->grf_vertical_offset; }
 		
 		// Singleton pattern-related
 		Body(Body& other) = delete; // no copying

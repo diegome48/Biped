@@ -399,16 +399,6 @@ namespace body
 		}
 	}
 
-	void Body::make_vertical_offset_symbolic()
-	{
-		this->grf_vertical_offset = MX::sym("grf_vertical_offset", 1, 1);
-	}
-
-	void Body::set_vertical_offset(double offset)
-	{
-		this->grf_vertical_offset = MX(offset);
-	}
-
 	// Singleton-type access
 	Body& Body::access(const std::string& filename)
 	{
