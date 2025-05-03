@@ -140,7 +140,11 @@ namespace nlp
 		std::cout << "Saving variables...\n";
 		DMDict solution = this->extract_vars();
 		for (std::string& var : this->var_names())
+		{
+			if (var == "grf_vertical_offset")
+				continue;
 			solution[var].to_file(par::dirs.at(var));
+		}
 		this->report.load_data(solution).dump(par::dirs.at("report"));
 		std::cout << "Variables saved.\n" << std::endl;
 	}
