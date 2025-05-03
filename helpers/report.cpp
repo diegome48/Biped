@@ -233,7 +233,7 @@ namespace io
 		}
 		j["parameters"] = this->get_params();
 		j["t"] = par::t;
-
+		j["grf_vertical_offset"] = evalf(par::system.get_vertical_offset()).scalar();
 		if (include_mocap)
 		{
 			j["mocap_markers"] = par::mocap_data.markers;
