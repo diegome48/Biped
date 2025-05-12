@@ -106,7 +106,7 @@ namespace nlp
 	inline std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true)
 	{
 		MX V = all_vars.at("X")(Slice(par::q_dim, par::x_dim), Slice());
-		MX con = return_conditionals ? V == 1e-10 : V;
+		MX con = return_conditionals ? V == 0 : V;
 		return { con };
 	}
 }
