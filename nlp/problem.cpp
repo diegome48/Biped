@@ -33,7 +33,7 @@ namespace nlp
 			this->opti.subject_to(nlp::zero_velocity(this->vars));
 		}
 		DUMP(par::system.get_vertical_offset());
-
+		
 		//this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
 		//this->set_initial_guess(par::linear_guess);
 	}

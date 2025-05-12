@@ -160,6 +160,7 @@ namespace nlp
 		MocapDataTracker(
 			bool dynamic = true,
 			bool track_grf = true,
+			const DMDict& guess = par::linear_guess,
 			const MocapData& data = par::mocap_data,
 			double max_allowable_error = 10.0
 		);
