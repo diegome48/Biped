@@ -129,7 +129,7 @@ namespace alg
 		for (int i = 0; i < q.size1() / 7; ++i)
 		{
 			Slice pi_ids = Slice(7 * i + 3, 7 * i + 7);
-			q_hat(pi_ids) = normalize_quaternions(q(pi_ids));
+			q_hat(pi_ids) = q_hat(pi_ids) / norm_2(q_hat(pi_ids));
 		}
 		return q_hat;
 	}
