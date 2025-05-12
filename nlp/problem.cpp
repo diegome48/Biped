@@ -16,7 +16,7 @@ namespace nlp
 		{ solution_found, "A solution has been found" },
 	};
 	
-	InverseKinematics::InverseKinematics(const MocapData& mocap_data)
+	InverseKinematics::InverseKinematics(const MocapData& mocap_data, bool track_velocity)
 	{
 		this->problem_name = "Inverse Kinematics";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
@@ -24,10 +24,18 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		// this->opti.subject_to(nlp::zero_velocity(this->vars));
-		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
+		if (track_velocity)
+		{
+			// TODO compute velocities
+		}
+		else
+		{
+			this->opti.subject_to(nlp::zero_velocity(this->vars));
+		}
+		DUMP(par::system.get_vertical_offset());
 
-		this->set_initial_guess(par::linear_guess);
+		//this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
+		//this->set_initial_guess(par::linear_guess);
 	}
 
 	ForwardDynamics::ForwardDynamics()

@@ -105,7 +105,7 @@ namespace nlp
 	class InverseKinematics : public Problem
 	{
 	public:
-		InverseKinematics(const MocapData& mocap_data = par::mocap_data);
+		InverseKinematics(const MocapData& mocap_data = par::mocap_data, bool track_velocity=false);
 	};
 
 	// Defines a NLP forward dynamics problem.
