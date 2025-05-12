@@ -260,7 +260,7 @@ namespace nlp
 		}
 	}
 
-	MocapDataTracker::MocapDataTracker(bool dynamic, bool track_grf, const MocapData& data, double max_grf_error)
+	MocapDataTracker::MocapDataTracker(bool dynamic, bool track_grf, const DMDict& guess, const MocapData& data, double max_grf_error)
 	{
 		this->problem_name = "Mocap data tracker";
 		this->vars = dynamic ? 
@@ -272,7 +272,10 @@ namespace nlp
 		} : 
 		MXDict{{"X", opti.variable(par::x_dim, par::N)}};
 
-		MX cost{ nlp::marker_tracking_error(this->vars, data)};
+		// TODO restore
+		//MX cost{ nlp::marker_tracking_error(this->vars, data)};
+		MX cost{ nlp::grf_tracking_error(this->vars, data, true) };
+		cost += 1e-3 * nlp::marker_tracking_error(this->vars, data);
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
@@ -287,10 +290,11 @@ namespace nlp
 		}
 		if (track_grf)
 		{
-			this->opti.subject_to(nlp::track_grf(this->vars, data, false));
+			// TODO restore
+			//this->opti.subject_to(nlp::track_grf(this->vars, data, false));
 		}
 
-		this->set_initial_guess(par::linear_guess);
+		this->set_initial_guess(guess);
 	}
 	
 	VerticalOffsetOptimization::VerticalOffsetOptimization(const DM& X, const MocapData& data, bool use_only_vertical_grf)
