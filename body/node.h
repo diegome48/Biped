@@ -60,6 +60,7 @@ namespace body
 
 		// Extracts quaternions
 		MX p(const MX& X) const;
+		DM p(const DM& X) const { return evalf(this->p(MX(X))); }
 
 		// Computes translational velocity of the node (not the com)
 		MX rdot(const MX& X) const;
