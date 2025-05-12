@@ -160,8 +160,10 @@ namespace nlp
 	{
 		for (const auto& v : this->var_names())
 		{
-			if (!this->vars.at(v).is_symbolic()) continue;
-			if (guess.find(v) == guess.end()) continue;
+			bool not_symbolic = !this->vars.at(v).is_symbolic();
+			bool not_in_guess = guess.find(v) == guess.end();
+			if (not_symbolic || not_in_guess)
+				continue;
 			this->opti.set_initial(this->vars.at(v), guess.at(v));
 		}
 	}
