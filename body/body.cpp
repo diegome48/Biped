@@ -308,13 +308,12 @@ namespace body
 
 	MX Body::com(const MX& X) const
 	{
-		double M{ 0 };
+		double M{ 0.0 };
 		MX r_com = MX(3, X.size2());
 
 		for (const auto& s : this->segments)
 		{
 			double m = s.second.mass;
-			std::string n_name = s.second.get_name() + "_com";
 			M += m;
 			r_com += m * s.second.get_com().r(X);
 		}
