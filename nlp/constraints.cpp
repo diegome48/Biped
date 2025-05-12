@@ -141,10 +141,10 @@ namespace nlp
 
 		for (int t = 0; t < par::N; ++t)
 		{
+			MX xt = all_vars.at("X")(Slice(), t);
 			for (const auto& s : par::system.get_all_segments())
 			{
-				const Slice& p_i = s.second.get_com().p_i;
-				const MX p = all_vars.at("X")(p_i, t);
+				const MX p = s.second.get_com().p(xt);
 				cons.push_back(sumsqr(p) - 1.0);
 			}
 		}
