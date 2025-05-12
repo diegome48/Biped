@@ -281,18 +281,14 @@ namespace nlp
 		for (int i = 0; i < par::N; ++i)
 		{
 			MX xt = X(Slice(), i);
-
-			DM left_data = DM(data.at("left").at(i));
-			MX left_state = par::system.grf_side(xt, true);
-			error(2*i) = only_vertical ?
-				sumsqr(left_data(1) - left_state(1)) :
-				sumsqr(left_data - left_state);
-
-			DM right_data = data.at("right").at(i);
-			MX right_state = par::system.grf_side(xt, false);
-			error(2*i+1) = only_vertical ?
-				sumsqr(right_data(1) - right_state(1)) :
-				sumsqr(right_data - right_state);
+			for (bool left : {false, true})
+			{
+				DM mocap = DM(data.at(left ? "left" : "right").at(i));
+				MX state = par::system.grf_side(xt, left);
+				error(2 * i + left) = only_vertical ?
+					sumsqr(mocap(1) - state(1)) :
+					sumsqr(mocap - state);
+			}
 		}
 
 		return Function("grf_tracker",
