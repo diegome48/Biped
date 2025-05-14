@@ -110,6 +110,9 @@ namespace nlp
 		return { con };
 	}
 
+	// Constraints the state velocity V (lower columns of X) to be equal to the differential velocity,
+	// as computed from Q. Qdot is computed using simple Euler forward.
+	std::vector<MX> consistent_velocity(const MXDict& all_vars, bool return_conditionals = true);
 }
 
 #endif // !CONSTRAINTS_H
