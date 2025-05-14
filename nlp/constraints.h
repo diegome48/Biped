@@ -109,6 +109,7 @@ namespace nlp
 		MX con = return_conditionals ? V == 0 : V;
 		return { con };
 	}
+
 }
 
 #endif // !CONSTRAINTS_H
