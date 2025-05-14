@@ -119,7 +119,7 @@ namespace nlp
 		}
 		
 		if (add_padding)
-	{
+		{
 			V(Slice(), par::N - 1) = V(Slice(), par::N - 2);
 		}
 
@@ -127,9 +127,9 @@ namespace nlp
 	}
 
 	DM differential_velocity(const DM& X, bool add_padding = true)
-		{
+	{
 		return evalf(differential_velocity(MX(X), add_padding));
-		}
+	}
 
 	void make_velocity_consistent(DM& X)
 	{
