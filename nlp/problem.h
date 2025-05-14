@@ -154,12 +154,19 @@ namespace nlp
 		);
 	};
 
+	struct TrackerFlags
+	{
+		bool dynamic = false;
+		bool track_grf_vector = false;
+		bool track_grf_vertical = false;
+	}
+	default_tracker_flags;
+
 	class MocapDataTracker : public Problem
 	{
 	public:
 		MocapDataTracker(
-			bool dynamic = true,
-			bool track_grf = true,
+			const TrackerFlags& flags,
 			const DMDict& guess = par::linear_guess,
 			const MocapData& data = par::mocap_data,
 			double max_allowable_error = 10.0
