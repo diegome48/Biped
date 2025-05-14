@@ -24,18 +24,13 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
+		this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
 		if (track_velocity)
-		{
-			// TODO compute velocities
-		}
+			this->opti.subject_to(nlp::consistent_velocity(this->vars));
 		else
-		{
 			this->opti.subject_to(nlp::zero_velocity(this->vars));
-		}
-		DUMP(par::system.get_vertical_offset());
 		
-		//this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
-		//this->set_initial_guess(par::linear_guess);
+		this->set_initial_guess(par::linear_guess);
 	}
 
 	ForwardDynamics::ForwardDynamics()
