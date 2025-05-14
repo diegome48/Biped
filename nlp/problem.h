@@ -154,7 +154,7 @@ namespace nlp
 		);
 	};
 
-	struct TrackerFlags
+	constexpr struct TrackerFlags
 	{
 		bool dynamic = false;
 		bool track_grf_vector = false;
