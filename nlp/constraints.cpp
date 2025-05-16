@@ -351,4 +351,24 @@ namespace nlp
 			cons[i] = (cons[i] == 0);
 		return cons;
 	}
+
+	std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true)
+	{
+		const static Slice vi = Slice(par::q_dim, par::x_dim);
+		std::vector<MX> cons;
+		for (int t = 0; t < par::N; ++t)
+		{
+			MX vt = all_vars.at("X")(vi, t);
+			cons.push_back(sumsqr(vt));
+		}
+
+		if (!return_conditionals)
+			return cons;
+
+		for (int i = 0; i < cons.size(); ++i)
+		{
+			cons[i] = (cons[i] == 0);
+		}
+		return cons;
+	}
 }

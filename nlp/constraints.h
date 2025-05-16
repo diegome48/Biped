@@ -104,25 +104,7 @@ namespace nlp
 	}
 
 	// Constraints velocity to be 0 (useful for static optimization)
-	inline std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true)
-	{
-		const static Slice vi = Slice(par::q_dim, par::x_dim);
-		std::vector<MX> cons;
-		for (int t = 0; t < par::N; ++t)
-		{
-			MX vt = all_vars.at("X")(vi, t);
-			cons.push_back(sumsqr(vt));
-		}
-
-		if (!return_conditionals)
-			return cons;
-
-		for (int i = 0; i < cons.size(); ++i)
-		{
-			cons[i] = (cons[i] == 0);
-		}
-		return cons;
-	}
+	std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true);
 
 	// Constraints the state velocity V (lower columns of X) to be equal to the differential velocity,
 	// as computed from Q. Qdot is computed using simple Euler forward.
