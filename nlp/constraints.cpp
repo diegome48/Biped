@@ -79,25 +79,26 @@ namespace nlp
 	}
 
 	std::vector<MX> joint_constraints(const MXDict& all_vars,
+		bool include_first,
 		bool return_conditionals)
 	{
 		if (par::l_dim == 0)
 			return {};
 
-		 static double norm = par::vector_constraints ?
-		 	pow(par::x_dim, -1) :
-		 	pow(par::x_dim, -2);
+		 const static double norm = 1.0/par::x_dim;
+		 int t0 = include_first ? 0 : 1;
 
 		MXVector cons = {};
-		for (int t = 1; t < par::N; ++t)
+		for (int t = t0; t < par::N; ++t)
 		{
-			MX xt = all_vars.at("X")(Slice(), t);
-			MX Phi = par::system.Phi({ {"x", xt} }).at("Phi");
-			if (!par::vector_constraints)
-				Phi = sumsqr(Phi);
-			cons.push_back(Phi * norm);
+			MXDict input{ {"x", all_vars.at("X")(Slice(), t)} };
+			for (const auto& j_item : par::system.get_joints())
+			{
+				MXDict output = j_item.second.constraint(input);
+				cons.push_back(norm * sumsqr(output.at("Phi")));
+			}
 		}
-
+		
 		if (return_conditionals)
 			for (int i = 0; i < cons.size(); ++i)
 				cons[i] = (cons[i] == 0);

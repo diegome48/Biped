@@ -51,6 +51,7 @@ namespace nlp
 
 	// Computes the constraints enforcing the joints in the system
 	std::vector<MX> joint_constraints(const MXDict& all_vars,
+		bool include_first_point = true,
 		bool return_conditionals = true);
 
 	// Constraints defining the sum of the squares of the quaternions to be 1.
@@ -105,9 +106,22 @@ namespace nlp
 	// Constraints velocity to be 0 (useful for static optimization)
 	inline std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true)
 	{
-		MX V = all_vars.at("X")(Slice(par::q_dim, par::x_dim), Slice());
-		MX con = return_conditionals ? V == 0 : V;
-		return { con };
+		const static Slice vi = Slice(par::q_dim, par::x_dim);
+		std::vector<MX> cons;
+		for (int t = 0; t < par::N; ++t)
+		{
+			MX vt = all_vars.at("X")(vi, t);
+			cons.push_back(sumsqr(vt));
+		}
+
+		if (!return_conditionals)
+			return cons;
+
+		for (int i = 0; i < cons.size(); ++i)
+		{
+			cons[i] = (cons[i] == 0);
+		}
+		return cons;
 	}
 
 	// Constraints the state velocity V (lower columns of X) to be equal to the differential velocity,
