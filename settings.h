@@ -76,15 +76,10 @@ namespace par
 	} // Namespace grf
 
 	// NLP SOLVER PARAMS
-	constexpr bool vector_constraints = true;
-	const static std::string e_type = vector_constraints ?
-		"error_vector" : "error_scalar";
+	const static std::string e_type = "error_vector";
 	const static std::string fixed_variable_treatment = "make_constraint";
 	const static std::string nlp_scaling_method = "gradient-based";
 	constexpr int solver_max_iter = 2500;
-	constexpr double dynamic_tolerance = vector_constraints ? 1e-1 : 1e-2;
-	constexpr double constraint_tolerance = vector_constraints ? 1e-6 : 1e-12;
-	constexpr double boundary_tolerance = vector_constraints ? 1e-4 : 1e-8;
 	const static std::string solver = "ipopt";
 
 	// Container for the NLP parameters

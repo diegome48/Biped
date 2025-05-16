@@ -34,9 +34,7 @@ namespace nlp
 		bool return_conditionals)
 	{
 		std::vector<MX> cons;
-		const static double norm = par::vector_constraints ?
-			1.0 / par::N / par::x_dim :
-			1.0 / (par::N * par::N * par::x_dim * par::x_dim);
+		const static double norm = 1.0 / par::N / par::x_dim;
 
 		Function rule = dyn::get_dynamic_rule();
 		MXDict in;
