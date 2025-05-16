@@ -315,11 +315,11 @@ namespace nlp
 	}
 
 	std::vector<MX> track_grf(const MXDict& all_vars,
-		const matrix_dict& data,
 		bool only_vertical,
-		bool return_conditional)
+		bool return_conditional,
+		const MocapData& data)
 	{
-		Function tracker{ build_grf_error(data, only_vertical) };
+		Function tracker{ build_grf_error(data.grf, only_vertical) };
 		MX error { tracker({{"X", all_vars.at("X")}}).at("error") };
 		std::vector<MX> v;
 		v.push_back(

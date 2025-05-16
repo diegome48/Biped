@@ -92,15 +92,15 @@ namespace nlp
 	// If vertical_only = false, matches the 3-vector of GRF, if true only the
 	// vertical component
 	std::vector<MX> track_grf(const MXDict& all_vars,
-		const matrix_dict& data,
 		bool only_vertical = false,
-		bool return_conditional = true);
+		bool return_conditional = true,
+		const MocapData& data = par::mocap_data);
 	inline std::vector<MX> track_grf(const MXDict& all_vars,
-		const MocapData& data,
 		bool only_vertical = false,
-		bool return_conditional = true)
+		bool return_conditional = true,
+		const MocapData& data = par::mocap_data)
 	{
-		return track_grf(all_vars, data.grf, only_vertical, return_conditional);
+		return track_grf(all_vars, only_vertical, return_conditional, data);
 	}
 
 	// Constraints velocity to be 0 (useful for static optimization)
