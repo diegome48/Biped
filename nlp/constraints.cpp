@@ -352,7 +352,7 @@ namespace nlp
 		return cons;
 	}
 
-	std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true)
+	std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals)
 	{
 		const static Slice vi = Slice(par::q_dim, par::x_dim);
 		std::vector<MX> cons;
