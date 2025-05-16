@@ -16,7 +16,7 @@ namespace nlp
 		{ solution_found, "A solution has been found" },
 	};
 	
-	InverseKinematics::InverseKinematics(const MocapData& mocap_data, bool track_velocity)
+	InverseKinematics::InverseKinematics(bool track_velocity, const MocapData& mocap_data)
 	{
 		this->problem_name = "Inverse Kinematics";
 		this->vars = { {"X", this->opti.variable(par::x_dim, par::N)} };
