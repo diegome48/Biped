@@ -259,14 +259,13 @@ namespace nlp
 	{
 		assert(!(flags.track_grf_vector && flags.track_grf_vertical) && "Must either track vertical GRF, the complete vector GRF, or neither.");
 		this->problem_name = "Mocap data tracker";
-		this->vars = flags.dynamic ? 
-		MXDict{
-			{"X", opti.variable(par::x_dim, par::N)},
-			{"U", opti.variable(par::u_dim, par::N - 1)},
-			{"L", opti.variable(par::l_dim, par::N - 1)},
-			{"R", opti.variable(par::r_dim, par::N - 1)}
-		} : 
-		MXDict{{"X", opti.variable(par::x_dim, par::N)}};
+		this->vars = MXDict{ {"X", opti.variable(par::x_dim, par::N)} };
+		if (flags.dynamic)
+		{
+			this->vars["U"] = opti.variable(par::u_dim, par::N-1);
+			this->vars["L"] = opti.variable(par::l_dim, par::N-1);
+			this->vars["R"] = opti.variable(par::r_dim, par::N-1);
+		}
 
 		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 
