@@ -288,46 +288,30 @@ namespace nlp
 		return cons;
 	}
 
-	Function build_grf_error(const matrix_dict& data, bool only_vertical)
-	{
-		MX X = MX::sym("X", par::x_dim, par::N);
-		MX error = MX(2 * par::N, 1);
-
-		for (int i = 0; i < par::N; ++i)
-		{
-			MX xt = X(Slice(), i);
-			for (bool left : {false, true})
-			{
-				DM mocap = DM(data.at(left ? "left" : "right").at(i));
-				MX state = par::system.grf_side(xt, left);
-				error(2 * i + left) = only_vertical ?
-					sumsqr(mocap(1) - state(1)) :
-					sumsqr(mocap - state);
-			}
-		}
-
-		return Function("grf_tracker",
-			{ X },
-			{ error },
-			{ "X" },
-			{ "error" }
-		);
-	}
-
 	std::vector<MX> track_grf(const MXDict& all_vars,
 		bool only_vertical,
 		bool return_conditional,
 		const MocapData& data)
 	{
-		Function tracker{ build_grf_error(data.grf, only_vertical) };
-		MX error { tracker({{"X", all_vars.at("X")}}).at("error") };
-		std::vector<MX> v;
-		v.push_back(
-			return_conditional?
-			error == 0 :
-			error
-		);
-		return v;
+		std::vector<MX> errors;
+		for (int t = 0; t < par::N; ++t)
+		{
+			MX xt = all_vars.at("X")(Slice(), t);
+			for (bool left : {true, false})
+			{
+				DM mocap = DM(data.grf.at(left ? "left" : "right").at(t));
+				MX state = par::system.grf_side(xt, left);
+				MX diff = only_vertical ? mocap(1) - state(1) : mocap - state;
+				errors.push_back(sumsqr(diff));
+			}
+		}
+
+		if (!return_conditional)
+			return errors;
+
+		for (int i = 0; i < errors.size(); ++i)
+			errors[i] = (errors[i] == 0);
+		return errors;
 	}
 
 	std::vector<MX> consistent_velocity(const MXDict& all_vars, bool return_conditionals)
