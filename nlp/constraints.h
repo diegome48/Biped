@@ -95,13 +95,6 @@ namespace nlp
 		bool only_vertical = false,
 		bool return_conditional = true,
 		const MocapData& data = par::mocap_data);
-	inline std::vector<MX> track_grf(const MXDict& all_vars,
-		bool only_vertical = false,
-		bool return_conditional = true,
-		const MocapData& data = par::mocap_data)
-	{
-		return track_grf(all_vars, only_vertical, return_conditional, data);
-	}
 
 	// Constraints velocity to be 0 (useful for static optimization)
 	std::vector<MX> zero_velocity(const MXDict& all_vars, bool return_conditionals = true);
