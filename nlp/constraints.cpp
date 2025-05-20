@@ -240,7 +240,7 @@ namespace nlp
 		return con;
 	}
 
-	std::vector<MX> limit_grf(const MXDict& all_vars)
+	std::vector<MX> bounded_grf(const MXDict& all_vars)
 	{
 		std::vector<MX> cons;
 		for (int t = 0; t < par::N; ++t)
