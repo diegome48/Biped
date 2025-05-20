@@ -196,7 +196,7 @@ namespace body
 		// reports them
 		void report_joint_violation(DM& x, double tol) const;
 
-		// Gives the vertical offset a (non-symbolic) scalar value
+		// Gives the vertical offset a scalar value
 		inline void set_vertical_offset(MX offset) { this->grf_vertical_offset = offset; }
 		inline void set_vertical_offset(DM offset) { this->grf_vertical_offset = MX(offset); }
 		inline void set_vertical_offset(double offset){ this->grf_vertical_offset = MX(offset);}
