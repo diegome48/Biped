@@ -13,11 +13,10 @@ namespace io
 		FixedVectorTS grf_c {DM(3, par::N), par::system.com(X)};
 		for (const auto& entry : grf)
 			grf_c.axis += entry.second.axis;
+
+		grf["c"] = grf_c;
 		if (!par::system.split_grf)
-		{
-			grf["c"] = grf_c;
 			return;
-		}
 
 		FixedVectorTS grf_r{ DM(3, par::N), par::system.rfoot(X) };
 		FixedVectorTS grf_l{ DM(3, par::N), par::system.lfoot(X) };
@@ -30,7 +29,6 @@ namespace io
 				grf_l.axis += entry.second.axis;
 		}
 
-		grf["c"] = grf_c;
 		grf["r"] = grf_r;
 		grf["l"] = grf_l;
 	}
