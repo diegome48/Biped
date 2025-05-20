@@ -5,7 +5,7 @@ namespace io
 {
 	bool startswith(const std::string& str, char c)
 	{
-		return str.rfind(c) == 0;
+		return str.rfind(c, 0) == 0;
 	}
 
 	void add_summed_grf(vec_ts_dict& grf, const DM& X)
