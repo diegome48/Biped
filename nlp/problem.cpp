@@ -266,6 +266,11 @@ namespace nlp
 			this->vars["L"] = opti.variable(par::l_dim, par::N-1);
 			this->vars["R"] = opti.variable(par::r_dim, par::N-1);
 		}
+		if (flags.use_grf_offset)
+		{
+			this->vars["grf_vertical_offset"] = opti.variable(1, 1);
+			par::system.set_vertical_offset(this->vars["grf_vertical_offset"]);
+		}
 
 		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 

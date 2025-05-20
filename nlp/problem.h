@@ -159,6 +159,7 @@ namespace nlp
 		bool dynamic = false;
 		bool track_grf_vector = false;
 		bool track_grf_vertical = false;
+		bool use_grf_offset = false;
 	}
 	default_tracker_flags;
 
