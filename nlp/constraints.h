@@ -79,7 +79,7 @@ namespace nlp
 
 	// Computes all bound-type constraints
 	// Bounds are specified in settings.h
-	std::vector<MX> general_bounds(const MXDict& all_vars, bool bound_grf=false);
+	std::vector<MX> general_bounds(const MXDict& all_vars);
 
 	// Constraints so that the node top has a y-component greater than bottom's.
 	// Applied in the timepoints included by the range Slice

@@ -252,12 +252,9 @@ namespace nlp
 		return cons;
 	}
 
-	std::vector<MX> general_bounds(const MXDict& all_vars, bool bound_grf)
+	std::vector<MX> general_bounds(const MXDict& all_vars)
 	{
 		std::vector<MX> bounds;
-		if (bound_grf)
-			bounds = bounded_grf(all_vars);
-
 		for (int t = 1; t < par::N; ++t)
 		{
 			MX xt = all_vars.at("X")(Slice(), t);
