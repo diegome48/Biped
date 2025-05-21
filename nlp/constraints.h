@@ -74,7 +74,7 @@ namespace nlp
 	// and last positions of the COM
 	MX com_displacement(const MXDict& all_vars, double distance, bool return_conditional = true);
 
-	// Constraint: the maximum vertical grf has to be less than par::max_grf
+	// Constraint: the grf modulus has to be less than par::max_grf
 	std::vector<MX> bounded_grf(const MXDict& all_vars);
 
 	// Computes all bound-type constraints
