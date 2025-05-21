@@ -91,9 +91,11 @@ namespace nlp
 	// Constraints enforcing exact matching of GRF in data.
 	// If vertical_only = false, matches the 3-vector of GRF, if true only the
 	// vertical component
+	// If max_error <= 0, returns the tracking errors. If max_eror > 0, returns
+	// the conditional expressions error^2 < max_error^2
 	std::vector<MX> track_grf(const MXDict& all_vars,
 		bool only_vertical = false,
-		bool return_conditional = true,
+		double max_error = -1,
 		const MocapData& data = par::mocap_data);
 
 	// Constraints velocity to be 0 (useful for static optimization)
