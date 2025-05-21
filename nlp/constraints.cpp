@@ -290,7 +290,7 @@ namespace nlp
 
 	std::vector<MX> track_grf(const MXDict& all_vars,
 		bool only_vertical,
-		bool return_conditional,
+		double max_error,
 		const MocapData& data)
 	{
 		std::vector<MX> errors;
@@ -306,11 +306,12 @@ namespace nlp
 			}
 		}
 
-		if (!return_conditional)
+		if (max_error <= 0.0)
 			return errors;
 
 		for (int i = 0; i < errors.size(); ++i)
-			errors[i] = (errors[i] == 0);
+			errors[i] = (errors[i] <= max_error * max_error);
+
 		return errors;
 	}
 
