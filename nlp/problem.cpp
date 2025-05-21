@@ -67,6 +67,7 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::general_bounds(this->vars));
+		this->opti.subject_to(nlp::bounded_grf(this->vars));
 		this->set_initial_guess(par::linear_guess);
 	}
 	
@@ -88,6 +89,7 @@ namespace nlp
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
+		this->opti.subject_to(nlp::bounded_grf(this->vars));
 		this->opti.subject_to(nlp::on_top(this->vars, thigh_com, shank_com));
 		this->opti.subject_to(nlp::on_top(this->vars, shank_com, heel_com));
 		this->set_initial_guess(guess);
