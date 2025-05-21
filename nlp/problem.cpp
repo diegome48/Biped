@@ -257,7 +257,7 @@ namespace nlp
 		}
 	}
 
-	MocapDataTracker::MocapDataTracker(const TrackerFlags& flags, const DMDict& guess, const MocapData& data, double max_grf_error)
+	MocapDataTracker::MocapDataTracker(const TrackerFlags& flags, const DMDict& guess, const MocapData& data)
 	{
 		assert(!(flags.track_grf_vector && flags.track_grf_vertical) && "Must either track vertical GRF, the complete vector GRF, or neither.");
 		this->problem_name = "Mocap data tracker";

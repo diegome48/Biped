@@ -160,6 +160,7 @@ namespace nlp
 		bool track_grf_vector = false;
 		bool track_grf_vertical = false;
 		bool use_grf_offset = false;
+		double max_grf_error = 10.0;
 	}
 	default_tracker_flags;
 
@@ -169,8 +170,7 @@ namespace nlp
 		MocapDataTracker(
 			const TrackerFlags& flags,
 			const DMDict& guess = par::linear_guess,
-			const MocapData& data = par::mocap_data,
-			double max_allowable_error = 10.0
+			const MocapData& data = par::mocap_data
 		);
 	};
 }
