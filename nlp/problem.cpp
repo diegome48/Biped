@@ -203,8 +203,8 @@ namespace nlp
 	{
 		DM grf = DM(3, par::N);
 
-		for (int t = 0; t < par::N; ++t)
-			for (const body::Node& n : par::system.grf_nodes)
+		for (const body::Node& n : par::system.get_grf_nodes())
+			for (int t = 0; t < par::N; ++t)
 				grf(Slice(), t) += evalf(n.grf(X(Slice(), t))(Slice(0, 3)));
 
 		return grf;
@@ -223,7 +223,7 @@ namespace nlp
 			num_vars.at("L").to_file(par::dirs.at("L"), "txt");
 			this->get_constraint_history().to_file(par::dirs.at("con"), "txt");
 		}
-		if (par::system.grf_nodes.size() != 0)
+		if (par::system.get_grf_nodes().size() != 0)
 			compute_grf(num_vars.at("X")).to_file(par::dirs.at("grf"), "txt");
 	}
 
