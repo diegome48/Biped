@@ -21,7 +21,7 @@ namespace body
 	{
 	private:
 		MX vertical_offset = 0.0;
-		MX s = {};
+		DM s_initial = {};
 	
 	public:
 		const std::string name = "";
@@ -42,14 +42,14 @@ namespace body
 			name(name),
 			seg_count(seg_count),
 			array_weight(weight_from_name(name)),
-			s(MX(s)),
+			s_initial(s),
 			r_i(Slice(7 * seg_i, 7 * seg_i + 3)),
 			p_i(Slice(7 * seg_i + 3, 7 * seg_i + 7)),
 			rdot_i(Slice(7 * seg_count + 6 * seg_i, 7 * seg_count + 6 * seg_i + 3)),
 			w_i(Slice(7 * seg_count + 6 * seg_i + 3, 7 * seg_count + 6 * seg_i + 6)) {}
 
 		// Node::s getter
-		const MX& get_s() const { return this->s; }
+		MX s() const;
 
 		// Coordinates of rdot INSIDE the v vector (not x)
 		Slice rdot_i_v() const;
@@ -104,7 +104,7 @@ namespace body
 		MX grf_h(const MX& x, const MX& fy) const;
 
 		// Sets the vertical offset, updating Node::s as well
-		void set_vertical_offset(const MX& new_offset);
+		void set_vertical_offset(const MX& new_offset) { this->vertical_offset = new_offset; }
 	};
 
 	// Computes the posiitons of nodes in a rectangular grid.
@@ -132,7 +132,7 @@ namespace body
 	}
 
 	std::ostream& operator<<(std::ostream& out, const Node& n);
-	using nodeview = std::vector<std::reference_wrapper<const Node>>;
+	using nodeview = std::vector<std::reference_wrapper<Node>>;
 
 }
 #endif // !NODE_H

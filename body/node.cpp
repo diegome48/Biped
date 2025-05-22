@@ -9,7 +9,7 @@ namespace body
 	{
 		out << "Node (" << n.name << ")";
 		out << "\nsegment id: " << n.r_i.start / 7;
-		out << "\nrelative position: " << n.get_s();
+		out << "\nrelative position: " << n.s();
 		return out;
 	}
 
@@ -49,6 +49,13 @@ namespace body
 		return (1 + tanh(par::grf::tan_steep * x)) / 2;
 	}
 
+	MX Node::s() const
+	{
+		MX offset = MX(3, 1);
+		offset(1) = this->vertical_offset;
+		return this->s_initial + offset;
+	}
+
 	// Coordinates of rdot INSIDE the v vector (not x)
 	Slice Node::rdot_i_v() const
 	{
@@ -84,7 +91,7 @@ namespace body
 		{
 			MX r_cm = X(this->r_i, col);
 			MX A = this->A(X(Slice(), col));
-			r(Slice(), col) = r_cm + mtimes(A, this->s);
+			r(Slice(), col) = r_cm + mtimes(A, this->s());
 		}
 		return r;
 	}
@@ -104,7 +111,7 @@ namespace body
 		{
 			MX A = this->A(X(Slice(), col));
 			MX w = this->w_com(X(Slice(), col));
-			MX vrot = mtimes(A, cross(w, this->s));
+			MX vrot = mtimes(A, cross(w, this->s()));
 			MX vcom = X(this->rdot_i, col);
 			rdot(Slice(), col) = vrot + vcom;
 		}
@@ -144,7 +151,7 @@ namespace body
 			MX fh = grf_h(x, fy);
 			// Force and torque at the center of mass
 			MX f = this->array_weight * vertcat(fh(0), fy, fh(1));
-			MX n = cross(this->s, f);
+			MX n = cross(this->s(), f);
 			grf(Slice(), col) = vertcat(f, n);
 		}
 		return grf;
@@ -200,12 +207,6 @@ namespace body
 		MX vh_norm = norm_2(vh) + par::grf::zero;
 		MX fh = smin(par::grf::mu * fy, par::grf::ch * vh_norm) * (-vh/vh_norm);
 		return fh;
-	}
-
-	void Node::set_vertical_offset(const MX& new_offset)
-	{
-		this->s(1) += new_offset - this->vertical_offset;
-		this->vertical_offset = new_offset;
 	}
 
 	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny)
