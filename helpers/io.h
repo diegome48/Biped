@@ -171,7 +171,7 @@ namespace io
 	//	- joints (json): entry in the system specification file defining the
 	//		joints in the system
 	//	- segments (dict of Segments): The complete parsed segments of the system
-	inline jdict parse_joints(const json& joints, const sdict& segments)
+	inline jdict parse_joints(const json& joints, sdict& segments)
 	{
 		jdict parsed_joints;
 		int seg_count = static_cast<int>(segments.size());
