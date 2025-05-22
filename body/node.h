@@ -102,6 +102,9 @@ namespace body
 		// The model is a horizontal damper limited by a Coulomb friction
 		// Returns a 2D vector containing x and z coordinates
 		MX grf_h(const MX& x, const MX& fy) const;
+
+		// Sets the vertical offset, updating Node::s as well
+		void set_vertical_offset(const MX& new_offset);
 	};
 
 	// Computes the posiitons of nodes in a rectangular grid.

@@ -204,6 +204,12 @@ namespace body
 		return fh;
 	}
 
+	void Node::set_vertical_offset(const MX& new_offset)
+	{
+		this->s(1) += new_offset - this->vertical_offset;
+		this->vertical_offset = new_offset;
+	}
+
 	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny)
 	{
 		std::vector<DM> rs;
