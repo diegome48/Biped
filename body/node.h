@@ -24,7 +24,7 @@ namespace body
 		const double array_weight = 1.0;
 
 		const int seg_count = -1;
-		const DM s = {};
+		const MX s = {};
 
 		const Slice r_i = Slice();
 		const Slice p_i = Slice();
@@ -39,7 +39,7 @@ namespace body
 			name(name),
 			seg_count(seg_count),
 			array_weight(weight_from_name(name)),
-			s(s),
+			s(MX(s)),
 			r_i(Slice(7 * seg_i, 7 * seg_i + 3)),
 			p_i(Slice(7 * seg_i + 3, 7 * seg_i + 7)),
 			rdot_i(Slice(7 * seg_count + 6 * seg_i, 7 * seg_count + 6 * seg_i + 3)),

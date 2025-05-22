@@ -41,11 +41,11 @@ namespace body
 
 		const Node& ni = joint.nodes.first;
 		MX Ai = ni.A(x);
-		DM si_sk = skew(ni.s);
+		MX si_sk = skew(ni.s);
 
 		const Node& nj = joint.nodes.second;
 		MX Aj = nj.A(x);
-		DM sj_sk = skew(nj.s);
+		MX sj_sk = skew(nj.s);
 
 		B(Slice(), ni.rdot_i_v()) = MX::eye(3);
 		B(Slice(), ni.w_i_v()) = -mtimes(Ai, si_sk);
