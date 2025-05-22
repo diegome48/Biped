@@ -404,6 +404,13 @@ namespace body
 		}
 	}
 
+	void Body::set_vertical_offset(const MX& offset)
+	{
+		this->grf_vertical_offset = offset;
+		for (Node& n : this->grf_nodes)
+			n.set_vertical_offset(offset);
+	}
+
 	// Singleton-type access
 	Body& Body::access(const std::string& filename)
 	{
