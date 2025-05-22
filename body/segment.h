@@ -54,9 +54,15 @@ namespace body
 
 		// Returns a Node reference by its name
 		const Node& get_node(const std::string& node_name) const {return this->nodes.at(node_name);};
+		Node& get_node(const std::string& node_name) {return this->nodes.at(node_name);};
 		
 		// Returns the Node reference associated to the center of mass of the Segment instance
+		Node& get_com() { return this->get_node(this->name + "_com"); }
 		const Node& get_com() const { return this->get_node(this->name + "_com"); }
+
+		// COM state shortcuts
+		inline const MX r(const MX& X) { return this->get_com().r(X); }
+		inline const MX rdot(const MX& X) { return this->get_com().rdot(X); }
 		
 		// Computes the mass matrix, including inertia terms (Nikravesh 11.38)
 		DM get_mass_matrix() const;
