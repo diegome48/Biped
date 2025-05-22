@@ -9,7 +9,7 @@ namespace body
 	{
 		out << "Node (" << n.name << ")";
 		out << "\nsegment id: " << n.r_i.start / 7;
-		out << "\nrelative position: " << n.s;
+		out << "\nrelative position: " << n.get_s();
 		return out;
 	}
 
