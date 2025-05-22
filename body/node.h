@@ -84,8 +84,8 @@ namespace body
 
 		// Computes (smooth) numerical model of grf
 		// Accepts optional vertical offset (in local coordinates)
-		MX grf(const MX& X, const MX& v_offset=0.0) const;
-		DM grf(const DM& x, const DM& v_offset=0.0) const { return evalf(this->grf(MX(x), MX(v_offset))); }
+		MX grf(const MX& X) const;
+		DM grf(const DM& x) const { return evalf(this->grf(MX(x))); }
 
 		// Computes vertical component of the grfs, Diego 2024 model
 		MX grf_v_diego_2024(const MX& x) const;
