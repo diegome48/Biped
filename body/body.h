@@ -43,6 +43,8 @@ namespace body
 		DM gravity_force;
 		MX grf_vertical_offset = 0.0;
 
+		nodeview grf_nodes;
+		
 		// Function that maps a vector of controls (u) to the corresponding 
 		// generalized forces, g
 		MX g_u(const MX& x, const MX& u) const;
@@ -67,12 +69,11 @@ namespace body
 		int res_dim;
 		const bool split_grf;
 
-		const nodeview grf_nodes;
 		const nodeview periodic_nodes;
 		const nodeview residual_nodes;
 
 		// Returns a view to all nodes in all segments
-		nodeview get_all_nodes() const;
+		nodeview get_all_nodes();
 
 		// Computes the total mass of the Body
 		double get_mass() const;
@@ -90,20 +91,22 @@ namespace body
 
 		const sdict& get_all_segments() const { return this->segments; }
 		const jdict& get_joints() const { return this->joints; }
+		const nodeview& get_grf_nodes() const { return this->grf_nodes; }
+		const nodeview& get_com_nodes();
 
 		// Finds a reference of a node by name input.
 		// Format must be "<segment_name>_<node_name>"
-		const Node& get_node(const std::string& seg_node) const;
+		const Node& get_node(const std::string& seg_node);
 
 		// Finds a node in the body only by the node's name.
 		// The function looks over all nodes in the body, use get_node if the
 		// segment's name is known.
 		// Returns null pointer when there is no match
-		const Node* find_node(const std::string& node_name) const;
+		const Node* find_node(const std::string& node_name);
 		
 		// Does the body contain the provided node?
 		// Format must be "<segment_name>_<node_name>"
-		bool contains_node(const std::string& seg_node) const;
+		bool contains_node(const std::string& seg_node);
 
 		// Function that computes the TOTAL ground reaction force, this is the
 		// sum of grf over all the grf-marked nodes.
@@ -120,17 +123,17 @@ namespace body
 		DM com(const DM& X) const { return evalf(this->com(MX(X))); }
 
 		// Computes the velocity of the center of mass of the body
-		MX com_v(const MX& X) const;
-		DM com_v(const DM& X) const { return evalf(this->com_v(MX(X))); }
+		MX com_v(const MX& X);
+		DM com_v(const DM& X) { return evalf(this->com_v(MX(X))); }
 		
 		// Returns the center of mass of the right/left foot
-		MX rfoot(const MX& X) const;
-		DM rfoot(const DM& X) const { return evalf(this->rfoot(MX(X))); }
-		MX lfoot(const MX& X) const;
-		DM lfoot(const DM& X) const { return evalf(this->lfoot(MX(X))); }
+		MX rfoot(const MX& X);
+		DM rfoot(const DM& X) { return evalf(this->rfoot(MX(X))); }
+		MX lfoot(const MX& X);
+		DM lfoot(const DM& X) { return evalf(this->lfoot(MX(X))); }
 
 		// Computes the minimum height across all Node s in the Body instance
-		double minimum_height(const DM& X) const;
+		double minimum_height(const DM& X);
 		
 		// Functor that computes applied forces.
 		// Inputs:

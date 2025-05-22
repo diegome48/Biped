@@ -131,7 +131,7 @@ namespace body
 		return g_res;
 	}
 
-	nodeview node_selection(const sdict& segs, const nodelocs& selection)
+	nodeview node_selection(sdict& segs, const nodelocs& selection)
 	{
 		nodeview ns;
 		for (const auto& n_loc : selection)
@@ -209,10 +209,10 @@ namespace body
 		this->acceleration_functor = build_acceleration(*this);
 	}
 
-	nodeview Body::get_all_nodes() const
+	nodeview Body::get_all_nodes()
 	{
 		nodeview ns;
-		for (const auto& s : this->segments)
+		for (auto& s : this->segments)
 			for (const auto& n_name : s.second.get_node_names())
 				ns.push_back(s.second.get_node(n_name));
 		return ns;
@@ -267,14 +267,22 @@ namespace body
 		return x0;
 	}
 
-	const Node& Body::get_node(const std::string& seg_node) const
+	const nodeview& Body::get_com_nodes()
+	{
+		nodeview coms;
+		for (auto& s : this->segments)
+			coms.push_back(s.second.get_com());
+		return coms;
+	}
+
+	const Node& Body::get_node(const std::string& seg_node)
 	{
 		size_t pos = seg_node.find("_");
 		std::string s = seg_node.substr(0, pos);
 		return this->segments.at(s).get_node(seg_node);
 	}
 
-	const Node* Body::find_node(const std::string& node_name) const
+	const Node* Body::find_node(const std::string& node_name)
 	{
 		const static nodeview all_nodes{ this->get_all_nodes() };
 		for (const Node& n : all_nodes)
@@ -289,7 +297,7 @@ namespace body
 		
 	}
 
-	double Body::minimum_height(const DM& X) const
+	double Body::minimum_height(const DM& X) 
 	{
 		double y_min = DBL_MAX;
 		for (const auto& n : this->get_all_nodes())
@@ -320,35 +328,34 @@ namespace body
 		return r_com / M;
 	}
 
-	MX Body::com_v(const MX& X) const
+	MX Body::com_v(const MX& X)
 	{
 		double M{ 0 };
 		MX rdot_com = MX(3, X.size2());
 
-		for (const auto& s : this->segments)
+		for (auto& s : this->segments)
 		{
 			double m = s.second.mass;
-			std::string n_name = s.second.get_name() + "_com";
 			M += m;
-			rdot_com += m * evalf(s.second.get_node(n_name).rdot(X));
+			rdot_com += m * evalf(s.second.rdot(X));
 		}
 
 		return rdot_com / M;
 	}
 
-	MX Body::rfoot(const MX& X) const
+	MX Body::rfoot(const MX& X)
 	{
 		assert(this->contains_node("rfoot_com"));
 		return this->get_node("rfoot_com").r(X);
 	}
 
-	MX Body::lfoot(const MX& X) const
+	MX Body::lfoot(const MX& X)
 	{
 		assert(this->contains_node("lfoot_com"));
 		return this->get_node("lfoot_com").r(X);
 	}
 
-	bool Body::contains_node(const std::string& seg_node) const
+	bool Body::contains_node(const std::string& seg_node)
 	{
 		try
 		{
