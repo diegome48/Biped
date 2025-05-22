@@ -100,21 +100,20 @@ namespace body
 	{
 		MX g = MX(6 * this->seg_count, 1);
 		for (const Node& n : this->grf_nodes)
-			g(n.v_i_v()) += n.grf(x, this->grf_vertical_offset);
+			g(n.v_i_v()) += n.grf(x);
 		return g;
 	}
 
 	MX Body::grf_side(const MX& x, bool left) const
 	{
 		char prefix = left ? 'l' : 'r';
-		nodeview nodes{};
-		for (const Node& n : this->grf_nodes)
-			if (n.name.at(0) == prefix)
-				nodes.push_back(n);
-
 		MX g{ 3, 1 };
-		for (const Node& n : nodes)
-			g += n.grf(x, this->grf_vertical_offset)(Slice(0, 3));
+		for (const Node& n : this->grf_nodes)
+		{
+			if (n.name.at(0) != prefix)
+				continue;
+			g += n.grf(x)(Slice(0, 3));
+		}
 
 		return g;
 	}
