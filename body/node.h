@@ -48,6 +48,9 @@ namespace body
 			rdot_i(Slice(7 * seg_count + 6 * seg_i, 7 * seg_count + 6 * seg_i + 3)),
 			w_i(Slice(7 * seg_count + 6 * seg_i + 3, 7 * seg_count + 6 * seg_i + 6)) {}
 
+		// Node::s getter
+		const MX& get_s() const { return this->s; }
+
 		// Coordinates of rdot INSIDE the v vector (not x)
 		Slice rdot_i_v() const;
 
