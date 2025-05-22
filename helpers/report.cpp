@@ -36,7 +36,7 @@ namespace io
 	vec_ts_dict extract_grf(const DM& X)
 	{
 		vec_ts_dict forces;
-		for (const body::Node& n : par::system.grf_nodes)
+		for (const body::Node& n : par::system.get_grf_nodes())
 		{
 			DM origin = n.r(X);
 			DM axis = n.grf(X)(Slice(0, 3), Slice());
@@ -68,7 +68,7 @@ namespace io
 	vec_ts_dict extract_grm(const DM& X)
 	{
 		vec_ts_dict moments;
-		for (const auto& n : par::system.grf_nodes)
+		for (const auto& n : par::system.get_grf_nodes())
 		{
 			// Computing every node's grm contribution at time t
 			DM axis = n.get().grf(X)(Slice(3, 6), Slice());
@@ -141,14 +141,8 @@ namespace io
 	vec_ts_dict extract_positions(const DM& X)
 	{
 		vec_ts_dict positions;
-		for (const auto& s : par::system.get_all_segments())
-		{
-			for (const auto& node_name : s.second.get_node_names())
-			{
-				const auto& n = s.second.get_node(node_name);
-				positions[node_name] = { n.r(X) };
-			}
-		}
+		for (const body::Node& n : par::system.get_all_nodes())
+				positions[n.name] = { n.r(X) };
 
 		positions["com"] = { par::system.com(X) };
 		return positions;
@@ -157,14 +151,9 @@ namespace io
 	vec_ts_dict extract_velocities(const DM& X)
 	{
 		vec_ts_dict velocities;
-		for (const auto& s : par::system.get_all_segments())
-		{
-			for (const auto& node_name : s.second.get_node_names())
-			{
-				const auto& n = s.second.get_node(node_name);
-				velocities[node_name] = { n.rdot(X), n.r(X) };
-			}
-		}
+
+		for (const body::Node& n : par::system.get_all_nodes())
+			velocities[n.name] = { n.rdot(X), n.r(X) };
 		
 		velocities["com"] = {
 			par::system.com_v(X),
