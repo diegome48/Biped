@@ -19,12 +19,15 @@ namespace body
 	// if given the segment's global coordinates.
 	class Node
 	{
+	private:
+		MX vertical_offset = 0.0;
+		MX s = {};
+	
 	public:
 		const std::string name = "";
 		const double array_weight = 1.0;
 
 		const int seg_count = -1;
-		const MX s = {};
 
 		const Slice r_i = Slice();
 		const Slice p_i = Slice();
