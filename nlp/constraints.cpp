@@ -157,11 +157,8 @@ namespace nlp
 		for (int t = 0; t < par::N; ++t)
 		{
 			MX xt = all_vars.at("X")(Slice(), t);
-			for (const auto& s : par::system.get_all_segments())
-			{
-				const MX p = s.second.get_com().p(xt);
-				cons.push_back(sumsqr(p) - 1.0);
-			}
+			for (const body::Node& n : par::system.get_com_nodes())
+				cons.push_back(sumsqr(n.p(xt)) - 1.0);
 		}
 
 		if (!return_conditionals) return cons;
@@ -255,14 +252,10 @@ namespace nlp
 	std::vector<MX> general_bounds(const MXDict& all_vars)
 	{
 		std::vector<MX> bounds;
-		for (int t = 1; t < par::N; ++t)
+		for (body::Node& com_node : par::system.get_com_nodes())
 		{
-			MX xt = all_vars.at("X")(Slice(), t);
-			for (const auto& s : par::system.get_all_segments())
-			{
-				MX rcom{ s.second.get_com().r(xt) };
-				bounds.push_back(Opti::bounded(par::rlb, rcom, par::rub));
-			}
+			MX rcom{ com_node.r(all_vars.at("X")) };
+			bounds.push_back(Opti::bounded(par::rlb, rcom, par::rub));
 		}
 
 		if (!all_vars.count("U"))
