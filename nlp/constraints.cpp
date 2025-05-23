@@ -258,6 +258,12 @@ namespace nlp
 			bounds.push_back(Opti::bounded(par::rlb, rcom, par::rub));
 		}
 
+		if (all_vars.count("grf_vertical_offset"))
+		{
+			MX offset = all_vars.at("grf_vertical_offset");
+			bounds.push_back(Opti::bounded(par::grf_offset_lb, offset, par::grf_offset_ub));
+		}
+
 		if (!all_vars.count("U"))
 			return bounds;
 

@@ -43,6 +43,11 @@ namespace par
 	// Bound vectors of the controls
 	const static DM ulb = - max_control * DM::ones(u_dim);
 	const static DM uub =   max_control * DM::ones(u_dim);
+
+	// Bounds of the vertical offset for the grf nodes
+	constexpr double grf_offset_lb = 0.0;
+	constexpr double grf_offset_ub = 0.05;
+
 	// Maximum grf modulus
 	const static double max_grf = max_grf_ratio * 9.81 * system.get_mass();
 	
