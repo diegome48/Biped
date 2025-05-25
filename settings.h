@@ -68,9 +68,9 @@ namespace par
 	namespace grf
 	{
 		constexpr bool strict = true;
-		constexpr double k = 1e4;
-		constexpr double cv = 5e4;
-		constexpr double ch = 5e4;
+		constexpr double k = 1e5;
+		constexpr double cv = 1e5;
+		constexpr double ch = 1e5;
 		constexpr double mu = 1.0;
 		constexpr double zero = 1e-10;
 		constexpr double tan_steep = 100;
