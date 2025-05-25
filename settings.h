@@ -40,7 +40,7 @@ namespace par
 	constexpr double max_grf_ratio = 3.0;
 
 	// Defining feasible box for translational coordinates
-	const static DM rlb = { -3.0, -0.5, -3.0 };
+	const static DM rlb = { -3.0, -0.1, -3.0 };
 	const static DM rub = { 3.0, 3.0, 3.0 };
 
 	// Are we normalizing quaternions before computing rotation matrices?
