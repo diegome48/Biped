@@ -13,7 +13,7 @@ namespace alg
 	constexpr int vel_dim = 6;
 
 	// Computes the rotation matrix A from the Euler parameters/quaternions p
-	inline const MX rotation_matrix(const MX& p)
+	inline MX rotation_matrix(const MX& p)
 	{
 		const auto& e0 = p(0);
 		const auto& e = p(Slice(1, 4));
