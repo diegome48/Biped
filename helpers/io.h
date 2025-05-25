@@ -152,6 +152,7 @@ namespace io
 	}
 
 	// Parses the joint type from spring into enum (body::Joint::joint_type)
+	// Reminder: cannot use cpp switches with std::string
 	inline body::Joint::joint_type parse_joint_type(const std::string& type_s)
 	{
 		if (type_s == "spherical")
