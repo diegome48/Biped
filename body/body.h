@@ -201,8 +201,8 @@ namespace body
 
 		// Gives the vertical offset a scalar value
 		void set_vertical_offset(const MX& offset);
-		inline void set_vertical_offset(const DM& offset) { this->set_vertical_offset(MX(offset)); }
-		inline void set_vertical_offset(double offset){ this->set_vertical_offset(MX(offset)); }
+		void set_vertical_offset(const DM& offset) { this->set_vertical_offset(MX(offset)); }
+		void set_vertical_offset(double offset){ this->set_vertical_offset(MX(offset)); }
 
 		// Vertical offset getter
 		inline MX get_vertical_offset() { return this->grf_vertical_offset; }
