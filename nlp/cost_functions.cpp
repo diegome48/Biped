@@ -13,6 +13,20 @@ namespace nlp
 		return cost;
 	}
 
+	MX body_com_tracking_error(const MXDict& all_vars, const io::matrix_dict& markers)
+	{
+		assert(markers.find("com") != markers.end() && "marker matrix dictionary does not contain a \"com\" entry");
+		MX error = 0;
+		for (int i = 0; i < par::N; ++i)
+		{
+			MX xt = all_vars.at("X")(Slice(), i);
+			MX r_state = par::system.com(xt);
+			DM r_marker{ markers.at("com")[i] };
+			error += sumsqr(r_state - r_marker);
+		}
+		return error;
+	}
+
 	MX marker_tracking_error(const MXDict& all_vars, const io::matrix_dict& markers, bool missing_marker_panic)
 	{
 		MX error = 0;
@@ -20,16 +34,24 @@ namespace nlp
 		{
 			assert(k_v.second.size() == par::N && "Vectors in the Mocap data file do not have matching lengths.");
 			std::string node_name = k_v.first;
-			const body::Node* n = par::system.find_node(node_name);
-			if (!n && node_name != "com")
+			if (node_name == "com")
+			{
+				error += body_com_tracking_error(all_vars, markers);
 				continue;
+			}
+
+			const body::Node* n = par::system.find_node(node_name);
+			if (!n)
+			{
+				if (missing_marker_panic)
+					throw std::invalid_argument("Marker \"" + node_name + "\" is not found in body.");
+				continue;
+			}
+
 			for (int i = 0; i < par::N; ++i)
 			{
 				MX xt = all_vars.at("X")(Slice(), i);
-				MX r_state = (node_name == "com") ?
-					par::system.com(xt) :
-					n->r(xt);
-
+				MX r_state = n->r(xt);
 				DM r_marker{ k_v.second[i] };
 				error += sumsqr(r_state - r_marker);
 			}
