@@ -92,7 +92,7 @@ namespace body
 		const sdict& get_all_segments() const { return this->segments; }
 		const jdict& get_joints() const { return this->joints; }
 		const nodeview& get_grf_nodes() const { return this->grf_nodes; }
-		const nodeview& get_com_nodes();
+		nodeview get_com_nodes();
 
 		// Finds a reference of a node by name input.
 		// Format must be "<segment_name>_<node_name>"

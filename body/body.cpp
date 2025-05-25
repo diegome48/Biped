@@ -267,7 +267,7 @@ namespace body
 		return x0;
 	}
 
-	const nodeview& Body::get_com_nodes()
+	nodeview Body::get_com_nodes()
 	{
 		nodeview coms;
 		for (auto& s : this->segments)
