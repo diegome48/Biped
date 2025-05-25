@@ -61,8 +61,8 @@ namespace body
 		const Node& get_com() const { return this->get_node(this->name + "_com"); }
 
 		// COM state shortcuts
-		inline const MX r(const MX& X) { return this->get_com().r(X); }
-		inline const MX rdot(const MX& X) { return this->get_com().rdot(X); }
+		const MX r(const MX& X) { return this->get_com().r(X); }
+		const MX rdot(const MX& X) { return this->get_com().rdot(X); }
 		
 		// Computes the mass matrix, including inertia terms (Nikravesh 11.38)
 		DM get_mass_matrix() const;
