@@ -67,7 +67,6 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::general_bounds(this->vars));
-		this->opti.subject_to(nlp::bounded_grf(this->vars));
 		this->set_initial_guess(par::linear_guess);
 	}
 	
