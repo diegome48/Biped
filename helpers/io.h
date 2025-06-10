@@ -132,10 +132,13 @@ namespace io
 		{
 			std::string seg_name = entry.key();
 			auto seg_data = entry.value();
-			double mass = seg_data["mass"];
-			std::vector<double> Jii = seg_data["Jii"];
-			body::vdict x0 = seg_data["x0"];
-			body::vdict node_dict = seg_data["nodes"];
+			double mass = seg_data["mass"] * total_mass;
+			vec Jii = seg_data["Jii"];
+			Jii = scale(Jii, total_mass);
+			vdict x0 = seg_data["x0"];
+			x0 = scale(x0, length_scale);
+			vdict node_dict = seg_data["nodes"];
+			node_dict = scale(node_dict, length_scale);
 
 			std::map<std::string, body::Node> nodes;
 			// Adding manually specified nodes
@@ -155,9 +158,12 @@ namespace io
 			if (segments_with_arrays.find(seg_name) != segments_with_arrays.end())
 			{
 				auto array_data = j["grf_arrays"][seg_name];
-				std::vector<double> o = array_data["o"];
-				std::vector<double> x = array_data["x"];
-				std::vector<double> y = array_data["y"];
+				vec o = array_data["o"];
+				o = scale(o, length_scale);
+				vec x = array_data["x"];
+				x = scale(x, length_scale);
+				vec y = array_data["y"];
+				y = scale(y, length_scale);
 				int nx = array_data["nx"];
 				int ny = array_data["ny"];
 				const auto& node_positions = body::rectangular_grid(o, x, y, nx, ny);
