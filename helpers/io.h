@@ -2,6 +2,7 @@
 #define IO_HELPER_HPP
 
 #include "body/body.h"
+#include "settings.h"
 #include <nlohmann/json.hpp>
 #include <map>
 #include <fstream>
