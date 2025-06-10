@@ -17,6 +17,10 @@ namespace io
 	using body::nodelocs;
 	using matrix_dict = std::map<std::string, std::vector<std::vector<double>>>;
 	
+	// All input heights are given in m for a participant of height REF_HEIGHT.
+	// Different heights are linearly scaled.
+	constexpr double REF_HEIGHT = 1.75;
+	
 	// Reads a json file from a filename
 	inline json read_json(const std::string& filename)
 	{
@@ -92,6 +96,11 @@ namespace io
 	// Parses segments from the complete system-specifying json file j
 	inline sdict parse_segments(const json& j)
 	{
+		json mocap{ read_json(par::dirs.at("mocap")) };
+		double total_mass = mocap.at("mass");
+		double length_scale = mocap.at("height") / REF_HEIGHT;
+
+
 		sdict parsed_segs;
 		const int size = static_cast<int>(j["segments"].size());
 
