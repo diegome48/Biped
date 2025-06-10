@@ -19,7 +19,7 @@ namespace io
 	using body::nodelocs;
 	using vec = std::vector<double>;
 	using matrix_dict = std::map<std::string, std::vector<vec>>;
-	
+
 	// All input heights are given in m for a participant of height REF_HEIGHT.
 	// Different heights are linearly scaled.
 	constexpr double REF_HEIGHT = 1.75;
