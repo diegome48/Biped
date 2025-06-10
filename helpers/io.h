@@ -14,9 +14,11 @@ namespace io
 	using nlohmann::json;
 	using body::body_input;
 	using body::sdict;
+	using body::vdict;
 	using body::jdict;
 	using body::nodelocs;
-	using matrix_dict = std::map<std::string, std::vector<std::vector<double>>>;
+	using vec = std::vector<double>;
+	using matrix_dict = std::map<std::string, std::vector<vec>>;
 	
 	// All input heights are given in m for a participant of height REF_HEIGHT.
 	// Different heights are linearly scaled.
@@ -67,9 +69,9 @@ namespace io
 
 
 	// Reads a map of <string, vector<double>> entries from json format
-	inline body::vdict read_vector_dict(const json& j)
+	inline vdict read_vector_dict(const json& j)
 	{
-		body::vdict vd;
+		vdict vd;
 		for (const auto& entry : j.items())
 		{
 			vd[entry.key()] = {};
@@ -80,7 +82,7 @@ namespace io
 		return vd;
 	}
 
-	inline body::vdict read_vector_dict(const std::string& filename)
+	inline vdict read_vector_dict(const std::string& filename)
 	{
 		return read_vector_dict(read_json(filename));
 	}
@@ -94,17 +96,17 @@ namespace io
 		return oss.str();
 	}
 
-	inline std::vector<double> scale(const std::vector<double>& vec, double factor)
+	inline vec scale(const vec& vector, double factor)
 	{
-		std::vector<double> scaled;
-		for (double scalar : vec)
+		vec scaled;
+		for (double scalar : vector)
 			scaled.push_back(scalar * factor);
 		return scaled;
 	}
 
-	inline body::vdict scale(const body::vdict& vec_dict, double factor)
+	inline vdict scale(const vdict& vec_dict, double factor)
 	{
-		body::vdict scaled;
+		vdict scaled;
 		for (const auto& k_v : vec_dict)
 			scaled[k_v.first] = scale(k_v.second, factor);
 		return scaled;
@@ -218,7 +220,7 @@ namespace io
 				segments.at(seg_i).get_node(node_i),
 				segments.at(seg_j).get_node(node_j)
 			};
-			body::vdict vecs = joint_data["vecs"];
+			vdict vecs = joint_data["vecs"];
 			
 			body::Joint joint = body::Joint(j_name, j_type, nodes, vecs, u_index);
 			parsed_joints.insert(std::make_pair(j_name, joint));
@@ -284,7 +286,7 @@ namespace io
 	// Extracts a time vector stored in a json file (trajectory file).
 	// The entry must have a string key "t" and be expressed as a list of 
 	// numerics
-	inline std::vector<double> time(const std::string& trajectory_file)
+	inline vec time(const std::string& trajectory_file)
 	{
 		return read_json(trajectory_file)["t"];
 	}
