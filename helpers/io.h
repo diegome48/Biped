@@ -93,6 +93,22 @@ namespace io
 		return oss.str();
 	}
 
+	inline std::vector<double> scale(const std::vector<double>& vec, double factor)
+	{
+		std::vector<double> scaled;
+		for (double scalar : vec)
+			scaled.push_back(scalar * factor);
+		return scaled;
+	}
+
+	inline body::vdict scale(const body::vdict& vec_dict, double factor)
+	{
+		body::vdict scaled;
+		for (const auto& k_v : vec_dict)
+			scaled[k_v.first] = scale(k_v.second, factor);
+		return scaled;
+	}
+
 	// Parses segments from the complete system-specifying json file j
 	inline sdict parse_segments(const json& j)
 	{
