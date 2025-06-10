@@ -4,7 +4,8 @@
 int main()
 {
 	using namespace casadi;
-	nlp::MocapDataTracker mocap_tracker{ false };
+	nlp::TrackerFlags flags{ false, true, false, true };
+	nlp::MocapDataTracker mocap_tracker{ flags };
 	mocap_tracker.solve();
 
 	DM X = mocap_tracker.value("X");
