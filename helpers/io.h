@@ -117,7 +117,7 @@ namespace io
 	{
 		json mocap{ read_json(par::dirs.at("mocap")) };
 		double total_mass = mocap.at("mass");
-		double length_scale = static_cast<double>(mocap.at("height")) / REF_HEIGHT;
+		double length_scale = mocap.at("height").template get<double>() / REF_HEIGHT;
 
 		sdict parsed_segs;
 		const int size = static_cast<int>(j["segments"].size());
@@ -131,7 +131,7 @@ namespace io
 		{
 			std::string seg_name = entry.key();
 			auto seg_data = entry.value();
-			double mass = static_cast<double>(seg_data["mass"]) * total_mass;
+			double mass = seg_data["mass"].template get<double>() * total_mass;
 			vec Jii = seg_data["Jii"];
 			Jii = scale(Jii, total_mass);
 			vdict x0 = seg_data["x0"];
