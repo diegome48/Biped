@@ -286,6 +286,7 @@ namespace io
 		};
 	}
 
+	// Struct containing all relevant information from a Mocap file
 	struct MocapData
 	{
 		double T;
