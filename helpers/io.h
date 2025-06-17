@@ -286,12 +286,12 @@ namespace io
 		};
 	}
 
-	// Extracts a time vector stored in a json file (trajectory file).
+	// Extracts a time vector stored in a json file (mocap file).
 	// The entry must have a string key "t" and be expressed as a list of 
 	// numerics
-	inline vec time(const std::string& trajectory_file)
+	inline vec time(const std::string& mocap_file)
 	{
-		return read_json(trajectory_file)["t"];
+		return read_json(mocap_file)["t"];
 	}
 
 	struct MocapData
