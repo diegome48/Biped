@@ -188,7 +188,7 @@ namespace body
 		periodic_nodes(node_selection(this->segments, in.periodic_nodes)),
 		grf_nodes(node_selection(this->segments, in.grf_nodes)),
 		seg_count(static_cast<int>(this->segments.size())),
-		residual_nodes(node_selection(this->segments, in.residual_nodes)),
+		residual_nodes(node_selection(this->segments, in.residual_nodes))
 	{
 		// Constraint-related
 		std::vector<Function> joint_functors = get_all_functors(joints);
