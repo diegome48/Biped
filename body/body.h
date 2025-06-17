@@ -57,7 +57,7 @@ namespace body
 		friend Function build_app_forces(const Body& body);
 
 		// Only (private) constructor and destructor, not intended to be
-		// acessed directly
+		// acessed directly (Singleton pattern, see access() method)
 		Body(const body_input& in);
 		~Body() = default;
 
