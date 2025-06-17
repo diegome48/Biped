@@ -22,7 +22,7 @@ namespace par
 		{ "body", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\body.json" },
 		// TODO restore
 		//{ "mocap", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\mocap.json" }
-		{ "mocap", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\mocap_small.json" }
+		{ "mocap", "C:\\Users\\GW10SX\\OneDrive - Aalborg Universitet\\Documents\\CasADi\\Biped\\mocap_standing.json" }
 	};
 
 	using DM = casadi::DM;
