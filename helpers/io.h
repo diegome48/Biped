@@ -271,10 +271,9 @@ namespace io
 		return nl;
 	}
 
-	// Parses joints from the complete system-specifying json file j
+	// Parses the input to create a body from the complete, system-specifying json file j
 	inline body::body_input read_body(const std::string& filename)
 	{
-		
 		json j = read_json(filename);
 		sdict segments = parse_segments(j);
 
