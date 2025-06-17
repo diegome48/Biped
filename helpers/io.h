@@ -284,7 +284,6 @@ namespace io
 			find_grf_nodes(j["grf_nodes"], segments),
 			parse_nodelocs(j["periodic_nodes"]),
 			parse_nodelocs(j["residuals"]),
-			j["split_grf"]
 		};
 	}
 

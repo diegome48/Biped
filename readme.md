@@ -11,7 +11,6 @@ At its base level, `body.json` must contain the following entries
  - `"grf_arrays"`: Nodes that are meant to interact with the ground, specified in rectangular arrays. 
  - `"periodic_nodes"`: Nodes that are required to be in the same state at the beginning and end of the simulation, if this applies.
  - `"residuals"`: Nodes at which residual forces are applied. If residuals are allowed in the OC problem, a 6 degree of freedom generalized force is applied at the node.
- - `"split_grf"`: Boolean. If true, the ground reaction forces are split between left and right sides of the body; otherwise all ground reaction forces are summed into a single vector. TODO describe how they are split left from right
 
 The values of the base-level entries are a lists containing definitions for all the elements of the associated key in the system. This means that the key "segments" has an associated value of a list of segment definitions.
 

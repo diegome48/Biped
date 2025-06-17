@@ -31,6 +31,7 @@ namespace par
 
 	// Are we using motion capture data
 	constexpr bool use_mocap = true;
+	constexpr bool split_grf = false;
 	constexpr double distance = 1.0;
 
 	// Maximum control torque (Nm)

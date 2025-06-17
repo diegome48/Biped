@@ -15,7 +15,7 @@ namespace io
 			grf_c.axis += entry.second.axis;
 
 		grf["c"] = grf_c;
-		if (!par::system.split_grf)
+		if (!par::split_grf)
 			return;
 
 		FixedVectorTS grf_r{ DM(3, par::N), par::system.rfoot(X) };
@@ -49,7 +49,7 @@ namespace io
 
 	void add_summed_grm(vec_ts_dict& grm, const DM& X)
 	{
-		if (!par::system.split_grf) return;
+		if (!par::split_grf) return;
 
 		FixedVectorTS grm_r { DM(3, par::N), par::system.rfoot(X)};
 		FixedVectorTS grm_l { DM(3, par::N), par::system.lfoot(X)};
@@ -191,7 +191,7 @@ namespace io
 	std::map<std::string, double> Report::get_params() const
 	{
 		return {
-			{"split_grf", par::system.split_grf},
+			{"split_grf", par::split_grf},
 			{"ti", par::ti},
 			{"tf", par::tf},
 			{"N", par::N},

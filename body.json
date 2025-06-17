@@ -230,6 +230,5 @@
   ],
   "residuals": [
     [ "pelvis", "com" ]
-  ],
-  "split_grf": true
+  ]
 }

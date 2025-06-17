@@ -26,7 +26,6 @@ namespace body
 		nodelocs grf_nodes;
 		nodelocs periodic_nodes;
 		nodelocs residual_nodes;
-		bool split_grf;
 	};
 
 	// Class Body represents a set of rigid bodies and the joints and forces that
@@ -67,7 +66,6 @@ namespace body
 		int seg_count;
 		int constraint_count;
 		int res_dim;
-		const bool split_grf;
 
 		const nodeview periodic_nodes;
 		const nodeview residual_nodes;
