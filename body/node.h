@@ -29,6 +29,7 @@ namespace body
 
 		const int seg_count = -1;
 
+		// Indices of the vectors defining the state, inside a state vector
 		const Slice r_i = Slice();
 		const Slice p_i = Slice();
 		const Slice rdot_i = Slice();
