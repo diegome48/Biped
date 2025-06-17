@@ -87,9 +87,16 @@ namespace body
 		// column vector, initial system state x0
 		const DM get_initial_state() const;
 
+		// Const reference to all segments contained in the body
 		const sdict& get_all_segments() const { return this->segments; }
+
+		// Const reference to all joints contained in the body
 		const jdict& get_joints() const { return this->joints; }
+
+		// Const reference to all GRF-perceiving nodes
 		const nodeview& get_grf_nodes() const { return this->grf_nodes; }
+		
+		// Reference to the center of mass nodes
 		nodeview get_com_nodes();
 
 		// Finds a reference of a node by name input.
