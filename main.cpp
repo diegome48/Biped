@@ -1,16 +1,6 @@
 #include "nlp/problem.h"
+#include "helpers/direct_state_manipulation.h"
 #include <casadi/casadi.hpp>
-
-void sink(casadi::DM& X, double height)
-{
-	for (int i = 0; i < par::N; ++i)
-	{
-		for (int b = 0; b < par::system.seg_count; ++b)
-		{
-			X(7 * b + 1, i) -= height;
-		}
-	}
-}
 
 int main()
 {
@@ -20,7 +10,7 @@ int main()
 	ik.solve();
 
 	DMDict guess = { {"X", ik.value("X")} };
-	sink(guess["X"], 0.2);
+	nlp::sink(guess["X"], 0.2);
 	nlp::TrackerFlags flags{ false, true, false, true };
 	nlp::MocapDataTracker static_tracker{ flags, guess };
 	static_tracker.solve();
