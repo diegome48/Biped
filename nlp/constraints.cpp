@@ -106,49 +106,6 @@ namespace nlp
 		return cons;
 	}
 
-	MX differential_velocity(const MX& X, bool add_padding=true)
-	{
-		MX V{ par::v_dim, par::N + add_padding - 1};
-		for (int t = 0; t < par::N-1; ++t)
-		{
-			MX qa = X(Slice(0, par::q_dim), t);
-			MX qb = X(Slice(0, par::q_dim), t+1);
-			MX qdot = (qb - qa) / par::h;
-			V(Slice(), t) = alg::qdot_to_v(qa, qdot);
-		}
-		
-		if (add_padding)
-		{
-			V(Slice(), par::N - 1) = V(Slice(), par::N - 2);
-		}
-
-		return V;
-	}
-
-	DM differential_velocity(const DM& X, bool add_padding = true)
-	{
-		return evalf(differential_velocity(MX(X), add_padding));
-	}
-
-	void make_velocity_consistent(DM& X)
-	{
-		const static Slice vi = Slice(par::q_dim, par::x_dim);
-		X(vi, Slice()) = differential_velocity(X, true);
-	}
-
-	void make_grf_consistent(DM& X, const DM& R)
-	{
-		for (int t = 0; t < par::N-1; ++t)
-		{
-			double pen = R(1, t).scalar() / par::grf::k;
-			for (int i = 0; i < par::system.seg_count; ++i)
-				X(7*i + 1, t) -= pen;
-		}
-		double pen = R(1, par::N - 2).scalar() / par::grf::k;
-		for (int i = 0; i < par::system.seg_count; ++i)
-			X(7 * i + 1, par::N-1) -= pen;
-	}
-
 	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
 		bool return_conditionals)
 	{
