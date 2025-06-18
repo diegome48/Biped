@@ -62,8 +62,17 @@ namespace nlp
 	// Velocities are approximated linearly, v = T * (qb-qa)/h
 	inline void make_velocity_consistent(DM& X)
 	{
-		const static Slice vi = Slice(par::q_dim, par::x_dim);
+		int q_dim = 7 * static_cast<int>(X.size1()) / 13;
+		Slice vi = Slice(q_dim, X.size1());
 		X(vi, Slice()) = differential_velocity(X, true);
+	}
+
+	// Sets the velocity components of X to zero
+	inline void make_velocity_zero(DM& X) 
+	{ 
+		int x_dim = static_cast<int>(X.size1());
+		int q_dim = 7 * x_dim / 13;
+		X(Slice(q_dim, x_dim), Slice()) = 0;
 	}
 
 	// Translates the body in the vertical axis so that the vertical reaction 
