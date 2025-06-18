@@ -58,13 +58,6 @@ namespace nlp
 	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
-	
-
-	// Translates the body in the vertical axis so that the vertical reaction 
-	// forces in the ouput are equal to the vertical grf in the input plus the
-	// vertical component of the provided residual forces
-	void make_grf_consistent(DM& X, const DM& R);
-
 	// A vector of equality constraints containing the tasks of the simulation
 	std::vector<MX> task_constraints(const MXDict& all_vars, bool return_conditionals = true);
 

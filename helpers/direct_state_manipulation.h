@@ -50,12 +50,17 @@ namespace nlp
 		return evalf(differential_velocity(MX(X), add_padding));
 	}
 
+	// Modifies the velocities in X so they are consistent with the positions
+	// Velocities are approximated linearly, v = T * (qb-qa)/h
 	inline void make_velocity_consistent(DM& X)
 	{
 		const static Slice vi = Slice(par::q_dim, par::x_dim);
 		X(vi, Slice()) = differential_velocity(X, true);
 	}
 
+	// Translates the body in the vertical axis so that the vertical reaction 
+	// forces in the ouput are equal to the vertical grf in the input plus the
+	// vertical component of the provided residual forces
 	inline void make_grf_consistent_by_sinking(DM& X, const DM& R)
 	{
 		for (int t = 0; t < par::N - 1; ++t)
