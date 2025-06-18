@@ -27,6 +27,14 @@ namespace nlp
 		}
 	}
 
+	// Computes the differential velocity, this is the velocity computed by
+	// differentiating the positional cordinates in X (as opposed to the
+	// velocity variables in X).
+	// Differentiation is linear.
+	// Inputs:
+	//  - X: state matrix. Rows corresponding to velocity are ignored.
+	//  - add_padding: if true, the last timepoint is duplicated, so that the
+	//		output velocities have the same columns as X.
 	inline MX differential_velocity(const MX& X, bool add_padding = true)
 	{
 		MX V{ par::v_dim, par::N + add_padding - 1 };
