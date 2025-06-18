@@ -2,6 +2,7 @@
 #include "cost_functions.h"
 #include "body/params.h"
 #include "dynamics.h"
+#include "helpers/direct_state_manipulation.h"
 
 namespace nlp
 {
