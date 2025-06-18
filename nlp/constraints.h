@@ -58,9 +58,7 @@ namespace nlp
 	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
-	// Modifies the velocities in X so they are consistent with the positions
-	// Velocities are approximated linearly, v = T * (qb-qa)/h
-	void make_velocity_consistent(DM& X);
+	
 
 	// Translates the body in the vertical axis so that the vertical reaction 
 	// forces in the ouput are equal to the vertical grf in the input plus the

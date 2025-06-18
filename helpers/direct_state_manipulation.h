@@ -45,19 +45,18 @@ namespace nlp
 
 		return V;
 	}
-
 	inline DM differential_velocity(const DM& X, bool add_padding = true)
 	{
 		return evalf(differential_velocity(MX(X), add_padding));
 	}
 
-	void make_velocity_consistent(DM& X)
+	inline void make_velocity_consistent(DM& X)
 	{
 		const static Slice vi = Slice(par::q_dim, par::x_dim);
 		X(vi, Slice()) = differential_velocity(X, true);
 	}
 
-	void make_grf_consistent_by_sinking(DM& X, const DM& R)
+	inline void make_grf_consistent_by_sinking(DM& X, const DM& R)
 	{
 		for (int t = 0; t < par::N - 1; ++t)
 		{
