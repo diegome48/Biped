@@ -78,6 +78,7 @@ namespace par
 	constexpr fd_integration_method fd_integration = RK4;
 	constexpr int integration_substeps = 5;
 
+	// Constants specifying the GRF kinematic model
 	namespace grf
 	{
 		constexpr bool strict = true;
