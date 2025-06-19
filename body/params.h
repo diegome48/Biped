@@ -17,28 +17,33 @@ namespace par
 	using DMDict = casadi::DMDict;
 	using Slice = casadi::Slice;
 
-	// SIMULATION PARAMETERS
+	// Mocap: MocapData containing the experimental measures relevant to the 
+	// simulation
 	const static io::MocapData mocap_data = use_mocap ?
 		io::MocapData::from_json(dirs.at("mocap")) : 
 		io::MocapData{};
-
+	
+	// Time-vector populated for convenience
 	const static std::vector<double> t = use_mocap ? 
 		alg::linspace(0.0, mocap_data.T, mocap_data.N) :
 		alg::linspace(0.0, 1.0, 256);
-	
-	const static int N = static_cast<int>(t.size());
 	const static double ti = t.front();
 	const static double tf = t.back();
+
+	// Number of time points and time-delta
+	const static int N = static_cast<int>(t.size());
 	const static double h = (tf - ti) / N;
 
-	// PHYSICAL SYSTEM
+	// Accessing/creating the Body physical system
 	static body::Body& system = body::Body::access(dirs.at("body"));
-	const static int q_dim = 7 * system.seg_count;
-	const static int v_dim = 6 * system.seg_count;
-	const static int x_dim = q_dim + v_dim;
-	const static int u_dim = system.u_dim;	// Number of controls
-	const static int l_dim = system.constraint_count; // Number of physical constraints
-	const static int r_dim = system.res_dim; // Total DOF of the residuals
+
+	// Dimensions of the different states and controls
+	const static int q_dim = 7 * system.seg_count;		// Number of positional states
+	const static int v_dim = 6 * system.seg_count;		// Number of velocity states
+	const static int x_dim = q_dim + v_dim;				// Number of states
+	const static int u_dim = system.u_dim;				// Number of controls
+	const static int l_dim = system.constraint_count;	// Number of physical constraints
+	const static int r_dim = system.res_dim;			// Number of residual controls
 
 	// Bound vectors of the controls
 	const static DM ulb = - max_control * DM::ones(u_dim);
@@ -57,7 +62,7 @@ namespace par
 			{"U", DM::ones(u_dim, N - 1)},
 			{"L", DM::ones(l_dim, N - 1)},
 			{"R", DM::ones(r_dim, N - 1)}
-		};
+	};
 
 	// Cost function's normalization constant
 	const static double control_norm = 1 / (max_control / 2.0);
