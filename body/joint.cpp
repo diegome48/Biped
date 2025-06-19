@@ -26,9 +26,36 @@ namespace body
 		}
 	}
 
+	std::string j_type_repr(const Joint::joint_type type)
+	{
+		switch (type)
+		{
+		case Joint::spherical:
+			return "spherical";
+			break;
+		case Joint::universal:
+			return "universal";
+			break;
+		case Joint::revolute:
+			return "revolute";
+			break;
+		case Joint::normal:
+			return "normal";
+			break;
+		default:
+			break;
+		}
+	}
+
+	std::ostream& operator<<(std::ostream& out, const Joint::joint_type type)
+	{
+		out << j_type_repr(type);
+		return out;
+	}
+
 	std::ostream& operator<<(std::ostream& out, const Joint& j)
 	{
-		out << "Joint: " << j.name << "; DOF: " << dof(j.j_type);
+		out << "Joint: " << j.name << "; Type: " << j.type;
 		return out;
 	}
 
@@ -161,7 +188,7 @@ namespace body
 
 	Function build_constraint(const Joint& joint)
 	{
-		switch (joint.j_type)
+		switch (joint.type)
 		{
 		case Joint::spherical:
 			return get_spherical_functor(joint);
@@ -191,7 +218,7 @@ namespace body
 		MX Aj = j.nodes.second.A(x);
 
 		// Note: all "vecs" in a joint instance are unit vectors
-		switch (j.j_type)
+		switch (j.type)
 		{
 		case Joint::revolute:
 			m = u * mtimes(Ai, j.vecs.ni);
@@ -243,7 +270,7 @@ namespace body
 		dof(body::dof(j_type)),
 		seg_count(nodes.first.seg_count),
 		name(name),
-		j_type(j_type),
+		type(j_type),
 		nodes(nodes.first, nodes.second),
 		vecs(parse_joint_vecs(vecs)),
 		u_slice(Slice(u_index, u_index + this->dof)),
