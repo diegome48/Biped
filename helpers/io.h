@@ -272,9 +272,8 @@ namespace io
 	}
 
 	// Parses the input to create a body from the complete, system-specifying json file j
-	inline body::body_input read_body(const std::string& filename)
+	inline body::body_input read_body(const json j)
 	{
-		json j = read_json(filename);
 		sdict segments = parse_segments(j);
 
 		return body::body_input{
@@ -285,6 +284,7 @@ namespace io
 			parse_nodelocs(j["residuals"]),
 		};
 	}
+	inline body::body_input read_body(const std::string& filename){return read_body(read_json(filename));}
 
 	// Struct containing all relevant information from a Mocap file
 	struct MocapData
