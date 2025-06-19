@@ -154,6 +154,7 @@ namespace nlp
 		);
 	};
 
+	// Settings containing information about the behaviour of MocapDataTracker
 	constexpr struct TrackerSettings
 	{
 		bool dynamic = false;
