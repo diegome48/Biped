@@ -50,47 +50,14 @@ namespace par
 	// PRESCRIPTION: where do we want our state?
 	const static DM x0 = system.get_initial_state();
 
-	// Initial guess
-	const static DM U_guess = DM(u_dim, N-1);
-	const static DM L_guess = DM(l_dim, N-1);
-	const static DM R_guess = DM(r_dim, N-1);
+	// Initial guess (standing)
 	const static DMDict standing_initial_guess
 	{
 			{"X", repmat(x0, 1, N)},
-			{"U", U_guess},
-			{"L", L_guess},
-			{"R", R_guess}
-	};
-
-	static DMDict compute_linear_guess(const DM& x0)
-	{
-		DM x_first = x0;
-		// We set the velocity to the avg velocity along the x-axis
-		for (int i = 0; i < system.seg_count; ++i)
-			x_first(q_dim + 6 * i) = distance / (tf-ti);
-		
-		// Last state is the same as initial, plus par::distance in the
-		// x-axis
-		DM x_last = x_first;
-		for (int i = 0; i < system.seg_count; ++i)
-			x_last(7 * i) += distance;
-
-		DM X = DM(x_dim, N);
-		for (int n = 0; n < N; ++n)
-		{
-			double a = (N - 1.0 - n) / (N - 1.0);
-			double b = n / (N - 1.0);
-			X(Slice(), n) = a * x_first + b * x_last;
-		}
-
-		return {
-			{"X", X},
-			{"U", U_guess},
-			{"L", L_guess},
-			{"R", R_guess}
+			{"U", DM::ones(u_dim, N - 1)},
+			{"L", DM::ones(l_dim, N - 1)},
+			{"R", DM::ones(r_dim, N - 1)}
 		};
-	}
-	const static DMDict linear_guess{ compute_linear_guess(x0) };
 
 	// Cost function's normalization constant
 	const static double control_norm = 1 / (max_control / 2.0);
