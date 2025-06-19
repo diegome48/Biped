@@ -48,7 +48,7 @@ namespace body
 		const Slice u_slice = Slice(0, 0);						// Indices of controls to the joint
 		const int seg_count = -1;								// Number of segments in the body
 		const std::string name = "";							// Name of the joint
-		const joint_type j_type = Joint::spherical;				// Joint type
+		const joint_type type = Joint::spherical;				// Joint type
 		const std::pair<Node, Node> nodes = { Node(), Node() };	// Nodes of the joint in both segments
 
 
