@@ -294,6 +294,11 @@ namespace io
 		matrix_dict markers;
 		matrix_dict grf;
 
+		// NOTE the json library has some suggested structures for from/to_json 
+		// implementation. These allow for automatic casting between json and
+		// structures. But a) the syntax is wanky equally lengthy and b) the
+		// automatic conversions are more error prone and less readable than
+		// simply calling the "manual" from/to methods
 		static MocapData from_json(const json& j)
 		{
 			return {
