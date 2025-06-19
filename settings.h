@@ -37,6 +37,10 @@ namespace par
 	// Maximum control torque (Nm)
 	constexpr double max_control = 250;
 
+	// Bounds of the vertical offset for the grf nodes
+	constexpr double grf_offset_lb = 0.0;
+	constexpr double grf_offset_ub = 0.05;
+
 	// Maximum allowed GRF to bodyweight ratio
 	constexpr double max_grf_ratio = 3.0;
 
