@@ -11,7 +11,7 @@ int main()
 
 	DMDict guess = { {"X", ik.value("X")} };
 	nlp::sink(guess["X"], 0.2);
-	nlp::TrackerFlags flags{ false, true, false, true };
+	nlp::TrackerSettings flags{ false, par::GrfTrack::vertical, true };
 	nlp::MocapDataTracker static_tracker{ flags, guess };
 	static_tracker.solve();
 
