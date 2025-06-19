@@ -12,9 +12,9 @@ At its base level, `body.json` must contain the following entries
  - `"periodic_nodes"`: Nodes that are required to be in the same state at the beginning and end of the simulation, if this applies.
  - `"residuals"`: Nodes at which residual forces are applied. If residuals are allowed in the OC problem, a 6 degree of freedom generalized force is applied at the node.
 
-The values of the base-level entries are a lists containing definitions for all the elements of the associated key in the system. This means that the key "segments" has an associated value of a list of segment definitions.
+Each of these entries are contain key-value pairs containing name and definitions, respectively, for all the elements of the associated key in the system. For example, the value assigned to the key "segments" is a series of segment names (as keys) and segment definitions (as values).
 
-The format for the different elements of the system can be found in the following subsections. We will often mention that an element is an "N-vector", by which we mean that the element is a json list containing N numerical elements.
+The format for the different objects of the system (segments, joints, nodes) can be found in the following subsections. Aditionally, it will often be mentioned that an element is an "N-vector", meaning that the element is a json array containing N numerical elements.
 
 ### Segments
 Each segment must be specified implemneting the following structure:
@@ -53,8 +53,8 @@ The information related to the initial state `x0` is used directly for problems 
 As an example, a segment describing a thigh could be:
 ```
 "thigh": {
-    "mass": 7.3944,
-    "Jii": [ 1.224355e-01, 1.837601e-02, 1.224355e-01 ],
+    "mass": 7.4,
+    "Jii": [ 0.1, 0.02, 0.1 ],
     "x0": {
         "r": [ 0.0, 0.73245, 0.16712 ],
         "p": [ 1.0, 0.0, 0.0, 0.0 ],
@@ -62,11 +62,12 @@ As an example, a segment describing a thigh could be:
         "w": [ 0.0, 0.0, 0.0 ]
     },
     "nodes": {
-        "knee": [ 0, -0.21435, 0 ],
-        "hip": [ 0, 0.21435, 0 ],
+        "knee": [ 0, -0.2, 0 ],
+        "hip": [ 0, 0.2, 0 ],
     }
 }
 ```
+This _thigh_ would weight 7.4 kg, have a inertia matrix with rows [0.1, 0, 0], [0, 0.02, 0] and [0, 0, 0.01] ($kg\cdot m^2$, expressed in principal axes) and a node at the knee and hip, placed 20cm vertically upwards and vertically downwards, respectively (vertically with respect to the local coordinates of the thigh).
 
 ### Joints
 Joints constrain the degrees of freedom of the system by forbidding specific relative motions between a parent and a child segments. The internal joint formulation varies slightly depending on which segment is parent and which child. However, since this software builds the dynamic equations using Newton-Euler formulation, the distinction is not as important as if they were being built in a Lagrangian formulation, where chain directionality has great importance. 
@@ -77,7 +78,7 @@ Spherical joints do not constrain relative rotations, so no extra information is
 
 Revolute joints need to specify the (single) axis of rotation of the joint, which rotates rigidly with the parent segment. This is done by providing a 3-vector representing the rotation axis in the local coordinates of the parent segment.
 
-Universal joints are specified providing two vectors, one in each of the involved segments. The first rotates rigidly with the parent segment and the second does so with the child. The rotational dynamics of the universal joint are enforced by ensuring that these two vectors are always perpendicular.
+Universal joints allow rotations with respect to two axis. They are specified providing two vectors, one in each of the involved segments. The joint behavior is imposed by forcing these two vectors to be perpendicular at all points. The rotational dynamics of the universal joint are enforced by ensuring that these two vectors are always perpendicular.
 
 The format of a joint definition is the following:
 ```
@@ -91,7 +92,7 @@ The format of a joint definition is the following:
     }
 }
 ```
-where the elements between less/more than (<>) must be provided by the user, and expect the following data:
+where the elements in the diamond brackets (<>) must be provided by the user, and expect the following data:
  - `joint_name` (string): The name of the joint, must be unique. This also needs to be the name of the pair of nodes that the joint connects, which must be defined in the parent and child segments (see example below).
  - `joint_type` (string): The type of the joint, must be either "spherical", "revolute" or "universal". Other values will produce errors when reading the json file.
  - `parent_segment` (string): The name of the parent segment, as defined in the semgents section.
@@ -151,8 +152,8 @@ To specify a joint, one has to provide the center of rotation in both of the seg
 
 An example is provided at the end of the joint subsection. There, a joint called `"ankle"` is defined, constraining the segments `"foot"` and "shank". In order for the input to be correct, an `"ankle"` node must be defined in the `"nodes"` of both `"foot"` and `"ankle"`.
 
-#### Node lists outside of segments
-Lists of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. These nodes need to be previously defined within their respective segments; these lists are comoposed of references to those nodes. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
+#### Node arrays outside of segments
+Arrays of nodes are required as input outside of a segment or a joint -- `"grf_nodes"`, `"periodic_nodes"`, `"residuals"` -- which identify nodes as being susceptible of being affected by specific forces or constraints. These nodes need to be previously defined within their respective segments; these lists are comoposed of references to those nodes. Each element of the array of nodes is a two-element array: the first element containing the name of the segment and the second containing the name of the node inside that segment:
 ```
 <node_list>: [
     ...
@@ -160,7 +161,7 @@ Lists of nodes are required as input outside of a segment or a joint -- `"grf_no
     ...
 ]
 ```
-where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or `"residuals"`, and any number of unique segment-node combinations is allowed. Note that this expects that for every entry, there exists a segment named `<segment_name>` with an associated node named `<node_name>` -- with the exception of the node name `"com"`, which is added by default to every existing segment (the segment still has to exist). An example of a list of ground-reaction-force nodes could be the following:
+where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or `"residuals"`, and any number of unique segment-node combinations is allowed. Note that, for every entry, this expects a segment named `<segment_name>` to contain an associated node named `<node_name>` -- with the exception of the node name `"com"`, which is added by default to every existing segment (the segment still has to exist). An example of a list of ground-reaction-force nodes could be the following:
 
 ```
 "grf_nodes": [
@@ -170,11 +171,11 @@ where `<node_list>` could represent either `"grf_nodes"`, `"periodic_nodes"` or 
 ```
 which would mean that the nodes `"heel"` and `"toes"`, defined in the segment `"foot"`, would be influenced by the ground forces.
 
-#### GRF nodes
-Nodes defining the GRF interaction points -- specified in the `"grf_nodes"` list -- need special nomenclature when tracking real life GRF data. Experimental GRF data typically comes from two or more force plates, allowing us to distinguish between forces applied to the right and left foot. The names of the GRF nodes must reflect this in their names: if the node belongs to the left side, the node name must begin with "l", and if it belongs to the right side it must begin with "r". Nodes not following this notation will throw an error.
+#### GRF nodes (`"grf_nodes"`)
+Nodes defining the GRF interaction points -- specified in the `"grf_nodes"` list -- need special nomenclature when tracking real life GRF data. Experimental GRF data typically comes from two or more force plates, allowing us to distinguish between forces applied to the right and left foot. The names of the GRF nodes must reflect this in their names: if the node belongs to the left side, the node name must begin with "l", and if it belongs to the right side it must begin with "r". If a node in `"grf_nodes"` does not follow this notation, an error will be thrown.
 
 #### Array of GRF nodes (`"grf_arrays"`)
-A rectangular array of nodes can be specified in a single entry, instead of defining a node entry for every element of the array. Nodes specified in this manner are distributed forming a rectangular grid specified by the user. All nodes defined in this manner are attached solidly to a segment. The `"grf_arrays"` field is specified at the root of the json and its syntax is the following:
+A rectangular array of GRF nodes can be specified in a single entry, instead of defining a node entry for every element of the array. Nodes in the array are distributed forming a rectangular grid specified by the user. All nodes defined in this manner are attached solidly to a segment. The `"grf_arrays"` field is specified at the root of the json and its syntax is the following:
 ```
 "grf_arrays": [
     <segment_name>: {
