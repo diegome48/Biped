@@ -169,7 +169,7 @@ namespace nlp
 	public:
 		MocapDataTracker(
 			const TrackerFlags& flags,
-			const DMDict& guess = par::linear_guess,
+			const DMDict& guess = par::standing_guess,
 			const MocapData& data = par::mocap_data
 		);
 	};

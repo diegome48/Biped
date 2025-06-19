@@ -56,7 +56,7 @@ namespace par
 	const static DM x0 = system.get_initial_state();
 
 	// Initial guess (standing)
-	const static DMDict standing_initial_guess
+	const static DMDict standing_guess
 	{
 			{"X", repmat(x0, 1, N)},
 			{"U", DM::ones(u_dim, N - 1)},
