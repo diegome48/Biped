@@ -20,15 +20,30 @@ namespace nlp
 	//	- "L": lambda matrix
 	//	- "R": residual matrix
 	// Unless otherwise specified, the arguments for constraint-building
-	// functions are "all_vars" and it will return a vector containing the 
+	// functions are "all_vars" and it will return a vector containing a set of
 	// constraints.
-	// The constraint vector will have N-1 elements for most functions, as
-	// constraints typically affect every point in time except the first, if
-	// constraining states, or the last, if constraining controls.
-	// Functions building equality constraints will have an optional flag called
-	// "return_conditionals". If true, the function will return constraints
-	// expressed as casadi comparisons, otherwise the numerical values will be
-	// returned (true by default)
+	// If the constraint is "static", meaning that 2nd Newton's law is not 
+	// applied, then all_vars still needs to be provided but it only needs to 
+	// contain an entry for X.
+	// The state vector X will have (par::)N columns, each corresponding to a 
+	// time step, and 13 rows per segment defined in body.json, 7 for 
+	// positional and 6 for velocity variables.
+	// U, L and R are all technically controls and therefore will have N-1 rows,
+	// since no control is applied at the last timestep.
+	// The control matrix is expected to have as many rows as the degrees of
+	// freedom in the system.
+	// Each column of the lambda matrix contains the Lagrange multipliers for
+	// the corresponding timestep. The number of rows is therefore the number of
+	// scalar constraints with assigned reaction forces, i.e. quite likely, the 
+	// degrees of freedom restricted by the joints.
+	// Depending on the nature of the constraint it might evaluate all points or
+	// avoid the last. Therefore the output will typically have N or N-1 
+	// elements, correspondingly.
+	// Functions building equality constraints will have an optional flag 
+	// called "return_conditionals". If true, the function will return 
+	// constraints expressed as casadi comparisons, otherwise the numerical 
+	// values will be returned. Bear in mind that nonzero numerical values 
+	// always evaluate to true.
 
 
 	// Computes the dynamical constraints applied at all relevant points.
