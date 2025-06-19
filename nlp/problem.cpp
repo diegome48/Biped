@@ -256,18 +256,17 @@ namespace nlp
 		}
 	}
 
-	MocapDataTracker::MocapDataTracker(const TrackerFlags& flags, const DMDict& guess, const MocapData& data)
+	MocapDataTracker::MocapDataTracker(const TrackerSettings& settings, const DMDict& guess, const MocapData& data)
 	{
-		assert(!(flags.track_grf_vector && flags.track_grf_vertical) && "Must either track vertical GRF, the complete vector GRF, or neither.");
 		this->problem_name = "Mocap data tracker";
 		this->vars = MXDict{ {"X", opti.variable(par::x_dim, par::N)} };
-		if (flags.dynamic)
+		if (settings.dynamic)
 		{
 			this->vars["U"] = opti.variable(par::u_dim, par::N-1);
 			this->vars["L"] = opti.variable(par::l_dim, par::N-1);
 			this->vars["R"] = opti.variable(par::r_dim, par::N-1);
 		}
-		if (flags.use_grf_offset)
+		if (settings.use_grf_offset)
 		{
 			this->vars["grf_vertical_offset"] = opti.variable(1, 1);
 			par::system.set_vertical_offset(this->vars["grf_vertical_offset"]);
@@ -278,13 +277,13 @@ namespace nlp
 
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
-		if (flags.dynamic)
+		if (settings.dynamic)
 			this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		else
 			this->opti.subject_to(nlp::quaternion_mod_constraints(this->vars));
 
-		if (flags.track_grf_vector || flags.track_grf_vertical)
-			this->opti.subject_to(nlp::track_grf(this->vars, flags.track_grf_vertical, flags.max_grf_error));
+		if (settings.grf_track != par::GrfTrack::nothing)
+			this->opti.subject_to(nlp::track_grf(this->vars, settings.grf_track, settings.max_grf_error));
 		else
 			this->opti.subject_to(bounded_grf(this->vars));
 

@@ -154,11 +154,10 @@ namespace nlp
 		);
 	};
 
-	constexpr struct TrackerFlags
+	constexpr struct TrackerSettings
 	{
 		bool dynamic = false;
-		bool track_grf_vector = false;
-		bool track_grf_vertical = false;
+		par::GrfTrack grf_track = par::GrfTrack::nothing;
 		bool use_grf_offset = false;
 		double max_grf_error = 10.0;
 	}
@@ -168,7 +167,7 @@ namespace nlp
 	{
 	public:
 		MocapDataTracker(
-			const TrackerFlags& flags,
+			const TrackerSettings& settings,
 			const DMDict& guess = par::standing_guess,
 			const MocapData& data = par::mocap_data
 		);

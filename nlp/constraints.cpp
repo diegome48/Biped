@@ -3,6 +3,7 @@
 #include "body/params.h"
 #include "dynamics.h"
 #include "helpers/direct_state_manipulation.h"
+#include <cassert>
 
 namespace nlp
 {
@@ -245,9 +246,11 @@ namespace nlp
 		return cons;
 	}
 
-	Function build_model_vs_mocap_grf_error_functor(bool only_vertical, bool left, const MocapData& data)
+	Function build_model_vs_mocap_grf_error_functor(par::GrfTrack track, bool left, const MocapData& data)
 	{
-		std::string components = only_vertical ? "vertical" : "vector";
+		assert(track != par::GrfTrack::nothing && "Cannot build GRF error while not tracking GRF.");
+		bool vertical = track == par::GrfTrack::vertical;
+		std::string components = vertical ? "vertical" : "vector";
 		std::string side = left ? "left" : "right";
 		std::string f_name = "model_vs_mocap_" + components + "_grf_diff_" + side + "_side";
 		
@@ -258,7 +261,7 @@ namespace nlp
 		{
 			DM mocap = DM(data.grf.at(side).at(t));
 			MX model = par::system.grf_side(X(Slice(), t), left);
-			errors(t) = sumsqr(only_vertical ? mocap(1) - model(1) : mocap - model);
+			errors(t) = sumsqr(vertical ? mocap(1) - model(1) : mocap - model);
 		}
 
 		return Function(f_name,
@@ -270,14 +273,14 @@ namespace nlp
 	}
 
 	std::vector<MX> track_grf(const MXDict& all_vars,
-		bool only_vertical,
+		par::GrfTrack grf_track,
 		double max_error,
 		const MocapData& data)
 	{
 		std::vector<MX> errors;
 		for (bool left : {true, false})
 		{
-			Function error_functor = build_model_vs_mocap_grf_error_functor(only_vertical, left, data);
+			Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, left, data);
 			MXDict out = error_functor({ {"X", all_vars.at("X")} });
 			errors.push_back(out.at("errors"));
 		}
