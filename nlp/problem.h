@@ -164,6 +164,7 @@ namespace nlp
 	}
 	default_tracker_flags;
 
+	// General mocap (marker+grf) tracker
 	class MocapDataTracker : public Problem
 	{
 	public:
