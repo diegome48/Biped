@@ -51,6 +51,14 @@ namespace par
 	// Are we normalizing quaternions before computing rotation matrices?
 	constexpr bool force_unit_quaternion = true;
 
+	// Implemented ways to track GRF
+	enum GrfTrack
+	{
+		nothing,
+		vertical,
+		vector
+	};
+
 	// Implemented integration schemes for the dynamical constraint
 	enum dynamic_rule
 	{
