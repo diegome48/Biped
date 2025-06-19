@@ -24,7 +24,7 @@ namespace integrate
 	//		U: control values, a (control_dim, N) DM (numerical) array
 	// Output:
 	//		DM matrix representing the integrated state variables X
-	DMDict integrate_all(const DM& U = par::U_guess);
+	DMDict integrate_all(const DM& U = par::standing_guess.at("U"));
 
 	// Computes the modulus of the constraint violation (among all constraints)
 	// along time for the provided state.
