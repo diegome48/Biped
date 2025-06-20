@@ -127,24 +127,11 @@ namespace nlp
 		return cons;
 	}
 
-	Function initial_discrepancy()
-	{
-		MX x0 = MX::sym("x0", par::x_dim, 1);
-		MX error_vector = x0 - par::x0;
-		MX error_scalar = sumsqr(error_vector);
-
-		return Function("initial_state_error",
-			{ x0 },
-			{ error_vector, error_scalar },
-			{ "x0" },
-			{ "error_vector", "error_scalar" }
-		);
-	}
-
 	Function periodic_node_discrepancy()
 	{
+		// TODO reimplement
 		// State at the time where periodicy is enforced
-		MX xN = MX::sym("xN", par::x_dim, 1);
+		/*MX xN = MX::sym("xN", par::x_dim, 1);
 
 		auto node_count = par::system.periodic_nodes.size();
 		MX error_vector = MX(node_count, 1);
@@ -164,26 +151,8 @@ namespace nlp
 			{ error_vector, error_scalar },
 			{ "xN" },
 			{ "error_vector", "error_scalar" }
-		);
-	}
-
-	std::vector<MX> task_constraints(const MXDict& all_vars,
-		bool return_conditionals)
-	{
-		if (par::u_dim == 0)
-			return {};
-
-		MX x0 = all_vars.at("X")(Slice(), 0);
-		MX xN = all_vars.at("X")(Slice(), par::N - 1);
-
-		// Fix initial position
-		MX g_x0 = initial_discrepancy()({ {"x0", x0} }).at(par::e_type);
-		if (return_conditionals)
-			g_x0 = (g_x0 == 0);
-		if (par::system.periodic_nodes.size() == 0)
-			return { g_x0 };
-		
-		return { g_x0 };
+		);*/
+		return Function();
 	}
 
 	MX com_displacement(const MXDict& all_vars, double distance, bool return_conditional)

@@ -30,11 +30,8 @@ namespace nlp
 		else
 			this->opti.subject_to(nlp::zero_velocity(this->vars));
 		
-		this->set_initial_guess(par::standing_guess);
+		this->set_initial_guess(par::trivial_guess);
 	}
-
-	ForwardDynamics::ForwardDynamics()
-		: ForwardDynamics(par::standing_guess.at("U"), par::x0) {}
 
 	ForwardDynamics::ForwardDynamics(const DM& U, const DM& x0)
 	{
@@ -50,7 +47,7 @@ namespace nlp
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
 		this->opti.subject_to(nlp::initial_state(this->vars, x0));
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
-		this->set_initial_guess(par::standing_guess);
+		this->set_initial_guess(par::trivial_guess);
 	}
 
 	InverseDynamics::InverseDynamics(const DM& X)
@@ -67,7 +64,7 @@ namespace nlp
 
 		this->opti.minimize(cost);
 		this->opti.subject_to(nlp::general_bounds(this->vars));
-		this->set_initial_guess(par::standing_guess);
+		this->set_initial_guess(par::trivial_guess);
 	}
 	
 	OptimalControl::OptimalControl(const DMDict& guess)

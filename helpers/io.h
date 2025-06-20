@@ -134,8 +134,6 @@ namespace io
 			double mass = seg_data["mass"].template get<double>() * total_mass;
 			vec Jii = seg_data["Jii"];
 			Jii = scale(Jii, total_mass);
-			vdict x0 = seg_data["x0"];
-			x0 = scale(x0, length_scale);
 			vdict node_dict = seg_data["nodes"];
 			node_dict = scale(node_dict, length_scale);
 
@@ -176,7 +174,7 @@ namespace io
 				}
 			}
 			
-			body::Segment s = body::Segment(s_i, seg_name, mass, Jii, x0, nodes);
+			body::Segment s = body::Segment(s_i, seg_name, mass, Jii, nodes);
 			parsed_segs.insert(std::make_pair(seg_name, s));
 			++s_i;
 		}

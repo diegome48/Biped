@@ -16,7 +16,6 @@ namespace body
 	private:
 		std::vector<double> Jii;
 		std::string name;
-		DMDict x0;
 		std::map<std::string, Node> nodes;
 
 	public:
@@ -29,18 +28,11 @@ namespace body
 		//		matrix in kg m^2; the inertia matrix must be expressed along the 
 		//		main axes of the segment so that only in the diagonal are there 
 		//		nonzero elements.
-		//  - x0 (dict of DMs): Components of the initial state of the segment. The
-		//		entries must contain
-		//			"r": 3-vector representing the translational coordinates			
-		//			"p": 3-vector representing the rotational coordinates (quaternions)
-		//			"rdot": 3-vector representing the translational velocity vector
-		//			"w": 3-vector representing the rotational velocity vector
 		//  - nodes (map of Node s): Nodes rigidly attached to the segment
 		Segment(int seg_i,
 			std::string name,
 			double mass,
 			DM Jii,
-			vdict x0,
 			std::map<std::string, Node> nodes);
 
 		const int index;
@@ -69,11 +61,6 @@ namespace body
 		// Computes the inverse of the mass matrix. The mass matrix is expected
 		// to be diagonal
 		DM get_inv_mass_matrix() const;
-
-		// Extracts the positional coordinates from the initial state
-		DM get_q0() const;
-		// Extracts the velocity coordinates from the initial state
-		DM get_v0() const;
 
 		friend std::ostream& operator<<(std::ostream& out, const Segment& s);
 	};

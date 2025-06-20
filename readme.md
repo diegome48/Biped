@@ -22,12 +22,6 @@ Each segment must be specified implemneting the following structure:
 <segment_name>: {
     "mass": <mass>,
     "Jii": <inertia_vector>,
-    "x0": {
-        "r": <initial_translational_coordinates>,
-        "p": <initial_quaternions>,
-        "rdot": <initial_translational_velocities>,
-        "w": <initial_rotational_velocities>
-    },
     "nodes": {
         <node_name_1>: <node_position_1>,
         <node_name_2>: <node_position_2>,
@@ -48,19 +42,11 @@ where the elements between less/more than (<>) must be provided by the user, and
  - `<node_position_X>` (3-vector): The relative position of the node with respect to the segment's center of mass, expressed in the local coordinates of the segment (see subsection about node input).
 
 
-The information related to the initial state `x0` is used directly for problems that require it -- mainly Forward Dynamics -- and used to form an initial guess otherwise.
-
 As an example, a segment describing a thigh could be:
 ```
 "thigh": {
     "mass": 7.4,
     "Jii": [ 0.1, 0.02, 0.1 ],
-    "x0": {
-        "r": [ 0.0, 0.73245, 0.16712 ],
-        "p": [ 1.0, 0.0, 0.0, 0.0 ],
-        "rdot": [ 0.0, 0.0, 0.0 ],
-        "w": [ 0.0, 0.0, 0.0 ]
-    },
     "nodes": {
         "knee": [ 0, -0.2, 0 ],
         "hip": [ 0, 0.2, 0 ],

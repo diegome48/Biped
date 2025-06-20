@@ -243,29 +243,6 @@ namespace body
 		return diag(vertcat(all_inv_masses));
 	}
 	
-	const DM Body::get_initial_state() const
-	{
-		DM x0 = DM(13 * this->seg_count, 1);
-		int i = 0;
-		for (const auto& sp : this->segments)
-		{
-			// Setting positions
-			int qi = 7 * i;		// segment's q index
-			x0(Slice(qi, qi + 7)) = sp.second.get_q0();
-			x0(qi + 1) += 0.01;
-
-			// Setting velocities
-			int vi = 7 * this->seg_count + 6 * i; // segment's v index
-			x0(Slice(vi, vi + 6)) = sp.second.get_v0();
-			x0(vi) += 1.0;
-			x0(vi+2) += 1.0;
-			
-			++i;
-		}
-
-		return x0;
-	}
-
 	nodeview Body::get_com_nodes()
 	{
 		nodeview coms;
@@ -367,22 +344,6 @@ namespace body
 		return true;
 	}
 	
-	bool Body::initial_state_feasibility(double tol, bool print_on_fail) const
-	{
-		
-		DMDict Phi_in = { { "x", this->get_initial_state() } };
-		DMDict Phi_out = this->Phi(Phi_in);
-		
-		DM cons = Phi_out.at("Phi");
-		double norm = norm_2(cons).scalar();
-		bool feasible = norm < tol;
-
-		if (!feasible && print_on_fail)
-			this->report_joint_violation(Phi_in.at("x"), tol);
-		
-		return feasible;
-	}
-
 	void Body::report_joint_violation(DM& x, double tol) const
 	{
 		DMDict input = { {"x", x}};

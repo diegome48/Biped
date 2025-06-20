@@ -114,7 +114,7 @@ namespace integrate
 
 	// U and L are padded with a row of 0s at the end for convenience,
 	// so that they can be vertically concatenated with X into the state matrix
-	DMDict integrate_all(const DM& U)
+	DMDict integrate_all(const DM& x0, const DM& U)
 	{
 		DMDict state = {
 			{"X", DM(par::x_dim, par::N)},
@@ -122,7 +122,7 @@ namespace integrate
 			{"L", DM(par::l_dim, par::N-1)}
 		};
 		
-		state.at("X")(Slice(), 0) = par::x0;
+		state.at("X")(Slice(), 0) = x0;
 
 		try
 		{

@@ -73,9 +73,6 @@ namespace nlp
 	std::vector<MX> quaternion_mod_constraints(const MXDict& all_vars,
 		bool return_conditionals = true);
 
-	// A vector of equality constraints containing the tasks of the simulation
-	std::vector<MX> task_constraints(const MXDict& all_vars, bool return_conditionals = true);
-
 	// Constraint: there must be <distance> in the x axis between the first and
 	// and last positions of the COM
 	MX com_displacement(const MXDict& all_vars, double distance, bool return_conditional = true);
@@ -100,7 +97,7 @@ namespace nlp
 	// If max_error <= 0, returns the tracking errors. If max_eror > 0, returns
 	// the conditional expressions error^2 < max_error^2
 	std::vector<MX> track_grf(const MXDict& all_vars,
-		bool only_vertical = false,
+		par::GrfTrack grf_track = par::GrfTrack::vector,
 		double max_error = -1,
 		const MocapData& data = par::mocap_data);
 

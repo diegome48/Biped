@@ -8,13 +8,11 @@ namespace body
 		std::string name,
 		double mass,
 		DM Jii,
-		vdict x0,
 		std::map<std::string, Node> nodes) :
 		index(index),
 		name(name),
 		mass(mass),
 		Jii(Jii),
-		x0(to_DMDict(x0)),
 		nodes(nodes) {};
 
 	DM Segment::get_mass_matrix() const
@@ -43,20 +41,6 @@ namespace body
 		for (const auto& node_entry : this->nodes)
 			names.push_back(prefix + node_entry.first);
 		return names;
-	}
-
-	DM Segment::get_q0() const
-	{
-		const DM& r = x0.at("r");
-		const DM& p = x0.at("p");
-		return vertcat(r, p);
-	}
-
-	DM Segment::get_v0() const
-	{
-		const DM& rdot = x0.at("rdot");
-		const DM& w = x0.at("w");
-		return vertcat(rdot, w);
 	}
 
 	std::ostream& operator<<(std::ostream& out, const Segment& s)

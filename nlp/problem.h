@@ -115,8 +115,7 @@ namespace nlp
 	class ForwardDynamics : public Problem
 	{
 	public:
-		ForwardDynamics();
-		ForwardDynamics(const DM& U, const DM& x0 = par::x0);
+		ForwardDynamics(const DM& U, const DM& x0);
 	};
 
 	// Defines a NLP inverse dynamics problem.
@@ -170,7 +169,7 @@ namespace nlp
 	public:
 		MocapDataTracker(
 			const TrackerSettings& settings,
-			const DMDict& guess = par::standing_guess,
+			const DMDict& guess = par::trivial_guess,
 			const MocapData& data = par::mocap_data
 		);
 	};

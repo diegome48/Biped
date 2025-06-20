@@ -52,13 +52,10 @@ namespace par
 	// Maximum grf modulus
 	const static double max_grf = max_grf_ratio * 9.81 * system.get_mass();
 	
-	// PRESCRIPTION: where do we want our state?
-	const static DM x0 = system.get_initial_state();
-
 	// Initial guess (standing)
-	const static DMDict standing_guess
+	const static DMDict trivial_guess
 	{
-			{"X", repmat(x0, 1, N)},
+			{"X", DM::ones(x_dim, N)},
 			{"U", DM::ones(u_dim, N - 1)},
 			{"L", DM::ones(l_dim, N - 1)},
 			{"R", DM::ones(r_dim, N - 1)}

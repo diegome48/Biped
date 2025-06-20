@@ -18,13 +18,15 @@ namespace integrate
 	using namespace casadi;
 
 	// Integrates the state for a set of controls U
-	// The initial state par::x0, the timestep par::h and the number of
-	// collocation points par::N are declared in params.h
+	// The timestep (par::h) and the number of integration/collocation points 
+	// (par::N) are declared in params.h
 	// Input:
+	//		x0: column vector specifying the state of the system in the first
+	//			timestep
 	//		U: control values, a (control_dim, N) DM (numerical) array
 	// Output:
 	//		DM matrix representing the integrated state variables X
-	DMDict integrate_all(const DM& U = par::standing_guess.at("U"));
+	DMDict integrate_all(const DM& x0, const DM& U = par::trivial_guess.at("U"));
 
 	// Computes the modulus of the constraint violation (among all constraints)
 	// along time for the provided state.

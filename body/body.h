@@ -83,10 +83,6 @@ namespace body
 		// Computes the inverse of the mass matrix (see get_mass_matrix)
 		DM get_inv_mass_matrix() const;
 
-		// Extracts and concatenates the inital states of all segments into a
-		// column vector, initial system state x0
-		const DM get_initial_state() const;
-
 		// Const reference to all segments contained in the body
 		const sdict& get_all_segments() const { return this->segments; }
 
@@ -191,14 +187,6 @@ namespace body
 		//	- Dictionary with single field
 		//		"vdot":	 accelerations (time derivative of the v vector)
 		Function acceleration_functor;
-
-		// Checks if the initial state x0 specified in body_load_dir is feasible
-		// Compares the euclidean norm of the constraint vector (Phi) to a provided
-		// tolerance tol
-		// If x0 is not feasable and print_on_fail is true, prints the norm of the
-		// constraints and the Phi vector.
-		bool initial_state_feasibility(double tol, 
-			bool print_on_fail = true) const;
 
 		// Evaluates joint-costraint violations bigger than tol at x and
 		// reports them
