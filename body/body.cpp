@@ -333,18 +333,19 @@ namespace body
 
 	bool Body::contains_node(const std::string& seg_name, const std::string& node_name)
 	{
+		std::string full_node_name = seg_name + "_" + node_name;
 		bool contains_seg = this->segments.find(seg_name) != this->segments.end();
 		if (!contains_seg)
 			return false;
-		const std::vector<std::string>& nodes = this->segments.at("seg_name").get_node_names();
-		return std::find(nodes.begin(), nodes.end(), node_name) != nodes.end();
+		const std::vector<std::string>& nodes = this->segments.at(seg_name).get_node_names();
+		return std::find(nodes.begin(), nodes.end(), full_node_name) != nodes.end();
 	}
 
 	bool Body::contains_node(const std::string& node_name)
 	{
-		for (const Node& n : this->get_all_nodes())
+		for (const auto& seg_pair : this->segments)
 		{
-			if (node_name == n.name)
+			if (contains_node(seg_pair.second.get_name(), node_name))
 				return true;
 		}
 		return false;
