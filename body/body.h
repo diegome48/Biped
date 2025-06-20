@@ -51,7 +51,7 @@ namespace body
 		// Extracts all residuals from all residual nodes. Output is a column
 		// vector where all the residual nodes 6-vector residuals have been
 		// vertically concatenated.
-		MX residuals(const MX& x) const;
+		MX residuals(const MX& residual_vec) const;
 
 		// Builds a functor that will compute applied forces
 		friend Function build_app_forces(const Body& body);
@@ -103,11 +103,11 @@ namespace body
 		// The function looks over all nodes in the body, use get_node if the
 		// segment's name is known.
 		// Returns null pointer when there is no match
-		const Node* find_node(const std::string& node_name);
+		const Node& find_node(const std::string& node_name);
 		
 		// Does the body contain the provided node?
-		// Format must be "<segment_name>_<node_name>"
-		bool contains_node(const std::string& seg_node);
+		bool contains_node(const std::string& segment, const std::string& node);
+		bool contains_node(const std::string& node);
 
 		// Function that computes the TOTAL ground reaction force, this is the
 		// sum of grf over all the grf-marked nodes.

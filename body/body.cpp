@@ -4,6 +4,7 @@
 #include "helpers/linalg.h"
 
 #include <set>
+#include <algorithm>
 
 namespace body
 {
@@ -118,14 +119,14 @@ namespace body
 		return g;
 	}
 
-	MX Body::residuals(const MX& x) const
+	MX Body::residuals(const MX& residual_vec) const
 	{
 		MX g_res = MX(6 * this->seg_count, 1);
 		for (int i = 0; i < this->residual_nodes.size(); ++i)
 		{
-			MX res_node = x(Slice(i, i + 6));
+			MX residuals_from_node = residual_vec(Slice(i, i + 6));
 			Slice g_node_i = this->residual_nodes.at(i).get().v_i_v();
-			g_res(g_node_i) = res_node;
+			g_res(g_node_i) = residuals_from_node;
 		}
 
 		return g_res;
@@ -258,7 +259,7 @@ namespace body
 		return this->segments.at(s).get_node(seg_node);
 	}
 
-	const Node* Body::find_node(const std::string& node_name)
+	const Node& Body::find_node(const std::string& node_name)
 	{
 		const static nodeview all_nodes{ this->get_all_nodes() };
 		for (const Node& n : all_nodes)
@@ -267,21 +268,20 @@ namespace body
 				false : 
 				std::equal(node_name.rbegin(), node_name.rend(), n.name.rbegin());
 			if (ending_matches)
-				return &n;
+				return n;
 		}
-		return nullptr;
-		
+		throw std::runtime_error("Node " + node_name + " not found in body.");
 	}
 
 	double Body::minimum_height(const DM& X) 
 	{
 		double y_min = DBL_MAX;
-		for (const auto& n : this->get_all_nodes())
+		for (const Node& n : this->get_all_nodes())
 		{
 			for (int t = 0; t < X.size2(); ++t)
 			{
 				DM xt = X(Slice(), t);
-				double y = evalf(n.get().r(xt)(2)).scalar();
+				double y = evalf(n.r(xt)(2)).scalar();
 				if (y < y_min)
 					y_min = y;
 			}
@@ -321,7 +321,7 @@ namespace body
 
 	MX Body::rfoot(const MX& X)
 	{
-		assert(this->contains_node("rfoot_com"));
+		assert(this->contains_node("rfoot", "com"));
 		return this->get_node("rfoot_com").r(X);
 	}
 
@@ -331,17 +331,23 @@ namespace body
 		return this->get_node("lfoot_com").r(X);
 	}
 
-	bool Body::contains_node(const std::string& seg_node)
+	bool Body::contains_node(const std::string& seg_name, const std::string& node_name)
 	{
-		try
-		{
-			this->get_node(seg_node);
-		}
-		catch (const std::exception&)
-		{
+		bool contains_seg = this->segments.find(seg_name) != this->segments.end();
+		if (!contains_seg)
 			return false;
+		const std::vector<std::string>& nodes = this->segments.at("seg_name").get_node_names();
+		return std::find(nodes.begin(), nodes.end(), node_name) != nodes.end();
+	}
+
+	bool Body::contains_node(const std::string& node_name)
+	{
+		for (const Node& n : this->get_all_nodes())
+		{
+			if (node_name == n.name)
+				return true;
 		}
-		return true;
+		return false;
 	}
 	
 	void Body::report_joint_violation(DM& x, double tol) const
