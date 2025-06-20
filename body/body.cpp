@@ -327,7 +327,7 @@ namespace body
 
 	MX Body::lfoot(const MX& X)
 	{
-		assert(this->contains_node("lfoot_com"));
+		assert(this->contains_node("lfoot", "com"));
 		return this->get_node("lfoot_com").r(X);
 	}
 
