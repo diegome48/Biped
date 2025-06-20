@@ -97,7 +97,7 @@ namespace body
 
 		// Finds a reference of a node by name input.
 		// Format must be "<segment_name>_<node_name>"
-		const Node& get_node(const std::string& seg_node);
+		const Node& get_node(const std::string& seg, const std::string& node);
 
 		// Finds a node in the body only by the node's name.
 		// The function looks over all nodes in the body, use get_node if the

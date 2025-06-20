@@ -252,11 +252,10 @@ namespace body
 		return coms;
 	}
 
-	const Node& Body::get_node(const std::string& seg_node)
+	const Node& Body::get_node(const std::string& seg, const std::string& node)
 	{
-		size_t pos = seg_node.find("_");
-		std::string s = seg_node.substr(0, pos);
-		return this->segments.at(s).get_node(seg_node);
+		std::string full_node_name = seg + "_" + node;
+		return this->segments.at(seg).get_node(full_node_name);
 	}
 
 	const Node& Body::find_node(const std::string& node_name)
