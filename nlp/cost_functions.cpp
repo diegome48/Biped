@@ -52,7 +52,7 @@ namespace nlp
 			for (int i = 0; i < par::N; ++i)
 			{
 				MX xt = all_vars.at("X")(Slice(), i);
-				MX r_state = n->r(xt);
+				MX r_state = n.r(xt);
 				DM r_marker{ k_v.second[i] };
 				error += sumsqr(r_state - r_marker);
 			}
