@@ -129,30 +129,30 @@ namespace nlp
 
 	Function periodic_node_discrepancy()
 	{
-		// TODO reimplement
 		// State at the time where periodicy is enforced
-		/*MX xN = MX::sym("xN", par::x_dim, 1);
+		MX X = MX::sym("X", par::x_dim, par::N);
+		MX x0 = X(Slice(), 0);
+		MX xN = X(Slice(), par::N-1);
+		MX displacement = vertcat(MX(par::distance), MX(2, 1));
 
 		auto node_count = par::system.periodic_nodes.size();
 		MX error_vector = MX(node_count, 1);
 		for (int i = 0; i < node_count; ++i)
 		{
 			const body::Node& n = par::system.periodic_nodes.at(i);
-			MX var = n.r(xN)(0);
-			MX target = n.r(par::x0)(0) + par::distance;
-
-			error_vector(i) = var - target;
+			MX rN = n.r(xN);
+			MX target = n.r(x0)(0) + displacement;
+			error_vector(i) = rN - target;
 		}
 
 		MX error_scalar = sumsqr(error_vector);
 
 		return Function("periodic_nodes_error",
-			{ xN },
+			{ X },
 			{ error_vector, error_scalar },
 			{ "xN" },
 			{ "error_vector", "error_scalar" }
-		);*/
-		return Function();
+		);
 	}
 
 	MX com_displacement(const MXDict& all_vars, double distance, bool return_conditional)
