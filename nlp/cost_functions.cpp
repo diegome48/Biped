@@ -46,7 +46,7 @@ namespace nlp
 					throw std::invalid_argument("Marker \"" + node_name + "\" is not found in body.");
 				continue;
 			}
-
+			
 			const body::Node& n = par::system.find_node(node_name);
 
 			for (int i = 0; i < par::N; ++i)
@@ -57,7 +57,6 @@ namespace nlp
 				error += sumsqr(r_state - r_marker);
 			}
 		}
-
 		return error;
 	}
 
