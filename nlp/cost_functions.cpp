@@ -7,7 +7,7 @@ namespace nlp
 {
 	MX controls_squared(const MXDict& vars)
 	{
-		const static double norm = pow(par::control_norm / par::N, 2);
+		const double norm = 1.0 / (par::N * par::N);
 		MX cost = norm * sumsqr(vars.at("U"));
 
 		return cost;
