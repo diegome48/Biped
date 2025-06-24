@@ -241,15 +241,50 @@ namespace nlp
 		);
 	}
 
+	Function build_model_vs_mocap_grf_error_functor(par::GrfTrack track, const MocapData& data)
+	{
+		assert(track != par::GrfTrack::nothing && "Cannot build GRF error while not tracking GRF.");
+		bool vertical = track == par::GrfTrack::vertical;
+		std::string components = vertical ? "vertical" : "vector";
+		std::string f_name = "model_vs_mocap_" + components + "_grf_diff";
+
+		MX X = MX::sym("X", par::x_dim, par::N);
+		MX errors = MX(par::N, 1);
+
+		DM all_mocap_grf = DM(data.grf.at("left")) + DM(data.grf.at("right"));
+		for (int t = 0; t < par::N; ++t)
+		{
+			DM mocap = all_mocap_grf(Slice(), t);
+			MX model = par::system.grf(X(Slice(), t));
+			errors(t) = sumsqr(vertical ? mocap(1) - model(1) : mocap - model);
+		}
+
+		return Function(f_name,
+			{ X },
+			{ errors },
+			{ "X" },
+			{ "errors" }
+		);
+	}
+
 	std::vector<MX> track_grf(const MXDict& all_vars,
 		par::GrfTrack grf_track,
 		double max_error,
 		const MocapData& data)
 	{
 		std::vector<MX> errors;
-		for (bool left : {true, false})
+		if (par::split_grf)
 		{
-			Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, left, data);
+			for (bool left : {true, false})
+			{
+				Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, left, data);
+				MXDict out = error_functor({ {"X", all_vars.at("X")} });
+				errors.push_back(out.at("errors"));
+			}
+		}
+		else
+		{
+			Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, data);
 			MXDict out = error_functor({ {"X", all_vars.at("X")} });
 			errors.push_back(out.at("errors"));
 		}
