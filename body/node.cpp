@@ -212,8 +212,10 @@ namespace body
 	std::vector<DM> rectangular_grid(const DM& o, const DM& x, const DM& y, int nx, int ny)
 	{
 		std::vector<DM> rs;
+		DM dx = x / (nx-1);
+		DM dy = y / (ny-1);
 		for (int k = 0; k < nx * ny; ++k)
-			rs.push_back(o + (k % nx) * x + (k / nx) * y);
+			rs.push_back(o + (k % nx) * dx + (k / nx) * dy);
 		return rs;
 	}
 }
