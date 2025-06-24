@@ -77,9 +77,9 @@ namespace nlp
 			{"R", MX(par::r_dim, par::N - 1)}
 		};
 
-		const body::Node& heel_com = par::system.get_node("heel_com");
-		const body::Node& shank_com = par::system.get_node("shank_com");
-		const body::Node& thigh_com = par::system.get_node("thigh_com");
+		const body::Node& heel_com = par::system.get_node("heel", "com");
+		const body::Node& shank_com = par::system.get_node("shank", "com");
+		const body::Node& thigh_com = par::system.get_node("thigh", "com");
 		this->opti.minimize(1);
 		this->opti.subject_to(nlp::initial_state(this->vars, guess));
 		this->opti.subject_to(nlp::dynamic_constraints(this->vars));
@@ -272,7 +272,7 @@ namespace nlp
 		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 		this->opti.minimize(cost);
 		if (settings.enforce_joints)
-		this->opti.subject_to(nlp::joint_constraints(this->vars));
+			this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
 		if (settings.dynamic)
 			this->opti.subject_to(nlp::dynamic_constraints(this->vars));

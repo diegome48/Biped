@@ -321,13 +321,13 @@ namespace body
 	MX Body::rfoot(const MX& X)
 	{
 		assert(this->contains_node("rfoot", "com"));
-		return this->get_node("rfoot_com").r(X);
+		return this->get_node("rfoot", "com").r(X);
 	}
 
 	MX Body::lfoot(const MX& X)
 	{
 		assert(this->contains_node("lfoot", "com"));
-		return this->get_node("lfoot_com").r(X);
+		return this->get_node("lfoot", "com").r(X);
 	}
 
 	bool Body::contains_node(const std::string& seg_name, const std::string& node_name)
