@@ -159,6 +159,7 @@ namespace nlp
 		bool dynamic = false;
 		par::GrfTrack grf_track = par::GrfTrack::nothing;
 		bool use_grf_offset = false;
+		bool enforce_joints = true;
 		double max_grf_error = 10.0;
 	}
 	default_tracker_flags;

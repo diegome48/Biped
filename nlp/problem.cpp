@@ -271,7 +271,7 @@ namespace nlp
 
 		MX cost{ nlp::marker_tracking_error(this->vars, data)};
 		this->opti.minimize(cost);
-
+		if (settings.enforce_joints)
 		this->opti.subject_to(nlp::joint_constraints(this->vars));
 		this->opti.subject_to(nlp::general_bounds(this->vars));
 		if (settings.dynamic)
