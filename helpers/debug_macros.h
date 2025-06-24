@@ -11,6 +11,9 @@
 #define TRY(a)\
 	do { try{a;} catch (const std::exception& ex){std::cout << ex.what() << std::endl;}} while(false)
 
+#define PRINT(a) \
+	do { std::cout << (a) << std::endl; } while(false)
+
 #else
 #define DUMP(a)
 #define TRY(a)
