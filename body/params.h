@@ -52,10 +52,13 @@ namespace par
 	// Maximum grf modulus
 	const static double max_grf = max_grf_ratio * 9.81 * system.get_mass();
 	
-	// Initial guess (standing)
+	const static DM trivial_single_q{ 1, 1, -1, 1, 0, 0, 0};
+	const static DM trivial_Q = DM::repmat(trivial_single_q, system.seg_count, N);
+	const static DM trivial_V = DM::ones(6*system.seg_count, par::N);
+	// Trivial guess (doesn't follow joint constraints)
 	const static DMDict trivial_guess
 	{
-			{"X", DM::ones(x_dim, N)},
+			{"X", DM::vertcat({trivial_Q, trivial_V})},
 			{"U", DM::ones(u_dim, N - 1)},
 			{"L", DM::ones(l_dim, N - 1)},
 			{"R", DM::ones(r_dim, N - 1)}
