@@ -23,9 +23,9 @@
       "nodes": {
         "rankle": [ 0, -0.21525, 0 ],
         "rknee": [ 0, 0.21525, 0 ],
-        "RSHANKINFERIOR": [ 0.05, -0.15, 0 ],
+        "RSHANKINFERIOR": [ 0.05, -0.1, 0 ],
         "RSHANKLATERAL": [ 0, 0.0, 0.05 ],
-        "RSHANKSUPERIOR": [ 0.02, 0.15, 0 ]
+        "RSHANKSUPERIOR": [ 0.02, 0.1, 0 ]
       }
     },
     "rthigh": {
@@ -89,9 +89,9 @@
       "nodes": {
         "lankle": [ 0, -0.21525, 0 ],
         "lknee": [ 0, 0.21525, 0 ],
-        "LSHANKINFERIOR": [ 0.05, -0.15, 0 ],
+        "LSHANKINFERIOR": [ 0.05, -0.1, 0 ],
         "LSHANKLATERAL": [ 0, 0.0, -0.05 ],
-        "LSHANKSUPERIOR": [ 0.02, 0.15, 0 ]
+        "LSHANKSUPERIOR": [ 0.02, 0.1, 0 ]
       }
     },
     "lfoot": {
