@@ -105,9 +105,11 @@ namespace body
 		return g;
 	}
 
-	MX Body::grf_side(const MX& x, bool left) const
+	MX Body::grf_side(const MX& x, par::Side side) const
 	{
-		char prefix = left ? 'l' : 'r';
+		if (side == par::Side::center)
+			return this->grf(x);
+		char prefix = side == par::Side::left ? 'l' : 'r';
 		MX g{ 3, 1 };
 		for (const Node& n : this->grf_nodes)
 		{

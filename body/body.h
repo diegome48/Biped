@@ -116,8 +116,8 @@ namespace body
 
 		// Computes the LEFT/RIGHT components fo the GRF, this is the sum over
 		// all GRF nodes starting with "l"/"r"
-		MX grf_side(const MX& x, bool left) const;
-		DM grf_side(const DM& x, bool left) const { return evalf(this->grf_side(MX(x), left)); }
+		MX grf_side(const MX& x, par::Side side) const;
+		DM grf_side(const DM& x, par::Side side) const { return evalf(this->grf_side(MX(x), side)); }
 
 		// Computes the center of mass of the body
 		MX com(const MX& X) const;
