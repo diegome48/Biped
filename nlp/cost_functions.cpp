@@ -67,11 +67,11 @@ namespace nlp
 		MX cost{ 0.0 };
 		for (int t = 0; t < par::N; ++t)
 		{
-			for (bool left : {false, true})
+			for (par::Side side : {par::Side::left, par::Side::right})
 			{
 				MX xt = all_vars.at("X")(Slice(), t);
-				MX model_grf = par::system.grf_side(xt, left);
-				DM mocap_grf = left ? grf_left(Slice(), t) : grf_right(Slice(), t);
+				MX model_grf = par::system.grf_side(xt, side);
+				DM mocap_grf = side == par::Side::left ? grf_left(Slice(), t) : grf_right(Slice(), t);
 				cost += only_vertical? sumsqr(mocap_grf(1) - model_grf(1)) : sumsqr(mocap_grf - model_grf);
 			}
 		}

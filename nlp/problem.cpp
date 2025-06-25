@@ -302,10 +302,10 @@ namespace nlp
 		for (int t = 0; t < X.size2(); ++t)
 		{
 			MX xt = MX(X(Slice(), t));
-			for (bool left : {false, true})
+			for (par::Side side : {par::Side::left, par::Side::right})
 			{
-				MX model_grf = par::system.grf_side(xt, left);
-				DM mocap_grf = left ? mocap_grf_left(Slice(), t) : mocap_grf_right(Slice(), t);
+				MX model_grf = par::system.grf_side(xt, side);
+				DM mocap_grf = side == par::Side::left ? mocap_grf_left(Slice(), t) : mocap_grf_right(Slice(), t);
 				cost + sumsqr(mocap_grf - model_grf);
 			}
 		}

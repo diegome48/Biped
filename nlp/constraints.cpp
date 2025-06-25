@@ -215,47 +215,24 @@ namespace nlp
 		return cons;
 	}
 
-	Function build_model_vs_mocap_grf_error_functor(par::GrfTrack track, bool left, const MocapData& data)
+	Function build_model_vs_mocap_grf_error_functor(par::GrfTrack track, par::Side side, const MocapData& data)
 	{
 		assert(track != par::GrfTrack::nothing && "Cannot build GRF error while not tracking GRF.");
 		bool vertical = track == par::GrfTrack::vertical;
 		std::string components = vertical ? "vertical" : "vector";
-		std::string side = left ? "left" : "right";
-		std::string f_name = "model_vs_mocap_" + components + "_grf_diff_" + side + "_side";
+		std::string side_tag = par::side_description(side);
+		std::string f_name = "model_vs_mocap_" + components + "_grf_diff_" + side_tag + "_side";
 		
 		MX X = MX::sym("X", par::x_dim, par::N);
 		MX errors = MX(par::N, 1);
 
-		for (int t = 0; t < par::N; ++t)
-		{
-			DM mocap = DM(data.grf.at(side).at(t));
-			MX model = par::system.grf_side(X(Slice(), t), left);
-			errors(t) = sumsqr(vertical ? mocap(1) - model(1) : mocap - model);
-		}
-
-		return Function(f_name,
-			{ X },
-			{ errors },
-			{ "X" },
-			{ "errors" }
-		);
-	}
-
-	Function build_model_vs_mocap_grf_error_functor(par::GrfTrack track, const MocapData& data)
-	{
-		assert(track != par::GrfTrack::nothing && "Cannot build GRF error while not tracking GRF.");
-		bool vertical = track == par::GrfTrack::vertical;
-		std::string components = vertical ? "vertical" : "vector";
-		std::string f_name = "model_vs_mocap_" + components + "_grf_diff";
-
-		MX X = MX::sym("X", par::x_dim, par::N);
-		MX errors = MX(par::N, 1);
-
-		DM all_mocap_grf = DM(data.grf.at("left")) + DM(data.grf.at("right"));
+		DM all_mocap_grf = (side == par::Side::center)?
+			DM(data.grf.at("left")).T() + DM(data.grf.at("right")).T() :
+			DM(data.grf.at(side_tag)).T();
 		for (int t = 0; t < par::N; ++t)
 		{
 			DM mocap = all_mocap_grf(Slice(), t);
-			MX model = par::system.grf(X(Slice(), t));
+			MX model = par::system.grf_side(X(Slice(), t), side);
 			errors(t) = sumsqr(vertical ? mocap(1) - model(1) : mocap - model);
 		}
 
@@ -273,22 +250,17 @@ namespace nlp
 		const MocapData& data)
 	{
 		std::vector<MX> errors;
-		if (par::split_grf)
+		std::vector<par::Side> sides{
+			par::split_grf? 
+			par::Side::left, par::Side::right : 
+			par::Side::center
+		};
+			for (par::Side side : sides)
 		{
-			for (bool left : {true, false})
-			{
-				Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, left, data);
-				MXDict out = error_functor({ {"X", all_vars.at("X")} });
-				errors.push_back(out.at("errors"));
-			}
-		}
-		else
-		{
-			Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, data);
+				Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, side, data);
 			MXDict out = error_functor({ {"X", all_vars.at("X")} });
 			errors.push_back(out.at("errors"));
 		}
-
 		if (max_error <= 0.0)
 			return errors;
 
