@@ -59,6 +59,32 @@ namespace par
 		vector
 	};
 
+	// Sides to better handle e.g. GRF splitting
+	enum Side
+	{
+		left,
+		right,
+		center
+	};
+
+	inline std::string side_description(Side s)
+	{
+		switch (s)
+		{
+		case par::left:
+			return "left";
+			break;
+		case par::right:
+			return "right";
+			break;
+		case par::center:
+			return "center";
+			break;
+		default:
+			break;
+		}
+	}
+
 	// Implemented integration schemes for the dynamical constraint
 	enum dynamic_rule
 	{
