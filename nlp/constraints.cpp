@@ -222,7 +222,7 @@ namespace nlp
 		std::string components = vertical ? "vertical" : "vector";
 		std::string side_tag = par::side_description(side);
 		std::string f_name = "model_vs_mocap_" + components + "_grf_diff_" + side_tag + "_side";
-		
+
 		MX X = MX::sym("X", par::x_dim, par::N);
 		MX errors = MX(par::N, 1);
 
@@ -256,11 +256,11 @@ namespace nlp
 			par::Side::center
 		};
 			for (par::Side side : sides)
-		{
+			{
 				Function error_functor = build_model_vs_mocap_grf_error_functor(grf_track, side, data);
-			MXDict out = error_functor({ {"X", all_vars.at("X")} });
-			errors.push_back(out.at("errors"));
-		}
+				MXDict out = error_functor({ {"X", all_vars.at("X")} });
+				errors.push_back(out.at("errors"));
+			}
 		if (max_error <= 0.0)
 			return errors;
 
